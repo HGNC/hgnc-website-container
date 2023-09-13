@@ -3,8 +3,7 @@ LABEL Author="Kristian Gray <kag56@cam.ac.uk>"
 WORKDIR /var/www/
 
 ARG SERVER_TYPE=PROD
-ARG GIT_USER
-ARG GIT_PASSWORD
 
 COPY . /var/www/.
-RUN /var/www/build.sh ${SERVER_TYPE} ${GIT_USER} ${GIT_PASSWORD}
+
+RUN --mount=type=secret,id=git-user --mount=type=secret,id=git-password /var/www/build.sh ${SERVER_TYPE} $(cat /run/secrets/git-user) $(cat /run/secrets/git-password)

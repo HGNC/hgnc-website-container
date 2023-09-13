@@ -1,8 +1,9 @@
 #!/bin/bash
 
 SERVER_TYPE=$1
-GIT_USER=$2
-GIT_PASSWORD=$3
+
+GIT_USER=$(cat /run/secrets/git-user)
+GIT_PASSWORD=$(cat /run/secrets/git-password)
 
 apt-get update -y
 apt-get upgrade -y
@@ -84,4 +85,6 @@ if [ "$SERVER_TYPE" == "DEV" ]; then
 else
     echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
     git clone --branch cloud-live https://$GIT_USER:$GIT_PASSWORD@github.com/HGNC/genenames_jekyll.git hgnc
+    cd /var/www/hgnc
+    rm -rf .git
 fi
