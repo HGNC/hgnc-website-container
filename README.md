@@ -2,6 +2,7 @@
 Contains the live HGNC website
 
 To use this repo you will need to clone. DO NOT DEVELOP ON THIS BRANCH AS IT IS THE LIVE SITE.
+To develop the site please use the dev branch.
 
 `git clone https://github.com/HGNC/hgnc-website-container.git hgnc-website-container-live`
 
@@ -16,4 +17,4 @@ To run the live HGNC site you must then run the image as a daemon like so:
 
 You can now access the site via [http://localhost:8080](http://localhost:8080)
 
-ONCE AGAIN DO NOT ADD OR COMMIT ANYTHING TO THIS REPO AS IT IS THE LIVE SITE.
+ONCE AGAIN DO NOT ADD OR COMMIT ANYTHING TO THIS REPO AS IT IS THE LIVE SITE. To develop the site please use the dev branch.
