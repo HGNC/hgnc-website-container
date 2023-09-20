@@ -48,6 +48,8 @@ git config --global user.email "kag56@cam.ac.uk"
 
 # build hgnc
 echo "Include /var/www/conf.d/jekyll.conf" >> /etc/apache2/apache2.conf
+echo ". /etc/environment" >> /etc/apache2/envvars
+
 ## Install ruby
 apt-get install -y ruby ruby-dev
 gem install nokogiri
@@ -75,4 +77,5 @@ apt-get install -y libtest-mockmodule-perl
 git submodule update --init --recursive
 cd /var/www/hgnc
 npm install
+gulp build-dev-docker
 # npm audit fix
