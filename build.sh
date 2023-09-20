@@ -47,6 +47,7 @@ a2enmod headers
 # build hgnc
 
 echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
+echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/hgnc
 rm -rf .git
 cd /var/www
