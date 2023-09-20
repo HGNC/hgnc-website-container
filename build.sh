@@ -48,7 +48,6 @@ git config --global user.email "kag56@cam.ac.uk"
 
 # build hgnc
 echo "Include /var/www/conf.d/jekyll.conf" >> /etc/apache2/apache2.conf
-echo ". /etc/environment" >> /etc/apache2/envvars
 
 ## Install ruby
 apt-get install -y ruby ruby-dev
@@ -77,5 +76,11 @@ apt-get install -y libtest-mockmodule-perl
 git submodule update --init --recursive
 cd /var/www/hgnc
 npm install
+echo "export DB_HOST=$DB_HOST" >> /etc/apache2/envvars
+echo "export DB_USER=$DB_USER" >> /etc/apache2/envvars
+echo "export DB_PASS=$DB_PASS" >> /etc/apache2/envvars
+echo "export DB_PORT=$DB_PORT" >> /etc/apache2/envvars
+echo "export SOLR_HOST=$SOLR_HOST" >> /etc/apache2/envvars
+echo "export SOLR_PORT=$SOLR_PORT" >> /etc/apache2/envvars
 gulp build-dev-docker
 # npm audit fix

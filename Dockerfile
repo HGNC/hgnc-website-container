@@ -2,6 +2,23 @@ FROM ubuntu/apache2
 LABEL Author="Kristian Gray <kag56@cam.ac.uk>"
 WORKDIR /var/www/
 
+ARG DB_HOST
+ARG DB_USER
+ARG DB_PASS
+ARG DB_PORT
+
+ARG SOLR_HOST
+ARG SOLR_PORT
+
+ENV DB_HOST $DB_HOST
+ENV DB_USER $DB_USER
+ENV DB_PASS $DB_PASS
+ENV DB_PORT $DB_PORT
+
+ENV SOLR_HOST $SOLR_HOST
+ENV SOLR_PORT $SOLR_PORT
+
+
 COPY . /var/www/.
 RUN /var/www/build.sh
 ENTRYPOINT [ "bash" ]
