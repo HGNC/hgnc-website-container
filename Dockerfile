@@ -4,3 +4,4 @@ WORKDIR /var/www/
 
 COPY . /var/www/.
 RUN /var/www/build.sh
+ENTRYPOINT [ "bash" ]
