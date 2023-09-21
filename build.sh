@@ -76,11 +76,5 @@ apt-get install -y libtest-mockmodule-perl
 git submodule update --init --recursive
 cd /var/www/hgnc
 npm install
-echo "export DB_HOST=$DB_HOST" >> /etc/apache2/envvars
-echo "export DB_USER=$DB_USER" >> /etc/apache2/envvars
-echo "export DB_PASS=$DB_PASS" >> /etc/apache2/envvars
-echo "export DB_PORT=$DB_PORT" >> /etc/apache2/envvars
-echo "export SOLR_HOST=$SOLR_HOST" >> /etc/apache2/envvars
-echo "export SOLR_PORT=$SOLR_PORT" >> /etc/apache2/envvars
-gulp build-dev-docker
+gulp build-dev
 # npm audit fix
