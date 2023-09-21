@@ -66,7 +66,7 @@ npm install -g gulp-cli gulp
 npm install -g karma-cli
 
 ## Install perl modules
-apt-get install -y libthrowable-error-perl
+apt-get install -y libthrowable-perl
 apt-get install -y libtest-www-mechanize-perl
 apt-get install -y libdbd-mock-perl
 apt-get install -y libtest-mockobject-perl
