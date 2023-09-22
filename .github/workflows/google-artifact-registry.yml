@@ -1,0 +1,46 @@
+name: GAR_release
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  docker-release:
+    name: Docker release to Google Artifact Registry
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
+
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - id: checkout
+        name: checkout
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+          token: ${{ secrets.GH_PAT }}
+
+      - id: install-gcloud
+        name: install the gcloud cli
+        uses: google-github-actions/setup-gcloud@v0
+        with:
+          project_id: ${{ secrets.GOOGLE_HGNC_PREOJECT }}
+          service_account_key: ${{ secrets.GOOGLE_ARTIFACT_REPO_SA_KEY }}
+          export_default_credentials: true
+
+      - id: build-and-push
+        name: build and push
+        env:
+          GOOGLE_PROJECT: ${{ secrets.GOOGLE_HGNC_PREOJECT }}
+        run: |
+          gcloud auth configure-docker europe-west2-docker.pkg.dev
+          docker build -t europe-west2-docker.pkg.dev/prj-ext-dev-hgnc-cloud-ls/hgnc-docker-registry/hgnc-website-container:latest .
+          docker push europe-west2-docker.pkg.dev/prj-ext-dev-hgnc-cloud-ls/hgnc-docker-registry/hgnc-website-container:latest
+          
+
+
+
+
+
+          
