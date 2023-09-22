@@ -25,7 +25,7 @@ jobs:
         name: install the gcloud cli
         uses: google-github-actions/setup-gcloud@v0
         with:
-          project_id: ${{ secrets.GOOGLE_HGNC_PREOJECT }}
+          project_id: ${{ secrets.GOOGLE_HGNC_PROJECT }}
           service_account_key: ${{ secrets.GOOGLE_ARTIFACT_REPO_SA_KEY }}
           export_default_credentials: true
 
