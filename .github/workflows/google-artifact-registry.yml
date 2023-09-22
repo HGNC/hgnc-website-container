@@ -26,7 +26,7 @@ jobs:
         uses: google-github-actions/setup-gcloud@v0
         with:
           project_id: ${{ secrets.GOOGLE_HGNC_PROJECT }}
-          service_account_key: ${{ secrets.GOOGLE_ARTIFACT_REPO_SA_KEY }}
+          service_account_key: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS }}
           export_default_credentials: true
 
       - id: build-and-push
