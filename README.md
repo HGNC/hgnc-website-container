@@ -1,9 +1,9 @@
-# hgnc-website-container
+# hgnc-website-container: branch dev (i.e HGNC dev)
 Contains the dev HGNC website
 
 To use this repo you will need to clone this repo onto your machine.
 
-`git clone https://github.com/HGNC/hgnc-website-container.git hgnc-website-container-dev`
+`git clone -b dev https://github.com/HGNC/hgnc-website-container.git hgnc-website-container-dev`
 
 ## HGNC development
 To develop the HGNC website you should build the image using the following command:
