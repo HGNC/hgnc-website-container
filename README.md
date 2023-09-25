@@ -1,4 +1,4 @@
-# hgnc-website-container: branch dev (i.e HGNC dev)
+# hgnc-website-container: branch hgnc-dev
 Contains the dev HGNC website
 
 To use this repo you will need to clone this repo onto your machine.
