@@ -44,11 +44,11 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 
-# build hgnc
+# build vgnc
 
 echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
 echo ". /etc/environment" >> /etc/apache2/envvars
-cd /var/www/hgnc
+cd /var/www/vgnc
 rm -rf .git
 cd /var/www
 rm -rf .git .gitignore .gitmodules
