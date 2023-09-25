@@ -31,6 +31,17 @@ apt-get install -y libemail-valid-perl
 apt-get install -y libencoding-fixlatin-perl
 apt-get install -y libfurl-perl
 apt-get install -y libapache-dbi-perl
+apt-get install -y libthrowable-perl
+## VGNC
+apt-get install -y libwww-perl
+apt-get install -y liblwp-protocol-https-perl
+apt-get install -y libmailtools-perl
+apt-get install -y libparams-validationcompiler-perl
+apt-get install -y libdbix-class-perl
+apt-get install -y libdatetime-format-builder-perl
+apt-get install -y libdbix-class-timestamp-perl
+
+
 cpanm install Number::Convert::Roman
 cpanm install Time::HiRes
 cpanm -n Module::Spy
@@ -66,15 +77,16 @@ npm install -g gulp-cli gulp
 npm install -g karma-cli
 
 ## Install perl modules
-apt-get install -y libthrowable-perl
-apt-get install -y libtest-www-mechanize-perl
-apt-get install -y libdbd-mock-perl
-apt-get install -y libtest-mockobject-perl
-apt-get install -y libtest-exception-perl
-apt-get install -y libtest-mockmodule-perl
+# apt-get install -y libtest-www-mechanize-perl
+# apt-get install -y libdbd-mock-perl
+# apt-get install -y libtest-mockobject-perl
+# apt-get install -y libtest-exception-perl
+# apt-get install -y libtest-mockmodule-perl
+
+
 
 git submodule update --init --recursive
-cd /var/www/hgnc
+cd /var/www/vgnc
 npm install
 gulp build-dev
 # npm audit fix
