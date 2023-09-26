@@ -2,7 +2,7 @@ name: Docker Image CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "vgnc-live" ]
   
 
 jobs:
@@ -21,5 +21,5 @@ jobs:
       run: |
           export CR_PAT=${{ secrets.GHCR_PAT }}
           echo $CR_PAT | docker login ghcr.io -u KrisGray --password-stdin
-          docker build . --tag ghcr.io/hgnc/hgnc-website-container:live
-          docker push ghcr.io/hgnc/hgnc-website-container:live
+          docker build . --tag ghcr.io/hgnc/vgnc-website-container:live
+          docker push ghcr.io/hgnc/vgnc-website-container:live

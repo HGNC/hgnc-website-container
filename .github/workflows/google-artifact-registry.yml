@@ -1,7 +1,7 @@
 name: GAR_release
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "vgnc-live" ]
 
 jobs:
   docker-release:
@@ -30,8 +30,8 @@ jobs:
           GOOGLE_PROJECT: ${{ secrets.GOOGLE_HGNC_PROJECT }}
         run: |
           gcloud auth configure-docker europe-west2-docker.pkg.dev
-          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/hgnc-website-container:latest .
-          docker push europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/hgnc-website-container:latest
+          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/vgnc-website-container:latest .
+          docker push europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/vgnc-website-container:latest
           
 
 
