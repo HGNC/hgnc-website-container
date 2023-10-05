@@ -34,7 +34,7 @@ jobs:
         name: build and push
         run: |
           gcloud auth configure-docker europe-west2-docker.pkg.dev
-          docker build -t europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/vgnc-website-container:$DATETIME
+          docker build -t europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/vgnc-website-container:$DATETIME .
           docker push europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/vgnc-website-container:$DATETIME
           
 
