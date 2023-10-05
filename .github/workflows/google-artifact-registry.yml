@@ -9,6 +9,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - id: datetime
+        name: DateTime
+        run: echo "DATETIME=$(date +'%Y-%m-%dT%H.%M.%S')" >> "$GITHUB_ENV"
+      - id: project_id
+        name: Project_ID
+        run: echo "GCP_ID=${{ secrets.GOOGLE_HGNC_PROJECT }}" >> "$GITHUB_ENV"
       - id: checkout
         name: checkout
         uses: actions/checkout@v3
@@ -26,12 +32,10 @@ jobs:
 
       - id: build-and-push
         name: build and push
-        env:
-          GOOGLE_PROJECT: ${{ secrets.GOOGLE_HGNC_PROJECT }}
         run: |
           gcloud auth configure-docker europe-west2-docker.pkg.dev
-          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/vgnc-website-container:latest .
-          docker push europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/hgnc-docker-registry/vgnc-website-container:latest
+          docker build -t europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/vgnc-website-container:$DATETIME
+          docker push europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/vgnc-website-container:$DATETIME
           
 
 
