@@ -7,7 +7,9 @@ jobs:
   docker-release:
     name: Docker release to Google Artifact Registry
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: 'read'
+      id-token: 'write'
     steps:
       - id: datetime
         name: DateTime
@@ -34,10 +36,3 @@ jobs:
           gcloud auth configure-docker europe-west2-docker.pkg.dev
           docker build -t europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/hgnc-website-container:$DATETIME .
           docker push europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/hgnc-website-container:$DATETIME
-          
-
-
-
-
-
-          
