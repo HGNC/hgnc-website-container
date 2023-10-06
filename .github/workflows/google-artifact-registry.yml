@@ -7,7 +7,9 @@ jobs:
   docker-release:
     name: Docker release to Google Artifact Registry
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: 'read'
+      id-token: 'write'
     steps:
       - id: datetime
         name: DateTime
@@ -21,15 +23,13 @@ jobs:
         with:
           submodules: recursive
           token: ${{ secrets.GH_PAT }}
-
-      - id: install-gcloud
-        name: install the gcloud cli
-        uses: google-github-actions/setup-gcloud@v0
+      - id: 'auth'
+        uses: 'google-github-actions/auth@v1'
         with:
-          project_id: ${{ secrets.GOOGLE_HGNC_PROJECT }}
-          service_account_key: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS }}
-          export_default_credentials: true
-
+          workload_identity_provider: 'projects/605860336838/locations/global/workloadIdentityPools/github-2-artifact-reg/providers/github-actions'
+          service_account: 'sa-artifact-registry@prj-ext-dev-hgnc-cloud-ls.iam.gserviceaccount.com'
+      - name: 'Set up Cloud SDK'
+        uses: 'google-github-actions/setup-gcloud@v1'
       - id: build-and-push
         name: build and push
         run: |
