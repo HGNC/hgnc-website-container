@@ -31,6 +31,7 @@ apt-get install -y libemail-valid-perl
 apt-get install -y libencoding-fixlatin-perl
 apt-get install -y libfurl-perl
 apt-get install -y libapache-dbi-perl
+apt-get install -y libthrowable-perl
 cpanm install Number::Convert::Roman
 cpanm install Time::HiRes
 cpanm -n Module::Spy
