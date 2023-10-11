@@ -1,0 +1,18 @@
+<p>
+  We could not find your search term "<span
+    class="orange"
+    ng-bind="$ctrl.query"
+  ></span
+  >" within our database. Maybe try using wildcards such as
+  <span class="orange">{{ $ctrl.query }}*</span> or
+  <span class="orange">*{{ $ctrl.query }}</span>.
+</p>
+<div>
+  <p ng-switch-when="all">
+    You can search our site by a specific field as mentioned in the
+    <a href="/help/search#Search_everything_fields">search help</a>
+    (eg.
+    <a href="/tools/search/#!/?query=gene_symbol%3ABRAF">gene_symbol:BRAF</a>).
+  </p>
+</div>
+<p>View our search <a href="/help/search">help</a> page to find out more.</p>

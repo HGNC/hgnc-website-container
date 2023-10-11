@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <meta
+      name="Description"
+      content="The HGNC Comparison of Orthology Predictions (HCOP) search is a tool that integrates and displays the orthology assertions predicted for a specified human gene, or set of human genes, by eggNOG, Ensembl Compara, HGNC, HomoloGene, Inparanoid, NCBI Gene Orthology, OMA, OrthoDB, OrthoMCL, Panther, PhylomeDB, PomBase, TreeFam and ZFIN."
+    />
+    <title>
+      HCOP: Orthology Predictions Search | HUGO Gene Nomenclature Committee
+    </title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/hcop-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container">
+        <h1 class="title">
+          HCOP: Orthology Predictions Search
+          <a class="clickable help" title="Help" href="/help/hcop/"
+            ><i class="fa fa-question-circle"></i
+          ></a>
+        </h1>
+        <hcop-form></hcop-form>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/hcop-bf.js"></script>
+  </body>
+</html>

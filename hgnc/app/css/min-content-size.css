@@ -1,0 +1,114 @@
+@media (min-height: 1024px) {
+    div#main.container{
+      min-height: 880px;
+    }
+}
+
+@media (max-height: 1024px) {
+    div#main.container{
+      min-height: 880px;
+    }
+}
+
+@media (max-height: 960px) {
+    div#main.container{
+      min-height: 850px;
+    }
+}
+
+@media (max-height: 959px) {
+    div#main.container{
+      min-height: 670px;
+    }
+}
+
+
+@media (max-height: 800px) {
+    div#main.container{
+      min-height: 670px;
+    }
+}
+
+@media (max-height: 768px) {
+    div#main.container{
+      min-height: 640px;
+    }
+}
+
+@media (max-height: 740px) {
+    div#main.container{
+      min-height: 590px;
+    }
+}
+
+@media (max-height: 736px) {
+    div#main.container{
+      min-height: 600px;
+    }
+}
+
+@media (max-height: 667px) {
+    div#main.container{
+      min-height: 520px;
+    }
+}
+
+@media (max-height: 640px) {
+    div#main.container{
+      min-height: 490px;
+    }
+}
+
+@media (max-height: 600px) {
+    div#main.container{
+      min-height: 450px;
+    }
+}
+
+@media (max-height: 568px) {
+    div#main.container{
+      min-height: 420px;
+    }
+}
+
+@media (max-height: 533px) {
+    div#main.container{
+      min-height: 380px;
+    }
+}
+
+@media (max-height: 414px) {
+    div#main.container{
+      min-height: 300px;
+    }
+}
+
+@media (max-height: 384px) {
+    div#main.container{
+      min-height: 280px;
+    }
+}
+
+@media (max-height: 375px) {
+    div#main.container{
+      min-height: 260px;
+    }
+}
+
+@media (max-height: 360px) {
+    div#main.container{
+      min-height: 250px;
+    }
+}
+
+@media (max-height: 320px) {
+    div#main.container{
+      min-height: 210px;
+    }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    width: 970px;
+  }
+}

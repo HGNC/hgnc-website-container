@@ -1,0 +1,32 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use HGNC::DB::Accessor::Vdoc::NcbiSeqs;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $limit = $req->param('limit');
+
+my $report;
+
+if($limit && $limit =~ m/^[1]{1}$/) {
+  $report = HGNC::DB::Accessor::Vdoc::NcbiSeqs->new(limit => $limit)->report;
+}
+else {
+  $report = HGNC::DB::Accessor::Vdoc::NcbiSeqs->new()->report;
+}
+
+$r->content_type('text/plain; charset=UTF-8');
+if ($report) {
+  my @notes = @$report;
+  while (my $note = shift @notes) {
+    my $seq = $note->hseq_seq;
+    $seq =~ s{(.{60})}{$1\n}g;
+    $seq =~ s{\n$}{};
+    
+    my $row = sprintf ">HGNC:%s | %s\n%s\n", $note->hgnc_id, $note->symbol, $seq;
+    $r->print($row);
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <meta
+      name="google-site-verification"
+      content="iB6CDaJOk0oSF7ycFWLzFuPSBAEBPwaB0I-wWLH370Y"
+    />
+    <meta
+      name="Description"
+      content="The HGNC is a resource for approved human gene nomenclature containing ~42000 gene symbols and names and 1300+ gene families and sets"
+    />
+    <title>Home | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/home-bf.css"
+    />
+  </head>
+  <body class="home">
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+      <div class="jumbotron">
+        {% include bootstrap-mini-masthead.html %}
+        <div class="container">
+          <div class="larger-screens">
+            <!-- <div class="col-xs-12">
+              <div class="survey-container">
+                <p>Please complete our <a href="https://forms.gle/cDfgkNkkmnwe3cu98">survey</a> to help support the HGNC</p>
+              </div>
+            </div> -->
+            <div class="col-xs-12 logo">
+              <div class="hgnc-logo-block">
+                <h1>
+                  <img
+                    alt="HGNC - HUGO Gene Nomenclature Committee"
+                    src="/img/hgnc/logo/hgnc-logo-dark-bckgrnd-large.svg"
+                  />
+                  <!-- <img
+                    alt="HGNC - HUGO Gene Nomenclature Committee - Happy Holidays"
+                    src="/img/hgnc/logo/hgnc-logo-dark-bckgrnd-large-xmas-2.svg"
+                  /> -->
+                </h1>
+              </div>
+              <div class="tag-line">
+                The resource for approved human gene nomenclature
+              </div>
+            </div>
+            <div class="col-xs-12 search-container">
+              <div class="search-bar">
+                <search-bar></search-bar>
+              </div>
+            </div>
+            <div class="col-xs-12">
+              <db-last-updated></db-last-updated>
+            </div>
+            <div class="col-xs-12 game-notice">
+              <span>Guess the daily gene symbol with </span><a href="https://andrewholding.github.io/gene-wordle/" target="_blank">Genele</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/home-bf.js"></script>
+  </body>
+</html>

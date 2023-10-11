@@ -1,0 +1,197 @@
+<!--p>This is HCOP {{ctrl.hcop.gene_name}}</p-->
+<div class="panel panel-primary hcop-result">
+  <div class="panel-heading container-fluid">
+    <div class="row">
+      <div class="col-sm-2">
+        <h2>
+          <a role="button" class="title" ng-click="ctrl.togglePanel();">
+            <i
+              style="vertical-align: middle;"
+              class="far fa-caret-square-up"
+              ng-class="{'fa-caret-square-up': ctrl.panelOpen, 'fa-caret-square-down': !ctrl.panelOpen}"
+            ></i>
+            <span ng-bind="ctrl.hcop.species_name"></span>
+          </a>
+        </h2>
+        <img title="{{ ctrl.taxIdsToLatinName[ctrl.hcop.tax_id] }}" ng-src="{{ ctrl.taxIdsToImg[ctrl.hcop.tax_id] }}" />
+      </div>
+      <div class="col-sm-10">
+        <dl class="dl-horizontal">
+          <dt>{{ ctrl.hcop.class }} symbol</dt>
+          <dd>
+            <strong
+              ><a-recog-self
+                data-href="ctrl.hcop.gene_symbol_link"
+                data-bind="ctrl.hcop.gene_symbol"
+                class="hcop-symbol"
+              ></a-recog-self
+            ></strong>
+            <i
+              class="fa fa-info-circle clickable"
+              popover-trigger="mouseenter"
+              uib-popover="Source: {{ ctrl.hcop.gene_symbol_source }}"
+              popover-placement="right"
+            ></i>
+          </dd>
+          <dt>{{ ctrl.hcop.class }} name</dt>
+          <dd>
+            <span ng-bind="ctrl.hcop.gene_name"></span>
+            <i
+              class="fa fa-info-circle clickable"
+              popover-trigger="mouseenter"
+              uib-popover="Source: {{ ctrl.hcop.gene_name_source }}"
+              popover-placement="right"
+            ></i>
+          </dd>
+          <dt>Locus type</dt>
+          <dd>
+            <span ng-bind="ctrl.hcop.locus_type"></span>
+            <i
+              class="fa fa-info-circle clickable"
+              popover-trigger="mouseenter"
+              uib-popover="Source: {{ ctrl.hcop.locus_type_source }}"
+              popover-placement="right"
+            ></i>
+          </dd>
+          <dt>Chromosomal location</dt>
+          <dd ng-bind="ctrl.hcop.chrom_location"></dd>
+          <dt>Gene resources</dt>
+          <dd>
+            <span ng-if="ctrl.hcop.mod_id"
+              ><a-recog-self
+                ng-if="ctrl.hcop.tax_id === '9606'"
+                data-href="'/data/gene-symbol-report/#!/hgnc_id/' + ctrl.hcop.mod_id"
+                data-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-hgnc"
+              ></a-recog-self>
+              <a
+                ng-if="ctrl.hcop.tax_id === '10090'"
+                ng-href="http://www.informatics.jax.org/marker/{{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-mgi"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '10116'"
+                ng-href="http://rgd.mcw.edu/tools/genes/genes_view.cgi?id={{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-rgd"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '9031'"
+                ng-href="http://birdgenenames.org/cgnc/GeneReport?id={{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-cgnc"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '8364'"
+                ng-href="http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId={{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-xenbase"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '7955'"
+                ng-href="http://zfin.org/{{ ctrl.hcop.mod_id }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-zfin"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '7227'"
+                ng-href="http://flybase.org/reports/{{ ctrl.hcop.mod_id }}.html"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-flybase"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '6239'"
+                ng-href="https://wormbase.org/species/c_elegans/gene/{{ ctrl.hcop.mod_id }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-wormbase"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '4932'"
+                ng-href="https://www.yeastgenome.org/locus/{{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-sgd"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '284812'"
+                ng-href="{{ ctrl.hcop.mod_id }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-pombe"
+                external-to-tab
+              ></a>
+              <a
+                ng-if="ctrl.hcop.tax_id === '9913'"
+                ng-href="http://www.bovinegenome.org/genepages/btau40/genes/{{
+                  ctrl.hcop.mod_id
+                }}"
+                ng-bind="ctrl.hcop.mod_id"
+                class="hgnc-icon hgnc-icon-bgd"
+                external-to-tab
+              ></a
+            ></span>
+
+            <a
+              ng-if="ctrl.hcop.vgnc_id"
+              class="hgnc-icon hgnc-icon-vgnc"
+              external-to-tab
+              ng-bind="ctrl.hcop.vgnc_id"
+              ng-href="https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/{{
+                ctrl.hcop.vgnc_id
+              }}"
+            ></a>
+            <a
+              ng-if="ctrl.hcop.ensembl_id"
+              class="hgnc-icon hgnc-icon-ensembl"
+              external-to-tab
+              ng-bind="ctrl.hcop.ensembl_id"
+              ng-href="https://www.ensembl.org/id/{{ ctrl.hcop.ensembl_id }}"
+            ></a>
+            <a
+              ng-if="ctrl.hcop.ncbi_gene_id"
+              class="hgnc-icon hgnc-icon-ncbi"
+              external-to-tab
+              ng-bind="ctrl.hcop.ncbi_gene_id"
+              ng-href="https://www.ncbi.nlm.nih.gov/gene/{{
+                ctrl.hcop.ncbi_gene_id
+              }}"
+            ></a>
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body container-fluid" ng-show="ctrl.panelOpen">
+    <div
+      ng-repeat="org in ctrl.hcop.predictions"
+      ng-class-even="'zebra'"
+      class="prediction-container"
+      ng-class="{'first-org':$first}"
+    >
+      <hcop-prediction
+        data-prediction="prediction"
+        reciprocal-search="ctrl.onReciprocalSearch(qtype, query, species)"
+        ng-repeat="prediction in org"
+        ng-class-even="'even'"
+        ng-class="{'first-pred':$first}"
+      ></hcop-prediction>
+    </div>
+  </div>
+</div>

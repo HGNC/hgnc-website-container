@@ -1,0 +1,7 @@
+---
+layout: post
+title:  "New HCOP Orthology Predictions Search Tool released!"
+date:   2014-07-21
+---
+
+A new and improved version of our [HCOP tool](/cgi-bin/hcop) has been released. This updated version of HCOP includes ortholog data from [eggNOG](http://eggnog.embl.de/version_4.0.beta/), [Ensembl Compara](https://www.ensembl.org/info/genome/compara/index.html), [HGNC](/), [HomoloGene](https://www.ncbi.nlm.nih.gov/homologene), [Inparanoid](http://inparanoid8.sbc.su.se/cgi-bin/index.cgi), [OMA](http://omabrowser.org/), [OrthoDB](http://orthodb.org/), [OrthoMCL](http://orthomcl.org/orthomcl/), [Panther](http://www.pantherdb.org/), [PhylomeDB](http://phylomedb.org/), [TreeFam](http://www.treefam.org) and [ZFIN](http://zfin.org/). The new HCOP also features a revamped, more user-friendly interface and ortholog data for three new species, with pig, xenopus and anole lizard being the first new species to be added. For more information about the new HCOP please visit the [HCOP help](internal:node/836) page. Due to this new version of HCOP we have frozen the data in the archived version of HCOP as it stood on December 1st 2014. We will remove the HCOP (archive) page from this website at the end of February 2015. Please contact us if this is likely to cause problems for you.

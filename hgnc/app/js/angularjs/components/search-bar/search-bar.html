@@ -1,0 +1,27 @@
+<div class="input-group">
+  <div class="query-group">
+    <input
+      type="text"
+      id="q"
+      class="form-control"
+      name="query"
+      ng-model="vm.query"
+      placeholder="Search symbols, keywords or IDs"
+      ng-keypress="vm.keypressSearch($event, vm.query)"
+    />
+    <div class="input-group-addon help">
+      <a class="help" title="Help" href="/help/search">
+        <i class="fa fa-question-circle fa-lg"></i>
+      </a>
+    </div>
+    <div class="input-group-btn search">
+      <button
+        class="btn btn-default"
+        name="submit"
+        ng-click="vm.search(vm.query)"
+      >
+        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>

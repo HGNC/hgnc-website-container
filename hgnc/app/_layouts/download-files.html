@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="DownloadFilesCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>
+      Statistics &amp; download files | HUGO Gene Nomenclature Committee
+    </title>
+    <meta
+      name="Description"
+      content="The HUGO Gene Nomenclature Committee (HGNC) Statistics & downloads page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports within the database. The tables also enables the users to download the data in text (tsv) or JSON format, or link to our custom download application for the chosen dataset."
+    />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/download-files-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">
+          Statistics &amp; download files
+          <a
+            class="clickable help"
+            title="Help"
+            href="/help/statistics-and-downloads/"
+          >
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <form name="choose-chr" novalidate>
+          <div class="form-group">
+            <label for="chr-field" class="control-label"
+              >Filter statistics and download files by chromosome</label
+            >
+            <select
+              id="chr-field"
+              class="form-control"
+              ng-model="vm.chr"
+              ng-change="vm.updateStats()"
+            >
+              <option selected="" value="all">All chromosomes</option>
+              <option value="1">Chromosome 1</option>
+              <option value="2">Chromosome 2</option>
+              <option value="3">Chromosome 3</option>
+              <option value="4">Chromosome 4</option>
+              <option value="5">Chromosome 5</option>
+              <option value="6">Chromosome 6</option>
+              <option value="7">Chromosome 7</option>
+              <option value="8">Chromosome 8</option>
+              <option value="9">Chromosome 9</option>
+              <option value="10">Chromosome 10</option>
+              <option value="11">Chromosome 11</option>
+              <option value="12">Chromosome 12</option>
+              <option value="13">Chromosome 13</option>
+              <option value="14">Chromosome 14</option>
+              <option value="15">Chromosome 15</option>
+              <option value="16">Chromosome 16</option>
+              <option value="17">Chromosome 17</option>
+              <option value="18">Chromosome 18</option>
+              <option value="19">Chromosome 19</option>
+              <option value="20">Chromosome 20</option>
+              <option value="21">Chromosome 21</option>
+              <option value="22">Chromosome 22</option>
+              <option value="X">Chromosome X</option>
+              <option value="Y">Chromosome Y</option>
+              <option value="mitochondria">Mitochondrial</option>
+            </select>
+          </div>
+        </form>
+
+        <div
+          class="panel panel-primary"
+          ng-if="vm.referenceStats.groups.length"
+          ng-cloak
+        >
+          <div class="panel-heading">
+            Statistics <span ng-bind="vm.statTitle"></span>
+          </div>
+          <div class="table-responsive panel-body">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Locus Group</th>
+                  <th colspan="2">Total by Locus Group</th>
+                  <th>Locus Type</th>
+                  <th colspan="2">Total by Locus Type</th>
+                </tr>
+              </thead>
+              <tbody
+                ng-repeat="g in vm.referenceStats.groups"
+                ng-if="g.count"
+                ng-class="{'stripe': $odd}"
+              >
+                <tr>
+                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                  <td rowspan="{[{ g.types.length }]}">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_groups/{[{ g.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_groups/{[{ g.file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ g.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                  <td rowspan="1" ng-bind="g.types[0].type"></td>
+                  <td rowspan="1" ng-bind="g.types[0].count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/{[{ g.types[0].file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ g.types[0].custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+                <tr ng-repeat="t in g.types" ng-hide="$first">
+                  <td rowspan="1" ng-bind="t.type"></td>
+                  <td rowspan="1" ng-bind="t.count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/{[{ t.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/{[{ t.file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ t.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Approved Symbols</th>
+                  <td rowspan="1">{[{vm.referenceStats.total}]}</td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/{[{ vm.nonAltLociFile }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/{[{ vm.nonAltLociFile }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ vm.nonAltLociCustD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div
+          class="panel panel-primary"
+          ng-if="vm.altLociStats.groups.length"
+          ng-cloak
+        >
+          <div class="panel-heading">
+            Alternative Loci Statistics <span ng-bind="vm.statTitle"></span>
+          </div>
+          <div class="table-responsive panel-body">
+            <table class="table table-bordered">
+              <thead ng-if="vm.altLociStats.groups.length">
+                <tr>
+                  <th>Locus Group</th>
+                  <th colspan="2">Total by Locus Group</th>
+                  <th>Locus Type</th>
+                  <th colspan="2">Total by Locus Type</th>
+                </tr>
+              </thead>
+              <tbody
+                ng-repeat="g in vm.altLociStats.groups"
+                ng-if="g.count"
+                ng-class="{'stripe': $odd}"
+              >
+                <tr>
+                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                  <td rowspan="{[{ g.types.length }]}">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_groups/{[{ g.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_groups/{[{ g.file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ g.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                  <td rowspan="1" ng-bind="g.types[0].type"></td>
+                  <td rowspan="1" ng-bind="g.types[0].count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/{[{ g.types[0].file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ g.types[0].custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+                <tr ng-repeat="t in g.types" ng-hide="$first">
+                  <td rowspan="1" ng-bind="t.type"></td>
+                  <td rowspan="1" ng-bind="t.count"></td>
+                  <td rowspan="1">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/{[{ t.file }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/{[{ t.file }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ t.custD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="4">Total Approved Symbols</th>
+                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                    {[{vm.altLociStats.total}]}
+                  </td>
+                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/{[{ vm.altLociFile }]}.txt"
+                      title="Text file in tsv format"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/txt-file.svg"
+                        alt="text file"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/{[{ vm.altLociFile }]}.json"
+                      title="JSON file"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/json-file.svg"
+                        alt="json"
+                        class="file-icon"
+                      />
+                    </a>
+                    <a
+                      href="{[{ vm.altLociCustD }]}"
+                      title="Go to custom downloads application"
+                      class="img-link" target="_blank"
+                    >
+                      <img
+                        src="/img/icon/file/edit-file.svg"
+                        alt="custom"
+                        class="file-icon"
+                      />
+                    </a>
+                  </td>
+                  <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">
+                    {[{vm.altLociStats.total}]}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <p>
+          <strong>Last updated:</strong>
+          <span ng-bind="vm.referenceStats.date"></span>
+        </p>
+        <h2>Globus file transfer <img id="globus-logo" src="/img/external-resource/logo/globus.svg" alt="Globus.org Logo"></h2>
+        <p>
+          Globus is a non-profit service for secure, reliable research data management and transfer.
+          Transferring files via Globus is quick and is not affected by network glitches that may corrupt the transferred file.
+          All of our files on this page can be downloaded from Globus and this is the preferred method for file transfer if you
+          want to download more than one file, as it is far quicker for the user.
+          Help on using Globus and how to retrieve our files via the resource can be found in our <a href="/help/globus/">Globus help page</a>.
+        </p>
+        <p>If you know about Globus and you have used this resource before, a link to our collection to use with the File Manager can be found below:</p>
+        <ul>
+          <li><a href="https://app.globus.org/file-manager?origin_id=6f70c1b4-b824-11e9-98d7-0a63aa6b37da&origin_path=%2Fgridftp%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2F">EMBL-EBI Public Endport - HGNC</a></li>
+        </ul>
+        <p>For more information about Globus and to watch a video about the data management tool, please visit the <a href="https://www.globus.org/what-we-do">What We Do</a> page at Globus.org</p>
+        <h2>Complete dataset download links</h2>
+        <ul class="dataset-list">
+          <li>
+            Complete HGNC approved dataset
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt"
+              ><img
+                src="/img/icon/file/txt-file.svg"
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json"
+              ><img
+                src="/img/icon/file/json-file.svg"
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+          <li>
+            HGNC genes within groups dataset
+            <a href="/cgi-bin/genegroup/download-all"
+              ><img
+                src="/img/icon/file/txt-file.svg"
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a href="/cgi-bin/genegroup/download-all?format=json"
+              ><img
+                src="/img/icon/file/json-file.svg"
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+          <li>
+            Withdrawn symbol reports
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt"
+              ><img
+                src="/img/icon/file/txt-file.svg"
+                alt="text"
+                class="file-icon"
+            /></a>
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.json"
+              ><img
+                src="/img/icon/file/json-file.svg"
+                alt="json"
+                class="file-icon"
+            /></a>
+          </li>
+          <li class="no-img-link">
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/lsdb_links.txt.gz"
+              >Locus specific database links</a
+            >
+          </li>
+          <li class="no-img-link top-padded">
+            <a
+              href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/csv/genefamily_db_tables"
+              >Gene group database table files (i.e full group hierarchy)</a
+            >
+          </li>
+        </ul>
+
+        <h2>Archived complete HGNC datasets</h2>
+        <p>
+          The HGNC now archive the complete HGNC dataset and withdrawn files (both tab
+          separated and JSON formats) each month and each quarter. You may find
+          these files in the
+          <a
+            href="//ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/"
+            target="_blank"
+            >archive</a
+          >
+          section of our FTP site. View our <a href="/download/archive">HGNC complete set archive</a>
+          page for more information about the files and the archive itself.
+        </p>
+
+        <h2>Help &amp; information</h2>
+        <p>
+          A comprehensive list of all the columns contained within the download
+          files, can be found in the
+          <a href="/help/statistics-and-downloads/"
+            >Statistics &amp; downloads help</a
+          >
+          page.
+        </p>
+        <ul>
+          <li>
+            Click on the
+            <img
+              src="/img/icon/file/txt-file.svg"
+              alt="text"
+              class="file-icon"
+            />
+            icon to download the fields as a tab delimited text file. Columns
+            the contain multiple values will be double quoted and the values
+            within delimited by a pipe (i.e |).
+          </li>
+          <li>
+            Click on the
+            <img
+              src="/img/icon/file/json-file.svg"
+              alt="json"
+              class="file-icon"
+            />
+            icon to download as a json file.
+          </li>
+          <li>
+            Click on the
+            <img
+              src="/img/icon/file/edit-file.svg"
+              alt="custom"
+              class="file-icon"
+            />
+            icon to use the
+            <a href="/download/custom/">Custom Downloads</a> page to select
+            which <a href="/download/custom/">fields</a> are in the download
+          </li>
+          <li>
+            Fields found within the
+            <a class="button_text"
+              ><img
+                src="/img/icon/file/txt-file.svg"
+                alt="text"
+                class="file-icon"
+            /></a>
+            and
+            <a class="button_json"
+              ><img
+                src="/img/icon/file/json-file.svg"
+                alt="json"
+                class="file-icon"
+            /></a>
+            files can be found within the
+            <a href="/help/statistics-and-downloads/"
+              >Statistics &amp; downloads help</a
+            >
+            page.
+          </li>
+        </ul>
+        <h2>Data release policy</h2>
+        <p>
+          No restrictions are imposed on access to, or use of, the data provided by the HGNC,
+          which are provided to enhance knowledge and encourage progress in the scientific community.
+          The HGNC provides these data in good faith, but make no warranty, express or implied, nor
+          assume any legal liability or responsibility for any purpose for which they are used.
+        </p>
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/download-files-bf.js"></script>
+  </body>
+</html>

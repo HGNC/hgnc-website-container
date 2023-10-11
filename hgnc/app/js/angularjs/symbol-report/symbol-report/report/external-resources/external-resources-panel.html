@@ -1,0 +1,47 @@
+<div class="hgnc-table">
+  <div ng-repeat="section in $ctrl.sections" ng-if="$index % 2 == 0" class="row">
+    <div class="section col-sm-12 col-xs-12" ng-class="$first && $last ? 'col-md-12' : 'col-md-6'">
+      <div class="tr"
+           ng-repeat="extRes in $ctrl.sections[$index]"
+           ng-class="{'set-middle': ! $first}"
+           ng-show="$first || $ctrl.listOpen[extRes.type]">
+        <div class="th">
+          <div ng-if="$first">
+            <a ng-click="$ctrl.toggleList(extRes.type);" ng-if="! $last" class="clickable"><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+            {{ extRes.type }}
+          </div>
+        </div>
+        <div class="td">
+          <a ng-if="extRes.url" href="{{ extRes.url }}" external-to-tab>{{ extRes.id }}</a>
+          <span ng-if="! extRes.url">{{ extRes.id }}</span>
+          <curated source="extRes.source"></curated>
+        </div>
+        <div class="td extra-link-set">
+          <span ng-repeat="link in extRes.links" class="extra-link" ng-class="{'comma': !$last}"><a href="{{ link.url }}" external-to-tab>{{ link.type }}</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section col-md-6 col-sm-12 col-xs-12">
+      <div class="tr"
+           ng-repeat="extRes in $ctrl.sections[$index + 1]"
+           ng-class="{'set-middle': ! $first}"
+           ng-show="$first || $ctrl.listOpen[extRes.type]">
+        <div class="th">
+          <div ng-if="$first">
+            <a ng-click="$ctrl.toggleList(extRes.type);" ng-if="! $last" class="clickable"><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+            {{ extRes.type }}
+          </div>
+        </div>
+        <div class="td">
+          <a ng-if="extRes.url" href="{{ extRes.url }}" external-to-tab>{{ extRes.id }}</a>
+          <span ng-if="! extRes.url">{{ extRes.id }}</span>
+          <curated source="extRes.source"></curated>
+        </div>
+        <div class="td extra-link-set">
+          <span ng-repeat="link in extRes.links" class="extra-link" ng-class="{'comma': !$last}"><a href="{{ link.url }}" external-to-tab>{{ link.type }}</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

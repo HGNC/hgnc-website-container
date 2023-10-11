@@ -1,0 +1,49 @@
+<div id="main" class="container page" ng-cloak>
+  <div id="spinner-container" ng-show="vm.spin">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+  </div>
+  <div class="row title-bar" ng-if="vm.data">
+    <div class="page-title">
+      <h1 class="gene-symbol">
+        <span class="title-label">Symbol report for</span>&nbsp;<span ng-bind="vm.data.symbol"></span>
+      </h1>
+      <!--span class="name" ng-bind="vm.data.name"></span-->
+      <tag label="'Placeholder symbol'"
+        tooltip-text="'If you have functional data about this gene or its product(s) please contact us.'"
+        ng-if="vm.data.placeholder === 1 && vm.data.stable_symbol !== 1" class="placeholder"></tag>
+      <tag label="'Ambiguous'" tooltip-text="'The locus type of this gene is ambiguous.'"
+        ng-if="vm.data.ambiguous === 1" class="ambiguous"></tag>
+      <tag label="'Stable symbol'"
+        tooltip-text="'This gene symbol has been reviewed and is considered by the HGNC to be stable.'"
+        ng-if="vm.data.stable_symbol === 1" class="stable"></tag>
+      <a class="clickable help" title="Help" href="/help/symbol-report"><i class="fa fa-question-circle"></i></a>
+      <div class="withdrawn-warning"
+        ng-if="vm.data.status === 'Entry Withdrawn' || vm.data.status === 'Symbol Withdrawn'">
+        <i class="fa fa-exclamation-triangle"></i>&nbsp;This record has
+        been withdrawn by HGNC
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav nav-tabs nav-tabs-responsive" ng-if="vm.data">
+    <li role="presentation" class="active">
+      <a href="#report" id="report-tab" role="tab" data-toggle="tab" aria-controls="report" aria-expanded="true">
+        <span class="text">Report</span>
+      </a>
+    </li>
+    <li role="presentation" class="next"
+      ng-if="vm.data.hcop_symbol && vm.data.status !== 'Entry Withdrawn' && vm.data.status !== 'Symbol Withdrawn'">
+      <a href="#hcop" id="hcop-tab" role="tab" data-toggle="tab" aria-controls="hcop"
+        ng-click="vm.getHCOP(vm.data.hgnc_id)">
+        <span class="text">HCOP homology predictions</span>
+      </a>
+    </li>
+  </ul>
+
+  <div id="myTabContent" class="tab-content">
+    <div role="tabpanel" class="tab-pane fade in active report" id="report" aria-labelledby="report-tab"
+      ng-include="'symbol-report/symbol-report/report.html'"></div>
+    <div role="tabpanel" class="tab-pane fade hcop" id="hcop" aria-labelledby="hcop-tab"
+      ng-include="'symbol-report/symbol-report/hcop.html'"></div>
+  </div>
+</div>

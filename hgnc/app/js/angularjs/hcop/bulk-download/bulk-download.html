@@ -1,0 +1,80 @@
+<script type="text/ng-template" id="bulk-help.html">
+  <p>Download pre-computed files containing HCOP data from our FTP site. For more information on what data are available please see the <a href="/help/hcop/">HCOP help</a> page.</p>
+</script>
+
+<div class="bulk-downloads-container">
+  <div class="row">
+    <field-set class="col-xs-12">
+      <legend>
+        Bulk Downloads
+        <i
+          class="fa fa-question-circle clickable"
+          popover-trigger="outsideClick"
+          uib-popover-template="'bulk-help.html'"
+          popover-placement="right"
+        ></i>
+      </legend>
+      <div class="row">
+        <div class="col-xs-12">
+          <form novalidate>
+            Download all human -
+            <select ng-model="ctrl.bulkOrth">
+              <option value="chimpanzee">Chimp</option>
+              <option value="macaque">Macaque</option>
+              <option value="mouse">Mouse</option>
+              <option value="rat">Rat</option>
+              <option value="dog">Dog</option>
+              <option value="horse">Horse</option>
+              <option value="cattle">Cattle</option>
+              <option value="pig">Pig</option>
+              <option value="opossum">Opossum</option>
+              <option value="platypus">Platypus</option>
+              <option value="chicken">Chicken</option>
+              <option value="anole_lizard">Anole lizard</option>
+              <option value="xenopus">Xenopus</option>
+              <option value="zebrafish">Zebrafish</option>
+              <option value="c.elegans">C.elegans</option>
+              <option value="fruitfly">Fruitfly</option>
+              <option value="s.cerevisae">S.cerevisae</option>
+            </select>
+            ortholog data as a
+            <select ng-model="ctrl.bulkOrthCols">
+              <option value="six">6 column</option>
+              <option value="fifteen">15 column</option>
+            </select>
+            tab delimited text file
+            <button
+              id="hcop-dl-comp"
+              class="btn btn-default btn-xs"
+              type="submit"
+              ng-click="ctrl.downloadComparisons()"
+            >
+              Download
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <form novalidate>
+            <strong>Or</strong>
+            download all human ortholog data as a
+            <select ng-model="ctrl.bulkAllCols">
+              <option value="seven">7 column</option>
+              <option value="sixteen">16 column</option>
+            </select>
+            tab delimited text file
+            <button
+              id="hcop-dl-all"
+              class="btn btn-default btn-xs"
+              type="submit"
+              ng-click="ctrl.downloadAll()"
+            >
+              Download
+            </button>
+          </form>
+        </div>
+      </div>
+    </field-set>
+  </div>
+</div>

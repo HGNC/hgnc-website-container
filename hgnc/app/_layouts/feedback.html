@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js hello" ng-controller="FeedbackCtrl as vm" ng-cloak>
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>Feedback | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/feedback-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page symbol-report">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container">
+        <h1 class="title">Feedback</h1>
+        <p>
+          The HGNC always welcome users' feedback to help us improve the
+          services we provide. If you have any comments or suggestions please
+          let us know using the form below. If you choose to leave the name
+          field blank your comments will be regarded as being anonymous. Please
+          state clearly if you would like to receive a reply, and if so include
+          a valid email address.
+        </p>
+        <!-- <p>
+          <strong
+            ><span style="color: #339966"
+              >Due to the festive holiday period there may be a slight delay in
+              responding to email requests and queries until</span
+            >
+            <span style="color: #DD100F">5th January 2023</span>.</strong
+          >
+        </p>
+        <p>
+          <strong
+            ><span style="color: #339966"
+              >We wish all our users happy and healthy holidays and good wishes
+              for 2023.</span
+            ></strong
+          >
+        </p> -->
+        <hr />
+        <form name="feedbackForm" class="form feedback-form" novalidate>
+          <div class="form-group">
+            <label for="name-field" class="control-label">Name</label>
+            <input
+              name="name"
+              type="text"
+              class="form-control"
+              id="name-field"
+              placeholder=""
+              ng-model="vm.name"
+            />
+          </div>
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <label for="email-field" class="control-label"
+              >Email address <sup style="color: red">*</sup></label
+            >
+            <input
+              name="email"
+              type="email"
+              class="form-control"
+              id="email-field"
+              placeholder="eg. name@my-domain.com"
+              required
+              ng-model="vm.email"
+            />
+            <p
+              class="help-block error"
+              ng-if="feedbackForm.email.$error.required"
+            >
+              Email is required
+            </p>
+            <p class="help-block error" ng-if="feedbackForm.email.$error.email">
+              The email address is invalid
+            </p>
+          </div>
+          <div class="form-group">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" ng-model="vm.newsletter" /> Receive
+                newsletter
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" ng-model="vm.changes" /> Receive
+                symbol changes notification email
+              </label>
+            </div>
+          </div>
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <label for="feedback-text-field" class="control-label"
+              >Message <sup style="color: red">*</sup></label
+            >
+            <textarea
+              name="message"
+              class="form-control"
+              id="feedback-text-field"
+              placeholder=""
+              rows="14"
+              required
+              ng-model="vm.message"
+            ></textarea>
+            <p
+              class="help-block error"
+              ng-if="feedbackForm.email.$error.required"
+            >
+              Please supply a feedback message
+            </p>
+          </div>
+
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <div class="checkbox">
+              <label class="control-label" for="consent">
+                <input
+                  id="consent"
+                  type="checkbox"
+                  ng-model="vm.consent"
+                  name="consent"
+                  class="form-control"
+                  required
+                />
+                <sup style="color: red">*</sup>We may store your name &amp;
+                email address for our own records &amp; internal use only
+                (please see our
+                <a
+                  href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc-requests-and-feedback"
+                  >Privacy notice</a
+                >). Please tick the box if you agree to this.
+              </label>
+            </div>
+            <p
+              class="help-block error"
+              ng-if="feedbackForm.consent.$error.required"
+            >
+              You must give your consent for using your personal details as
+              described in our privacy policy in order to submit this form.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <no-captcha
+              g-recaptcha-response="gRecaptchaResponse"
+              site-key="{[{ vm.siteKey }]}"
+              control="noCaptchaCtrl"
+              ng-class="{'recaptcha-error': vm.captchaError}"
+            >
+            </no-captcha>
+            <p class="text-danger" ng-show="vm.captchaError" ng-cloak>
+              Please click the recaptcha box
+            </p>
+          </div>
+          <div class="form-group">
+            <button ng-click="vm.send()" class="btn btn-primary">Submit</button>
+            <button ng-click="vm.resetForm()" class="btn btn-default">
+              Reset
+            </button>
+            <div class="pull-right">
+              <em
+                ><span style="color: red">*</span> denotes a required field</em
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/feedback-bf.js"></script>
+  </body>
+</html>

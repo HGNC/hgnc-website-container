@@ -1,0 +1,94 @@
+<div class="panel panel-default" ng-if="$ctrl.homologData">
+  <div class="panel-heading">
+    <a role="button" ng-click="$ctrl.togglePanel();" class="title">
+      Orthologs from selected species for
+      <span ng-bind="$ctrl.symbol">
+    </a>
+    <a
+      href="/help/symbol-report/index.html#homologs"
+      class="clickable"
+      ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"
+      ><i class="fa fa-question-circle"></i
+    ></a>
+    <a role="button" ng-click="$ctrl.togglePanel();" class="pull-right title">
+      <i
+        class="far ng-scope fa-caret-square-up"
+        ng-class="{'fa-caret-square-up': $ctrl.panelOpen, 'fa-caret-square-down': !$ctrl.panelOpen}"
+      ></i>
+    </a>
+  </div>
+  <div class="panel-body" ng-show="$ctrl.panelOpen">
+    <div class="hgnc-table">
+      <div
+        ng-repeat="section in $ctrl.homologData"
+        ng-if="$index % 2 == 0"
+        class="row"
+      >
+        <div class="section col-md-6 col-sm-12 col-xs-12">
+          <div class="tr" ng-repeat="speciesRes in $ctrl.homologData[$index]">
+            <div class="th">
+              <div ng-if="$first">
+                <a
+                  ng-click="$ctrl.toggleList(speciesRes.species);"
+                  ng-if="! $last"
+                  class="clickable"
+                  ><i
+                    class="fa"
+                    ng-class="{'fa-plus-square': ! $ctrl.listOpen[speciesRes.species], 'fa-minus-square': $ctrl.listOpen[speciesRes.species]}"
+                  ></i
+                ></a>
+                {{ speciesRes.species }}
+              </div>
+            </div>
+            <div
+              class="td"
+              ng-show="$first || $ctrl.listOpen[speciesRes.species]"
+            >
+              <span>{{ speciesRes.symbol }}</span>
+              <span class="bracket"
+                ><a href="{{ speciesRes.url }}" external-to-tab>{{
+                  speciesRes.id
+                }}</a></span
+              >
+              <curated source="speciesRes.source"></curated>
+            </div>
+          </div>
+        </div>
+
+        <div class="section col-md-6 col-sm-12 col-xs-12">
+          <div
+            class="tr"
+            ng-repeat="speciesRes in $ctrl.homologData[$index + 1]"
+          >
+            <div class="th">
+              <div ng-if="$first">
+                <a
+                  ng-click="$ctrl.toggleList(speciesRes.species);"
+                  ng-if="! $last"
+                  class="clickable"
+                  ><i
+                    class="fa"
+                    ng-class="{'fa-plus-square': ! $ctrl.listOpen[speciesRes.species], 'fa-minus-square': $ctrl.listOpen[speciesRes.species]}"
+                  ></i
+                ></a>
+                {{ speciesRes.species }}
+              </div>
+            </div>
+            <div
+              class="td"
+              ng-show="$first || $ctrl.listOpen[speciesRes.species]"
+            >
+              <span>{{ speciesRes.symbol }}</span>
+              <span class="bracket"
+                ><a href="{{ speciesRes.url }}" external-to-tab>{{
+                  speciesRes.id
+                }}</a></span
+              >
+              <curated source="speciesRes.source"></curated>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

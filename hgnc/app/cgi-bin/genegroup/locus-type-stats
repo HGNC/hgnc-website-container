@@ -1,0 +1,46 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use utf8;
+use open qw(:std :utf8);
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
+use JSON qw( decode_json encode_json );
+use bytes;
+
+use HGNC::DB::Accessor::Stats::GeneGroup::LocusTypesInGroupCount;
+use HGNC::DB::Accessor::Stats::GeneGroup::LocusTypesInGroupAndSubgroupsCount;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+unless ($id && $id =~ m/^\d+$/){
+  $r->err_headers_out->add('Pragma' => 'no-cache');
+  $r->status(400);
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, 'Parameter "id" is either not defined or is not an int!');
+}
+else {
+  my $recursive = $req->param('recursive') ? 1 : 0;
+  my $stats;
+  if($recursive){
+    $stats = HGNC::DB::Accessor::Stats::GeneGroup::LocusTypesInGroupAndSubgroupsCount->new(id => $id)->locus_type_counts;
+  }
+  else {
+    $stats = HGNC::DB::Accessor::Stats::GeneGroup::LocusTypesInGroupCount->new(id => $id)->locus_type_counts;
+  }
+  if($stats->{total}){
+    my $json = JSON->new->allow_nonref;
+    my $json_text = $json->encode($stats);
+    $r->err_headers_out->add('Pragma' => 'no-cache');
+    $r->content_type('application/json; charset=UTF-8');
+    $r->print($json_text);
+  }
+  else{
+    $r->err_headers_out->add('Pragma' => 'no-cache');
+    $r->status(204);
+    $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+    return Apache2::Const::DONE;
+  }
+}
+

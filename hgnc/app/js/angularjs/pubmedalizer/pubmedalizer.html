@@ -1,0 +1,34 @@
+<div us-spinner ng-style="$ctrl.spinnerContainerStyle" spinner-on="$ctrl.loading" ng-show="$ctrl.loading"></div>
+<div id="article-{{refObj.pmidInt}}" class="article" ng-repeat="refObj in $ctrl.data">
+  <div class="title">
+    <strong ng-bind="refObj.title"></strong>
+  </div>
+  <div class="auth-journ" ng-show="refObj.showLess">
+    <span ng-bind="refObj.firstAuthor"></span>
+    <em ng-bind="refObj.etal"></em>
+    <span ng-bind="refObj.journal"></span>
+  </div>
+
+  <div ng-hide="refObj.showLess">
+    <div class="author">
+      <span ng-bind="refObj.authorString"></span>
+    </div>
+
+    <div class="journal">
+      <span ng-bind="refObj.journal"></span>
+    </div>
+
+    <div class="abstract" style="margin-top: 5px;">
+      <span ng-bind="refObj.abstractText"></span>
+    </div>
+  </div>
+
+  <div class="links">
+    <span ng-bind="refObj.pmid"></span>
+    <a href="https://europepmc.org/abstract/MED/{{refObj.pmidInt}}" external-to-tab>Europe PMC</a>,
+      <a href="https://www.ncbi.nlm.nih.gov/pubmed/{{refObj.pmidInt}}" external-to-tab>Pubmed</a>
+      <a href="" role="button" ng-click="$ctrl.toggleView(refObj)"><i class="fa" 
+        ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}"
+        style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
+  </div>
+</div>

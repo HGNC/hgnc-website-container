@@ -1,0 +1,89 @@
+<div class="search-result" ng-repeat="doc in $ctrl.documents" ng-switch on="doc.type">          
+  <a ng-href="{[{ doc.url }]}" ng-switch-when="gene">
+    <span class="title"><strong ng-bind="doc.gene_symbol"></strong>: <span ng-bind="doc.gene_name"></span></span>
+    
+    <div class="search-info">
+      <div class="type">
+        <span class="label label-gene" ng-bind="doc.display[0].value"></span>
+      </div>
+      <div class="hgnc-id">
+        <span ng-bind="doc.display[1].label" class="key"></span>
+        <span ng-bind="doc.display[1].value" class="value"></span>
+      </div>
+      <div class="locus-type">
+        <span ng-bind="doc.display[2].label" class="key"></span>
+        <span ng-bind="doc.display[2].value" class="value"></span>
+      </div>
+      <div class="status">
+        <span ng-bind="doc.display[3].label" class="key"></span>
+        <span ng-bind="doc.display[3].value" class="value"></span>
+      </div>
+    </div>
+    <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
+      <span class="key">Matches</span>
+      <table class="match_table">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
+          <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
+        </tr>
+      </table>
+    </div>
+  </a>
+
+  <a ng-href="{[{ doc.url }]}" ng-switch-when="group">
+    <span class="title"><strong ng-bind="doc.title"></strong></span>
+    <div class="search-info">
+      <div class="type">
+        <span class="label label-group" ng-bind="doc.display[0].value"></span>
+      </div>
+      <div class="hgnc-group-id">
+        <span ng-bind="doc.display[1].label" class="key"></span>
+        <span ng-bind="doc.display[1].value" class="value"></span>
+      </div>
+      <div class="root" ng-if="doc.display[2].label === 'Root symbol'">
+        <span ng-bind="doc.display[2].label" class="key"></span>
+        <span ng-bind="doc.display[2].value" class="value"></span>
+      </div>
+    </div>
+    <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
+      <span class="key">Matches</span>
+      <table class="match_table">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
+          <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
+        </tr>
+      </table>
+    </div>
+  </a>
+
+  <a ng-href="{[{ doc.url }]}" ng-switch-default>
+    <span class="title"><strong ng-bind="doc.title"></strong></span>
+    <div class="search-info">
+      <div class="type">
+        <span class="label label-default" ng-bind="doc.display[0].value"></span>
+      </div>
+      <div class="url">
+        <span ng-bind="doc.display[1].label" class="key"></span>
+        <span ng-bind="doc.display[1].value" class="value"></span>
+      </div>
+    </div>
+    <div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
+      <span class="key">Matches</span>
+      <table class="match_table">
+        <tr ng-repeat-start="(field, highlights) in doc.display[doc.display.length-1].value">
+          <th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+          <td class="match_td" ng-bind-html="highlights[0] | toTrustedHTML"></td>
+        </tr>
+        <tr ng-repeat-end ng-repeat="highlight in highlights.slice(1)">
+          <td ng-bind-html="highlight | toTrustedHTML"></td>
+        </tr>
+      </table>
+    </div>
+  </a>
+</div>

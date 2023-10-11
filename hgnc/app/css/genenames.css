@@ -1,0 +1,1016 @@
+.file-icon {
+  width: 32px;
+  height: 32px;
+}
+
+@font-face {
+  font-family: "EBI-Conceptual";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.svg#EBI-Conceptual")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Conceptual/fonts/EBI-Conceptual.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-Functional";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.svg#EBI-Functional")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Functional/fonts/EBI-Functional.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-Generic";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.svg#EBI-Generic")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Generic/fonts/EBI-Generic.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-Species";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.svg#EBI-Species")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Species/fonts/EBI-Species.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-SocialMedia";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.svg#EBI-SocialMedia")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-SocialMedia/fonts/EBI-SocialMedia.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-FileFormats";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.svg#EBI-Functional")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-FileFormats/fonts/EBI-FileFormats.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EBI-Chemistry";
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.eot");
+  src: url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.woff")
+      format("woff"),
+    local("☺"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.svg#EBI-Chemistry")
+      format("svg"),
+    url("https://www.ebi.ac.uk/web_guidelines/fonts/EBI-Chemistry/fonts/EBI-Chemistry.ttf")
+      format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1,
+.h1 {
+  font-size: 30px;
+}
+
+h2,
+.h2 {
+  font-size: 22px;
+}
+
+h3,
+.h3 {
+  font-size: 18px;
+}
+
+div#main.container {
+  margin-bottom: 10px;
+}
+
+/*
+.form-control {
+  border-radius: 0;
+  border: none;
+}
+*/
+
+input[type="text"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.query-group {
+  display: table;
+}
+
+.search-bar input {
+  border-radius: 0;
+  border: none;
+  border-left: none;
+  border-right: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  -webkit-transition: none;
+  -o-transition: none;
+  transition: none;
+}
+
+.search-bar .btn {
+  font-size: 16px;
+  border: none;
+}
+
+.search-bar .query-group {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.input-group-addon.help {
+  padding: 6px 5px;
+  border: none;
+  background-color: #fff;
+  /*border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;*/
+  border-radius: 0;
+}
+
+dl.group-spaced dt {
+  margin-top: 10px;
+}
+
+dl.group-spaced dt:first-child {
+  margin-top: 0;
+}
+
+input[type="file"] {
+  height: auto;
+}
+
+h1 .clickable.help {
+  font-size: 25px;
+}
+
+.icon.home-conceptual {
+  font-family: "EBI-Conceptual";
+  text-align: center;
+  font-size: 250%;
+}
+
+.icon.home-functional {
+  font-family: "EBI-Functional";
+  text-align: center;
+  font-size: 250%;
+}
+
+html {
+  background-color: #d0d3d6;
+}
+
+div.page {
+  background-color: #fff;
+}
+
+div#cookie-bar {
+  height: auto;
+}
+
+/* NAV bar for bootstrap-masthead */
+
+.navbar-genenames {
+  background-color: #003366;
+  border-radius: 0;
+}
+
+.navbar-genenames .navbar-brand {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  height: 30px;
+}
+
+.navbar-genenames .navbar-brand img {
+  height: 29px;
+}
+
+/* jumbotron search-bar */
+
+/* nav search*/
+.navbar-genenames .navbar-form .search {
+  float: left;
+}
+
+.navbar-genenames .navbar-form .search button {
+  color: #003366;
+  background: #ecd894;
+  background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
+  background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
+  background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  border-color: #ccc;
+  border-left: none;
+  padding: 4px 10px 4px 10px;
+  border-radius: 0;
+}
+
+.navbar-genenames .navbar-form .search button:hover {
+  color: #337ab7;
+}
+
+.navbar-genenames .navbar-form .form-control {
+  border-right-color: #fff;
+  width: 300px;
+  padding: 0;
+  padding-left: 5px;
+  height: 30px;
+  border-left: none;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .form-control {
+  border-radius: 0;
+  width: 215px;
+}
+
+.navbar-genenames .navbar-form .styled-select {
+  height: 30px;
+  overflow: hidden;
+  background: #ecd894;
+  background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
+  background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
+  background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select {
+  border-radius: 4px;
+  display: block;
+  width: 281px;
+  margin-bottom: 5px;
+}
+
+.navbar-genenames .navbar-form .styled-select select {
+  background: transparent url(/img/icon/select-arrow.svg) 95% 50% no-repeat;
+  background-size: 8px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: inherit;
+  height: 28px;
+  color: #003366;
+  font-weight: bold;
+  cursor: pointer;
+}
+.navbar-genenames .navbar-form .styled-select,
+.navbar-genenames .navbar-form .styled-select select {
+  width: 120px;
+}
+
+.navbar-genenames
+  .navbar-collapse.collapse.in
+  .navbar-form
+  .styled-select
+  select {
+  width: 275px;
+}
+
+.navbar-genenames .navbar-form a.help {
+  text-decoration: none;
+  color: #7f9ed3;
+}
+
+.navbar-genenames .navbar-form a.help:hover {
+  color: #fab700;
+}
+
+/* nav menus */
+.navbar-genenames .navbar-collapse.collapse {
+  padding-left: 0;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in {
+  padding-left: 15px;
+}
+
+.navbar-genenames .navbar-nav {
+  width: 100%;
+}
+.navbar-genenames .navbar-nav > li {
+  border-left: 1px solid #001a33;
+}
+
+.navbar-genenames .navbar-nav > li > a {
+  border-left: 1px solid #194775;
+  padding: 8px;
+  color: #fff;
+}
+
+.navbar-genenames .navbar-nav > li > a:hover,
+.navbar-genenames .navbar-nav > li.open > a,
+.navbar-genenames .navbar-nav > li.open > a:focus,
+.navbar-genenames .navbar-nav > li.open > a:hover,
+.navbar-genenames .navbar-nav > li > a:focus {
+  border-bottom: 2px solid #337ab7;
+  padding-top: 6px;
+  background-color: #001a33;
+  color: #fff;
+}
+
+.navbar-genenames .navbar-nav > li.request {
+  float: none;
+  display: block;
+  overflow: hidden;
+  border-left: 0;
+}
+.navbar-genenames .navbar-nav > li.request > a {
+  /*color: #fab700;*/
+  color: #ffc21b;
+  border-left: 0;
+  float: right;
+}
+
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav > li.request,
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav > li.request > a {
+  float: left;
+  border-left-color: #fab700;
+  border-left-style: none;
+  border-left-width: 0;
+  width: 100%;
+}
+
+.navbar-genenames .navbar-nav > li.request > a:hover {
+  border-bottom: 2px solid #fab700;
+  padding-top: 6px;
+}
+
+.navbar-genenames .navbar-nav .dropdown-menu .menu-title {
+  color: #ef981c;
+  font-weight: bold;
+}
+
+.navbar-genenames
+  .navbar-collapse.collapse
+  .navbar-nav
+  .dropdown-menu
+  > li
+  > a:hover,
+.navbar-genenames
+  .navbar-collapse.collapse
+  .navbar-nav
+  .dropdown-menu
+  > li
+  > a:focus {
+  background-color: #003366;
+  color: #fff;
+}
+
+.navbar-genenames
+  .navbar-collapse.collapse.in
+  .navbar-nav
+  .dropdown-menu
+  > li
+  > a {
+  color: #fff;
+}
+
+.navbar-genenames
+  .navbar-collapse.collapse.in
+  .navbar-nav
+  .dropdown-menu
+  > li
+  > a:hover,
+.navbar-genenames
+  .navbar-collapse.collapse.in
+  .navbar-nav
+  .dropdown-menu
+  > li
+  > a:focus {
+  color: #333;
+  background-color: #fff;
+}
+
+.navbar-genenames .navbar-toggle .icon-bar {
+  background-color: #fff;
+}
+
+.navbar-toggle {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+header {
+  border-bottom: 1px solid #194775;
+}
+
+header .warning-banner {
+  background-color: #dc0d0b;
+  color: #fff;
+  text-align: center;
+}
+
+header .message-banner {
+  background-color: #fab800;
+  color: #fff;
+  text-align: center;
+}
+
+header.nl-header {
+  border-bottom: none;
+}
+
+header > .navbar {
+  border-bottom: 1px solid #001a33;
+  margin-bottom: 0;
+}
+
+.styled-select select option {
+  background-color: #fff;
+}
+
+/* This hides native dropdown button arrow in IE */
+.styled-select select::-ms-expand {
+  display: none;
+}
+
+.tw-header {
+  color: #333;
+  text-decoration: none;
+}
+
+.tw-header:hover {
+  color: #333;
+  text-decoration: underline;
+}
+
+.tw-button {
+  margin-top: 26px;
+}
+
+.responsive-map {
+  height: 300px;
+}
+
+.page h1 {
+  color: #003366;
+}
+
+.page h2 {
+  color: #003366;
+}
+
+.page h3 {
+  font-size: 18px;
+}
+
+/* NEW STUFF*/
+/*csslint unqualified-attributes: false*/
+[ng\:cloak],
+[ng-cloak],
+[data-ng-cloak],
+[x-ng-cloak],
+.ng-cloak,
+.x-ng-cloak {
+  display: none !important;
+}
+/*csslint unqualified-attributes: true*/
+
+a.external::after {
+  font: normal normal 900 10px/1 "Font Awesome 5 Free";
+  content: " \f35d";
+}
+
+.panel-primary {
+  border-color: #003366;
+}
+
+.panel-primary > .panel-heading {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.panel-default {
+  border-color: #dee0e2;
+}
+
+.panel-default > .panel-heading {
+  color: #3d3d3d;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #dee0e2;
+  border-color: #dee0e2;
+}
+
+.panel-default .panel-heading a.title {
+  color: #3d3d3d !important;
+}
+
+.panel-primary > .panel-heading a {
+  color: #fab800 !important;
+}
+
+.panel-primary > .panel-heading a:hover,
+.panel-primary > .panel-heading a:focus {
+  color: #ffd258 !important;
+}
+
+.break-word {
+  word-wrap: break-word;
+}
+
+.clickable,
+.clickable:visited,
+.clickable:link,
+.clickable:active {
+  color: #7f9ed3;
+}
+
+.clickable:hover {
+  color: #fab700;
+}
+
+.clickable:hover,
+.clickable:visited,
+.clickable:link,
+.clickable:active {
+  text-decoration: none;
+}
+
+.bracket::before {
+  content: "(";
+}
+.bracket::after {
+  content: ")";
+}
+
+.external {
+  white-space: nowrap;
+}
+
+.comma::after {
+  content: ",\00a0";
+}
+
+.nopadding {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.highlight {
+  color: #ef981b;
+}
+
+#spinner-container {
+  position: fixed;
+  background: #333;
+  color: #fff;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto auto 0;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  /*display: none;*/
+  opacity: 0.5;
+}
+
+table .stripe {
+  background-color: #ececec;
+}
+
+.panel-primary {
+  border-color: #003366;
+}
+
+.panel-primary > .panel-heading {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.table > thead {
+  background-color: #dee0e2;
+}
+
+.table > tfoot {
+  background-color: #dee0e2;
+}
+
+.panel > .table-responsive > .table {
+  margin-bottom: 20px;
+}
+
+figcaption {
+  padding: 10px;
+}
+
+figure {
+  border: 1px solid #003366;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+/* FOOTER */
+
+
+/* paste */
+
+/* FOOTER */
+footer .footer-top {
+  border-top: 6px solid #c0c3c6;
+  background-color: #dee0e2;
+  color: #454a4c;
+}
+
+footer .footer-middle {
+  background-color: #dee0e2;
+  color: #454a4c;
+}
+
+footer .footer-bottom {
+  background-color: #d0d3d6;
+  border-top: 1px solid #ebedee;
+}
+
+.grantinfo p {
+  text-align: center;
+}
+
+footer .link-container {
+  display: block;
+  width: 300px;
+  margin: auto;
+}
+
+.footer-links {
+  padding: 10px;
+  border-left: 1px solid #f9fafa;
+  border-right: 1px solid #c3c7ca;
+  float: left;
+}
+
+.footer-links.first {
+  border-left: none;
+}
+
+.footer-links.last {
+  border-right: none;
+}
+
+.social-media {
+  font-size: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.social-media.last {
+  margin-right: 0;
+}
+
+a.footerlogoshref:hover {
+  text-decoration: none;
+}
+
+.footerlogoshref img {
+  height: 45px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.copyright-block,
+.footer-logo-block {
+  display: block;
+  margin: 0 auto 0 auto;
+}
+
+.copyright-block {
+  width: 330px;
+  padding-top: 10px;
+}
+
+.footer-logo-block {
+  width: 290px;
+  margin-bottom: 10px;
+}
+
+.footerlogoshref.cambs img {
+  height: 35px;
+}
+
+.footer-social-media-block {
+  display: block;
+  padding: 0;
+  width: 94px;
+  margin: auto;
+}
+.footer-links-block {
+  float: none;
+  display: block;
+  margin: auto;
+  margin-top: 4px;
+  width: 298px;
+  margin-bottom: 60px;
+}
+
+/* end */
+
+
+
+
+
+
+
+footer .footer-brand {
+  width: 82px;
+  margin-bottom: 10px;
+}
+footer .home-link:hover,
+footer .home-link:focus {
+  text-decoration: none;
+}
+
+footer .home-link .fa-home {
+  font-size: 24px;
+}
+
+footer h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+footer ul {
+  list-style: none;
+  padding-left: 10px;
+}
+
+span.copyright {
+  margin-right: 5px;
+}
+
+.gcbr-logo,
+.cambs-logo,
+.ebi-logo,
+.hugo-logo {
+  display: block;
+  margin: auto;
+}
+
+.gcbr-logo {
+  width: 106px;
+}
+
+.ebi-logo {
+  width: 165px;
+}
+
+.cambs-logo {
+  width: 190px;
+}
+
+.hugo-logo {
+  width: 135px;
+}
+
+.copyright-block {
+  width: 236px;
+  padding-top: 10px;
+}
+span.copyright {
+  display: block;
+  margin: auto;
+  width: 160px;
+}
+span.social-media-block {
+  display: block;
+  margin: auto;
+  width: 134px;
+}
+.middle-logo-group {
+  display: block;
+  margin: auto;
+  width: 175px;
+}
+.last-logo-group {
+  display: block;
+  margin: auto;
+  width: 182px;
+}
+
+@media (min-width: 425px){
+  .footer-logo-block {
+    width: 310px;
+  }
+  .footer-logo-block .first-group {
+    display: block;
+    width: 310px;
+  }
+  .footer-logo-block .gcbr-logo,
+  .footer-logo-block .cambs-logo,
+  .footer-logo-block .ebi-logo, .hugo-logo {
+    display: inline;
+    margin: auto;
+  }
+}
+
+@media (min-width: 451px) {
+  .copyright-block {
+    width: 302px;
+  }
+}
+
+@media (min-width: 610px) {
+  .footer-logo-block {
+    width: 610px;
+  }
+  .footer-logo-block  .first-group {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer-logo-block {
+    width: 768px;
+  }
+  .footerlogoshref img {
+    margin-left: 38px;
+  }
+  .last-logo-group {
+    width: 300px;
+  }
+}
+
+@media (min-width: 992px) {
+  .footer-logo-block {
+    width: 970px;
+  }
+  .footer-logo-block .first-group,
+  .footer-logo-block .second-group,
+  .footer-logo-block .last-logo-group {
+    display: inline;
+  }
+  .footerlogoshref img {
+    margin-left: 34px;
+  }
+}
+
+
+
+
+
+@media (min-width: 667px) {
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  footer .ng-hide:not(.ng-hide-animate) {
+    display: block !important;
+  }
+
+  .input-group .form-control:first-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .search-bar .query-group {
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 4px 4px 4px 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  footer h3 {
+    cursor: pointer;
+    border-top: 1px solid #ebedee;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  footer h3::after {
+    content: "+";
+    float: right;
+    cursor: pointer;
+  }
+
+  .embed-pdf {
+    display: none;
+  }
+}
+
+@import "/css/gdprconsent.min.css";
+
+.gc-death-shroud,
+.gc-window {
+  z-index: 9999;
+}
+
+@import "/css/min-content-size.css";
+
+@import "node_modules/jquery-ui-dist/jquery-ui.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.structure.css";
+@import "node_modules/jquery-ui-dist/jquery-ui.theme.css";
+@import "/css/suggester.css";
+
+.ui-widget.ui-widget-content {
+  z-index: 1000 !important;
+}
+
+.container.survey {
+  border-style: solid;
+  border-width: 5px;
+  border-radius: 5px;
+  border-color: #ffc21b;
+  background-color: #fff2d1;
+  margin: 0 auto 0 auto;
+  display: block;
+  margin-top: 20px;
+}
+
+.container.survey p {
+  font-weight: 400;
+  color: #003366;
+  margin: 0;
+  text-align: center;
+}
+
+.container.survey p a {
+  font-weight: 800;
+}
+
+.example-code {
+  display: block;
+  padding: 9.5px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.42857143;
+  color: #333;
+  word-break: break-all;
+  word-wrap: break-word;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}

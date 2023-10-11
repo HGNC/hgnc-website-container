@@ -1,0 +1,63 @@
+<div class="panel panel-primary">
+  <div class="panel-heading">
+    <h3 class="panel-title">HGNC data for {{ ctrl.hgncData.symbol }}</h3>
+  </div>
+  <div class="panel-body">
+    <div class="hgnc-table">
+      <div ng-repeat="section in ctrl.data">
+        <div class="section col-xs-12">
+          <div class="th">
+            {{ctrl.labelEven = ctrl.data[$index].label}}
+            <a
+              href="{{ ctrl.data[$index].helpURL }}"
+              class="clickable"
+              ng-click="$event.preventDefault();ctrl.openHelp({event: $event, title: 'Symbol report help'})"
+              ><i class="fa fa-question-circle"></i
+            ></a>
+          </div>
+          <div
+            class="td"
+            ng-if="ctrl.labelEven === 'Alias symbols' || ctrl.labelEven === 'Previous symbols'"
+          >
+            <div class="flex-cont">
+              <div
+                ng-repeat="value in ctrl.data[$index].values"
+                class="flex-item"
+                ng-bind="value"
+              ></div>
+            </div>
+          </div>
+          <div
+            ng-repeat="value in ctrl.data[$index].values"
+            class="td"
+            ng-class="{'set-middle': !$first}"
+            ng-if="ctrl.labelEven !== 'Alias symbols' && ctrl.labelEven !== 'Previous symbols'"
+          >
+            <div ng-switch="ctrl.labelEven">
+              <div ng-switch-when="Gene groups">
+                <a href="/data/genegroup/#!/group/{{ value.id }}">{{
+                  value.name
+                }}</a>
+              </div>
+              <div
+                ng-switch-when="Curator notes"
+                markdown-to-html="value"
+              ></div>
+              <div
+                ng-switch-when="Approved name"
+                markdown-to-html="value"
+                class="app-name"
+              ></div>
+              <div
+                ng-switch-default
+                ng-class="{'names': ctrl.labelEven === 'Previous names' || ctrl.labelEven === 'Alias names'}"
+              >
+                {{ value }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

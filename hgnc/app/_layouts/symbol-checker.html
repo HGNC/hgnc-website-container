@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="SymbolCheckerCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <meta
+      name="Description"
+      content="The HUGO Gene Nomenclature Committee (HGNC) multi-symbol checker can be used to compare one or many search terms against all HGNC approved symbols, as well as all previous, withdrawn and alias symbols in our database."
+    />
+    <title>Multi-symbol checker | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/symbol-checker-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="symbol-checker">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container page" ng-cloak>
+        <h1 class="title">
+          Multi-symbol checker
+          <a
+            class="clickable help"
+            title="Help"
+            href="/help/multi-symbol-checker"
+          >
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <p>
+          The multi-symbol checker can be used to compare one or many search
+          terms against all HGNC approved symbols, as well as all previous,
+          withdrawn and alias symbols in our database. It returns a sortable
+          table of results containing a row for each match, which can also be
+          downloaded in CSV format; note that any duplicated search terms will
+          be used only once in the search.
+        </p>
+        <p>
+          Please see the
+          <a href="/help/multi-symbol-checker">Multi-symbol checker help</a> for
+          information about the tool.
+        </p>
+        <form name="symbolCheckerForm" class="form row" novalidate>
+          <div class="col-md-9">
+            <div class="form-group">
+              <label for="symbols-text-field" class="control-label"
+                ><span class="text-primary">Either</span> provide a list of gene
+                symbols</label
+              >
+              <textarea
+                name="message"
+                class="form-control"
+                id="symbols-text-field"
+                ng-model="vm.query"
+              ></textarea>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group" ng-if="vm.browser.supportsFileReading">
+              <label for="symbols-file-field" class="control-label"
+                ><span class="text-primary">or</span> upload a file</label
+              >
+              <input
+                id="symbols-file-field"
+                class="form-control"
+                type="file"
+                onchange="angular.element(this).scope().vm.fileChanged(this.files)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="case" class="control-label">Search case</label>
+              <select
+                id="case"
+                name="case"
+                ng-model="vm.case"
+                class="form-control"
+              >
+                <option value="insensitive">Insensitive</option>
+                <option value="sensitive">Sensitive</option>
+              </select>
+            </div>
+            <div class="checkbox">
+              <label
+                ><input type="checkbox" ng-model="vm.approved" />Approved
+                symbols</label
+              >
+            </div>
+            <div class="checkbox">
+              <label
+                ><input type="checkbox" ng-model="vm.previous" />Previous
+                symbols</label
+              >
+            </div>
+            <div class="checkbox">
+              <label
+                ><input type="checkbox" ng-model="vm.synonym" />Alias
+                symbols</label
+              >
+            </div>
+            <div class="checkbox">
+              <label
+                ><input
+                  type="checkbox"
+                  ng-model="vm.withdrawn"
+                />Withdrawn</label
+              >
+            </div>
+            <div class="checkbox">
+              <label
+                ><input
+                  type="checkbox"
+                  ng-model="vm.unmatched"
+                />Unmatched</label
+              >
+            </div>
+            <div class="form-group">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                ng-disabled="vm.queries.length < 1"
+                ng-click="vm.send()"
+              >
+                Submit
+              </button>
+              <button
+                type="button"
+                class="btn btn-default"
+                ng-click="vm.reset()"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="panel panel-danger" ng-if="vm.error">
+          <div class="panel-heading">
+            Error
+          </div>
+          <div class="panel-body">
+            <span ng-bind="vm.error"></span>
+          </div>
+        </div>
+
+        <div class="panel panel-warning" ng-if="vm.message">
+          <div class="panel-heading">
+            Message
+          </div>
+          <div class="panel-body">
+            <span ng-bind="vm.message"></span>
+          </div>
+        </div>
+
+        <div class="panel panel-primary" ng-if="vm.data">
+          <div class="panel-heading">
+            Result
+            <a
+              ng-click="csv.generate($event, 'hgnc-symbol-check.csv', vm.tableParams)"
+              href=""
+              class="pull-right"
+              >CSV download <i class="fa fa-download" aria-hidden="true"></i
+            ></a>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table
+                ng-table="vm.tableParams"
+                export-csv="csv"
+                class="table"
+                show-filter="true"
+              >
+                <tr ng-repeat="row in $data">
+                  <td
+                    title="'Input'"
+                    filter="{ input: 'text'}"
+                    sortable="'input'"
+                    ng-bind="row.input"
+                    class=""
+                  ></td>
+                  <td
+                    title="'Match type'"
+                    filter="{ matchType: 'text'}"
+                    sortable="'matchType'"
+                    ng-bind="row.matchType"
+                  ></td>
+                  <td
+                    title="'Approved symbol'"
+                    filter="{ approvedSymbol: 'text'}"
+                    sortable="'approvedSymbol'"
+                  >
+                    <a
+                      href="/data/gene-symbol-report/#!/hgnc_id/HGNC:{[{ row.hgncId }]}"
+                      ng-if="row.approvedSymbol"
+                      >{[{ row.approvedSymbol }]}</a
+                    >
+                  </td>
+                  <td
+                    title="'Approved name'"
+                    filter="{ approvedName: 'text'}"
+                    sortable="'approvedName'"
+                    ng-bind="row.approvedName"
+                  ></td>
+                  <td
+                    title="'HGNC ID'"
+                    filter="{ hgncId: 'text'}"
+                    sortable="'hgncId'"
+                  >
+                    <span ng-if="row.hgncId">HGNC:</span
+                    ><span ng-bind="row.hgncId"></span>
+                  </td>
+                  <td
+                    title="'Location'"
+                    filter="{ location: 'text'}"
+                    sortable="'location'"
+                    ng-bind="row.location"
+                  ></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="spinner-container" ng-show="vm.spin">
+          <span
+            us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"
+          ></span>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/symbol-checker-bf.js"></script>
+  </body>
+</html>

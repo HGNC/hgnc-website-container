@@ -1,0 +1,54 @@
+#!/usr/bin/env perl
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+
+use HGNC::DB::Accessor::Stats::DBLastUpdated;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroups;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroupsByChr;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnAlt;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnAltByChr;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnRef;
+use HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnRefByChr;
+
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+
+my $ref_type = $req->param('ref-type') || 'all';
+my $chr = $req->param('chr') || 'all';
+if (uc $chr eq 'MT'){
+  $chr = 'mitochondria';    
+}
+$chr = sprintf '%02d', $chr if $chr =~ m/^\d$/;
+
+my $for_json;
+if($chr ne 'all'){
+  if($ref_type eq 'reference'){
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnRefByChr->new(chr => $chr)->counts;
+  }
+  elsif($ref_type eq 'alt'){
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnAltByChr->new(chr => $chr)->counts;
+  }
+  else{
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroupsByChr->new(chr => $chr)->counts;
+  }
+}
+else{
+  if($ref_type eq 'reference'){
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnRef->new->counts;
+  }
+  elsif($ref_type eq 'alt'){
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroupsOnAlt->new->counts;
+  }
+  else{
+    $for_json = HGNC::DB::Accessor::Stats::Gene::LocusGroups->new->counts;
+  }
+}
+$for_json->{date} = HGNC::DB::Accessor::Stats::DBLastUpdated->new->date;
+
+my $json = JSON->new;
+my $json_text = $json->encode($for_json);
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

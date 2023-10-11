@@ -1,0 +1,16 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use HGNC::DB::Accessor::DBStatus::Status;
+
+my $r   = Apache2::RequestUtil->request;
+
+my $report = HGNC::DB::Accessor::DBStatus::Status->new()->report;
+$r->content_type('text/plain; charset=UTF-8');
+if ($report->ok) {
+  $r->print('OK');
+}
+else {
+  $r->print('ERROR');
+}

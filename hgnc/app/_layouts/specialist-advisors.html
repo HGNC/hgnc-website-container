@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="SpecialistAdvisorsCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>HGNC Specialist Advisors | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/specialist-advisors-bf.css"
+    />
+
+    <script type="text/ng-template" id="/filters/group">
+      <input type="text" name="{[{groupName}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by group" />
+    </script>
+    <script type="text/ng-template" id="/filters/advisor">
+      <input type="text" name="{[{advisorText}]}" ng-disabled="$filterRow.disabled" ng-model="params.filter()[name]" class="input-filter form-control" placeholder="Filter by advisor" />
+    </script>
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="symbol-checker">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container page" ng-cloak>
+        <h1 class="title">HGNC specialist advisors</h1>
+        <p>
+          We welcome advice from experts in particular areas of biology. The
+          following list includes some of those who already advise the
+          committee, and recommend appropriate new gene symbols. Please email
+          any suggestions to
+          <a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a>.
+        </p>
+
+        <div class="panel panel-primary" ng-cloak>
+          <div class="panel-heading">Gene group specialist advisors</div>
+          <div class="panel-body">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
+              <tr
+                ng-repeat-start="row in $data | orderBy : groupName"
+                vstore="outerOdd=$odd"
+                ng-class="{stripe: $odd}"
+              >
+                <td
+                  title="'Group'"
+                  data-th="Group"
+                  filter="{ groupName: '/filters/group' }"
+                  rowspan="{[{ row.advisors.length }]}"
+                >
+                  <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}"
+                    >{[{ row.groupName }]}</a
+                  >
+                </td>
+                <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
+                <td
+                  title="'Advisors'"
+                  data-th="Advisors"
+                  rowspan="1"
+                  filter="{ advisorText: '/filters/advisor'}"
+                >
+                  <div>
+                    <a
+                      ng-href="{[{ row.advisors[0].url }]}"
+                      ng-bind="row.advisors[0].name"
+                    ></a>
+                  </div>
+                  <div>
+                    <span ng-bind="row.advisors[0].address"></span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                ng-repeat-end
+                ng-repeat="advisor in row.advisors.slice(1)"
+                ng-class="{stripe: outerOdd}"
+              >
+                <td rowspan="1" data-th="">
+                  <div>
+                    <a
+                      ng-href="{[{ advisors.url }]}"
+                      ng-bind="advisor.name"
+                    ></a>
+                  </div>
+                  <div>
+                    <span ng-bind="advisor.address"></span>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="panel panel-primary">
+          <div class="panel-heading">Other specialist advisors</div>
+          <div class="panel-body">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Advisor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td title="'Field'">
+                    Genome assembly
+                  </td>
+                  <td>
+                    <div>
+                      <a
+                        href="https://www.sanger.ac.uk/people/directory/howe-kerstin"
+                        >Dr Kerstin Howe</a
+                      >
+                    </div>
+                    <div>
+                      Wellcome Trust Sanger Institute, Hinxton, Cambridge, UK
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td title="'Field'">
+                    Clinical genomics
+                  </td>
+                  <td>
+                    <div>
+                      <a href="https://newn.cam.ac.uk/person/dr-helen-v-firth/">Professor Helen Firth</a>
+                    </div>
+                    <div>
+		      Cambridge University Hospitals, Cambridge, UK
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="spinner-container" ng-show="vm.spin">
+          <span
+            us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"
+          ></span>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/specialist-advisors-bf.js"></script>
+  </body>
+</html>

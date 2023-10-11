@@ -1,0 +1,215 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Moose;
+use Apache2::RequestUtil;
+use Apache2::Request;
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
+use utf8;
+use open qw(:std :utf8);
+use JSON;
+use HTTP::Date;
+use HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups;
+use HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup;
+use Google::Analytics::EventTracking;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+my $format = $req->param('format') || 'text';
+my $type = $req->param('type') || 'node';
+my @attr2common_name = (
+  {
+    text_label => 'HGNC ID',
+    db_label   => 'hgncID',
+    json_label   => 'hgncID'
+  },
+  {
+    text_label => 'Approved symbol',
+    db_label   => 'approvedSymbol',
+    json_label   => 'approvedSymbol'
+  },
+  {
+    text_label => 'Approved name',
+    db_label   => 'approvedName',
+    json_label   => 'approvedName'
+  },
+  {
+    text_label => 'Status',
+    db_label   => 'status',
+    json_label   => 'status'
+  },
+  {
+    text_label => 'Locus type',
+    db_label   => 'locusType',
+    json_label   => 'locusType'
+  },
+  {
+    text_label => 'Previous symbols',
+    db_label   => 'previousSymbols',
+    json_label   => 'previousSymbols'
+  },
+  {
+    text_label => 'Alias symbols',
+    db_label   => 'synonyms',
+    json_label   => 'aliases'
+  },
+  {
+    text_label => 'Chromosome',
+    db_label   => 'chromosome',
+    json_label   => 'chromosome'
+  },
+  {
+    text_label => 'NCBI Gene ID',
+    db_label   => 'ncbiGeneID',
+    json_label   => 'ncbiGeneID'
+  },
+  {
+    text_label => 'Ensembl gene ID',
+    db_label   => 'ensemblGeneID',
+    json_label   => 'ensemblGeneID'
+  },
+  {
+    text_label => 'Vega gene ID',
+    db_label   => 'vegaGeneID',
+    json_label   => 'vegaGeneID'
+  },
+  {
+    text_label => 'Group ID',
+    db_label   => 'groupID',
+    json_label   => 'groupID'
+  },
+  {
+    text_label => 'Group name',
+    db_label   => 'groupName',
+    json_label   => 'groupName'
+  }
+);
+
+my $genes;
+eval {
+  if ($type eq 'branch'){
+    $genes = HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroupAndSubgroups->new(id => $id)->genes;
+  }
+  else {
+    $genes = HGNC::DB::Accessor::GeneGroup::Genes::GenesInGroup->new(id => $id)->genes;
+    foreach my $gene (@$genes){
+      if(exists $gene->{previousSymbols}){
+        my @prev_syms;
+        foreach my $sym (@{$gene->{previousSymbols}}){
+          push @prev_syms, $sym->{symbol};
+        }
+        $gene->{previousSymbols} = \@prev_syms;
+      }
+      if(exists $gene->{synonyms}){
+        my @prev_syms;
+        foreach my $sym (@{$gene->{synonyms}}){
+          push @prev_syms, $sym->{symbol};
+        }
+        $gene->{synonyms} = \@prev_syms;
+      }
+    }
+  }
+};
+if($@){
+  if($@ =~ m/^Attribute \(id\) does not pass the type constraint/){
+    $r->status(400);
+    $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, 'Parameter "id" is either not defined or is not an int!');
+    return Apache2::Const::DONE;
+  }
+  else {
+    $r->status(500);
+    return Apache2::Const::DONE;
+  }
+}
+
+if ($format eq 'json'){
+  my @for_json;
+  while(my $gene_obj = shift @$genes){
+    my %record;
+    foreach my $attr (@attr2common_name){
+      if($gene_obj->{$attr->{db_label}}){
+        if($attr->{db_label} eq 'groupID' || $attr->{db_label} eq 'ncbiGeneID'){
+          $record{$attr->{json_label}} = int($gene_obj->{$attr->{db_label}});
+        }
+        elsif($attr->{db_label} eq 'hgncID'){
+          $record{$attr->{json_label}} = sprintf 'HGNC:%d', $gene_obj->{$attr->{db_label}};
+        }
+        else {
+          $record{$attr->{json_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
+        }
+        
+      }
+    }
+    push @for_json, \%record;
+  }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-33040314-5',
+    page_name => 'Download Group',
+    page_url => '/cgi-bin/genegroup/download',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download Group -JSON'
+  });
+  $ga->report;
+  my $json = JSON->new;
+  $r->content_type('application/json; charset=UTF-8');
+  $r->err_headers_out->add('Pragma' => 'no-cache');
+  $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
+  $r->err_headers_out->add('Access-control-allow-origin' => '*');
+  $r->print($json->encode(\@for_json));
+}
+else{
+  my @header;
+  foreach my $attr (@attr2common_name){
+    push @header, $attr->{text_label};
+  }
+  my $data = join "\t", @header;
+  $data .= "\n";
+  my $cnt = $genes ? scalar @$genes : 0;
+  while(my $gene_obj = shift @$genes){
+    my @data_row;
+    foreach my $attr (@attr2common_name){
+      my $d = $gene_obj->{$attr->{db_label}} || '';
+      $d = "HGNC:$d" if $attr->{db_label} eq 'hgncID';
+      if (ref $d eq 'ARRAY'){
+        my @val;
+        foreach my $el (@$d){
+          if (ref $el eq 'HASH'){
+            push @val, $el->{symbol};
+          }
+          else{
+            push @val, $el;
+          }
+        }
+        $d = join ', ', @val;
+      }
+      push @data_row, $d;
+    }
+    $data .= join "\t", @data_row;
+    $data .= "\n";
+  }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-33040314-5',
+    page_name => 'Download Group',
+    page_url => '/cgi-bin/genegroup/download',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download Group -TXT'
+  });
+  $ga->report;
+  if($cnt){
+    $r->content_type('text/plain; charset=UTF-8');
+    $r->err_headers_out->add('Pragma' => 'no-cache');
+    $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
+    $r->err_headers_out->add('Access-control-allow-origin' => '*');
+    $r->print($data);
+  }
+  else {
+    $r->err_headers_out->add('Pragma' => 'no-cache');
+    $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
+    $r->err_headers_out->add('Access-control-allow-origin' => '*');
+    $r->status(204);
+    $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  }
+}

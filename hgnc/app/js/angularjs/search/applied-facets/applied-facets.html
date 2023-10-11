@@ -1,0 +1,11 @@
+<span class="settings-header" ng-if="$ctrl.filters.length > 0"
+  >Applied filters</span
+>
+<ul class="list-unstyled" ng-if="$ctrl.filters.length > 0">
+  <li ng-repeat="filter in $ctrl.filters">
+    <a ng-click="$ctrl.remove(filter)" class="link">
+      <span ng-bind="$ctrl.label(filter)"></span>
+      <span class="facet-count"><i class="fa fa-trash"></i></span>
+    </a>
+  </li>
+</ul>

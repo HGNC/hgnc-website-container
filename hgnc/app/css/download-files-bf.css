@@ -1,0 +1,30 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+
+.table-bordered > tfoot > tr > td,
+.table-bordered > thead > tr > td,
+.table-bordered > tbody > tr > td,
+.table-bordered > tfoot > tr > th,
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > th {
+  border: 1px solid #c0c3c6;
+}
+
+a.img-link:hover,
+a.img-link:focus {
+  text-decoration: none;
+}
+
+.no-img-link.top-padded {
+  padding-top: 8px;
+}
+
+#globus-logo {
+  background-color: #304986;
+    padding: 4px;
+    width: 38px;
+    border-radius: 8px;
+}

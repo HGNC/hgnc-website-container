@@ -1,0 +1,9 @@
+.json-container {
+  font-family: monospace;
+}
+
+.json-container .string { color: green; }
+.json-container .number { color: #0000CC; }
+.json-container .boolean { color: #0000CC; }
+.json-container .null { color: red; }
+.json-container .key { font-weight: 800; color: #000000; }

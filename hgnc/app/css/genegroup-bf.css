@@ -1,0 +1,231 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/github-syntax-hl.css";
+@import "/css/toc.css";
+@import "/css/switch.css";
+
+.gg-report.alert.alert-danger {
+  margin-top: 20px;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  border-top: none;
+}
+
+.table th {
+  display: none;
+}
+
+.table tr.ng-table-filters > th {
+  display: block;
+}
+
+.table td {
+  display: block;
+}
+
+.table td:last-child {
+  padding-bottom: 0.5em;
+}
+.table td:before {
+  content: attr(data-th) "";
+  font-weight: bold;
+  display: block;
+}
+
+.table th:before {
+  content: attr(data-title-text) "";
+  display: block;
+  font-weight: bold;
+}
+
+.table th,
+.table td {
+  text-align: left;
+}
+
+.table td:empty:after {
+  content: "\2014";
+  display: block;
+  padding-left: 10px;
+}
+
+.table .sorted-by-value {
+  color: #009900;
+}
+
+.table.table-bordered > thead > tr > th,
+.table.table-bordered > tbody > tr > th,
+.table.table-bordered > tfoot > tr > th,
+.table.table-bordered > thead > tr > td,
+.table.table-bordered > tbody > tr > td,
+.table.table-bordered > tfoot > tr > td {
+  border: none;
+}
+
+.table.table-bordered > tbody {
+  border-top: 1px solid #ddd;
+}
+
+.indent {
+  padding-left: 10px;
+}
+
+.two-col-lists ul,
+.two-col-lists ol {
+  margin-bottom: 0;
+}
+
+.two-col-lists ul:last-child,
+.two-col-lists ol:last-child {
+  margin-bottom: 10px;
+}
+
+.genegroup-report .dl-horizontal dt {
+  font-size: 22px;
+}
+
+.genegroup-report dt {
+  color: #003366;
+}
+
+.genegroup-report .desc-label:after {
+  content: ":";
+}
+
+#group-hag svg {
+  width: 100%;
+  height: 100%;
+}
+
+.genegroup-report .panel-primary.pfam-draw-box .panel-body {
+  padding: 0;
+  margin: 15px;
+}
+
+.genegroup-report .panel-primary > .panel-heading a {
+  color: #fff !important;
+}
+
+.genegroup-report .panel-primary > .panel-heading a:hover,
+.genegroup-report .panel-primary > .panel-heading a:focus {
+  color: #fff !important;
+}
+
+.genegroup-report .panel-primary > .panel-heading {
+  background-color: #003366;
+  border-color: #003366;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.genegroup-report .pfamDomDrawContainer div {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.genegroup-report .pfamDomDrawContainer p {
+  text-align: center;
+}
+
+.genegroup-report .key-val-container {
+  margin-top: 10px;
+}
+
+.genegroup-report .key-label {
+  font-size: 22px;
+  color: #003366;
+  font-weight: 800;
+  padding-right: 0;
+}
+
+.genegroup-report .value-container {
+  padding-top: 4px;
+}
+
+.genegroup-report .value-container .article,
+.genegroup-report .value-container .field-value {
+  margin-top: 4px;
+}
+
+.genegroup-report .value-container .article:nth-of-type(2),
+.genegroup-report .value-container .field-value:first-child {
+  margin-top: 0;
+}
+
+.genegroup-report .section {
+  margin-bottom: 20px;
+}
+
+.genegroup-report .title .prefix {
+  color: #ef981b;
+}
+
+@media (min-width: 992px) {
+  .genegroup-report .columns {
+    -moz-column-count: 2;
+    -moz-column-gap: 20px;
+    -webkit-column-count: 2;
+    -webkit-column-gap: 20px;
+    column-count: 2;
+    column-gap: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .genegroup-report .value-container {
+    padding-top: 8px;
+  }
+
+  .genegroup-report .dl-horizontal dt {
+    text-align: left;
+    font-size: 22px;
+  }
+
+  .genegroup-report .dl-horizontal dd {
+    padding-top: 6px;
+  }
+
+  .two-col-lists ul,
+  .two-col-lists ol {
+    margin-bottom: 10px;
+  }
+
+  .indent {
+    padding-left: 0;
+  }
+
+  .table td:before,
+  .table th:before {
+    display: none;
+  }
+
+  .table td:empty:after {
+    content: "";
+    content: none;
+    padding-left: 0;
+  }
+
+  .table.table-bordered > thead {
+    border-top: none;
+  }
+
+  .table th,
+  .table td,
+  .table td:empty {
+    display: table-cell;
+  }
+
+  .table tr.ng-table-filters > th {
+    display: table-cell;
+  }
+}

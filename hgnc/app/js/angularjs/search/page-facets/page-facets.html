@@ -1,0 +1,14 @@
+<span class="settings-header">Filter by type</span>
+<ul class="list-unstyled page-type-facets">
+  <li ng-repeat="facet in $ctrl.facets.category_set">
+    <a ng-click="$ctrl.add({key: 'document_type', value: facet.name})">
+      <span class="glyphicon glyphicon-one-fine" ng-class="facet.name"></span>
+      {[{facet.name}]}
+      <span
+        class="facet-count"
+        style="float: right"
+        ng-bind="facet.count"
+      ></span>
+    </a>
+  </li>
+</ul>

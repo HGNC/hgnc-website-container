@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="CustomDownloadsCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <meta
+      name="Description"
+      content="The HUGO Gene Nomenclature Committee (HGNC) Custom Downloads application serves as a front end for a MySQL database and provides a web-based interface which allows users to select columns of data for output, execute limited SQL queries, and save searches for future reference."
+    />
+    <title>{{ page.title }} | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/custom-downloads-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">
+          {{ page.title }}
+          <a class="clickable help" title="Help" href="/help/custom-downloads/">
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <form id="cdform" novalidate>
+          <h2>Select column data</h2>
+          <h3>Curated by the HGNC</h3>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-3 col-sm-4"
+              ng-repeat="attr in vm.hgncAttributes"
+            >
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    ng-model="vm.query.attrs[attr.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    name="{[{ attr.value }]}"
+                    id="{[{ attr.value }]}"
+                    auto-fill-sync
+                  />
+                  {[{ attr.name }]}
+                  <a
+                    href="/help/custom-downloads/#{[{ attr.value }]}"
+                    class="clickable"
+                    ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"
+                    ><i class="fa fa-question-circle"></i
+                  ></a>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <button
+                class="btn btn-default pull-right"
+                ng-bind="vm.hgncAttrsToggleText"
+                ng-click="vm.toggleHGNCAttrs()"
+              ></button>
+            </div>
+          </div>
+
+          <h3>
+            Downloaded from external sources
+            <small
+              >(These IDs have not been manually curated by the HGNC)</small
+            >
+          </h3>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-3 col-sm-4"
+              ng-repeat="attr in vm.externalAttributes"
+            >
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="{[{ attr.value }]}"
+                    ng-model="vm.query.attrs[attr.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    auto-fill-sync
+                  />
+                  <span>
+                    {[{ attr.name }]}
+                    <a
+                      href="/help/custom-downloads/#{[{ attr.value }]}"
+                      class="clickable"
+                      ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Custom downloads help'})"
+                      ><i class="fa fa-question-circle"></i
+                    ></a>
+                    <div><small>(supplied by {[{ attr.source }]})</small></div>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <button
+                class="btn btn-default pull-right"
+                ng-bind="vm.extAttrsToggleText"
+                ng-click="vm.toggleExtAttrs()"
+              ></button>
+            </div>
+          </div>
+          <hr />
+          <h2>Select status</h2>
+          <div class="row">
+            <div class="col-xs-12">
+              <label class="checkbox-inline" ng-repeat="stat in vm.statuses">
+                <input
+                  type="checkbox"
+                  name="{[{stat.value}]}"
+                  ng-model="vm.query.status[stat.value]"
+                  ng-true-value="'1'"
+                  ng-false-value="'0'"
+                  auto-fill-sync
+                />
+                {[{ stat.name }]}
+              </label>
+            </div>
+          </div>
+          <hr />
+
+          <h2>Select chromosomes</h2>
+          <div class="row">
+            <p class="help-block col-xs-12">
+              Use the checkboxes to filter the results by chromosome. (Default =
+              all chromosomes).
+            </p>
+            <div class="col-sm-2 col-xs-6" ng-repeat="chrom in vm.chromosomes">
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="{[{chrom.value}]}"
+                    ng-model="vm.query.chrs[chrom.value]"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    auto-fill-sync
+                  />
+                  {[{ chrom.name }]}
+                </label>
+              </div>
+            </div>
+          </div>
+          <hr />
+          <h2>Advanced filtering</h2>
+          <div class="row">
+            <p class="help-block col-xs-12">
+              Please read the
+              <a href="/help/custom-downloads/#patternmatching"
+                >Pattern matching</a
+              >
+              information and the "Column reference" section below before using
+              the advanced filter.
+            </p>
+            <div class="col-xs-12">
+              <textarea
+                name="advanced-filter"
+                class="form-control"
+                rows="5"
+                ng-model="vm.query.where"
+                auto-fill-sync
+              ></textarea>
+            </div>
+          </div>
+          <hr />
+          <h2>Output settings</h2>
+          <div class="row">
+            <div class="form-group col-sm-4">
+              <label for="order-by" class="control-label">Order by</label>
+              <select
+                id="order-by"
+                name="order-by"
+                class="form-control"
+                ng-options="order.name for order in vm.order_by"
+                ng-model="vm.query.order_by"
+                auto-fill-sync
+              ></select>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="output" class="control-label">Output format</label>
+              <select
+                id="output"
+                name="output-type"
+                class="form-control"
+                ng-options="output for output in vm.output"
+                ng-model="vm.query.output"
+                auto-fill-sync
+              ></select>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="limit" class="control-label">Limit</label>
+              <input
+                type="number"
+                name="query-limit"
+                name="limit"
+                class="form-control"
+                ng-model="vm.query.limit"
+                auto-fill-sync
+              />
+            </div>
+
+            <div class="col-sm-6">
+              <div class="checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="prefix"
+                    id="prefix"
+                    class="pull-right"
+                    ng-true-value="'1'"
+                    ng-false-value="'0'"
+                    ng-model="vm.query.prefix"
+                    auto-fill-sync
+                  />
+                  Use HGNC Database Identifier
+                </label>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group pull-right">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  ng-click="vm.submit()"
+                >
+                  Submit
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  ng-click="vm.reset()"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+            <p class="col-xs-12">
+              If you have any problems using this application please feel free
+              to contact us using our
+              <a href="/contact/feedback">feedback</a> form.
+            </p>
+          </div>
+        </form>
+        <hr class="divide" />
+
+        <h2>Column reference</h2>
+        <p>
+          If limiting results using the '<strong>Advanced filtering</strong>'
+          field, use the 'Database name' rather than the 'External Name'. See
+          the <a href="/help/custom-downloads">Custom downloads help</a> for
+          more information.
+        </p>
+        <ul>
+          <li>
+            The gd_ prefix signifies data that has been curated by the HGNC
+          </li>
+          <li>
+            md_ prefix signifies
+            <a href="/help/custom-downloads#mapped_data">Mapped Data</a>
+          </li>
+          <li>
+            The _id suffix indicates the field contains a single ID number
+          </li>
+          <li>_ids indicates a comma delimited list of IDs</li>
+          <li>
+            Following the retirement of the NCBI's LocusLink database in 2005
+            and its replacement with
+            <a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a>. LocusLink
+            IDs have moved into the fields gd_eg_id and md_eg_id.
+          </li>
+        </ul>
+        <div class="row">
+          <div class="col-xs-12">
+            <table ng-table="vm.tableParams" class="table" show-filter="true">
+              <tr
+                ng-repeat="row in $data | orderBy : groupName"
+                vstore="outerOdd=$odd"
+                ng-class="{stripe: $odd}"
+              >
+                <td
+                  title="'External name'"
+                  data-th="External name"
+                  filter="{ name: 'custom-downloads/filters/external-name.html' }"
+                >
+                  <span ng-bind="row.name"></span>
+                </td>
+                <td
+                  title="'Database name'"
+                  data-th="Database name"
+                  filter="{ value: 'custom-downloads/filters/database-name.html'}"
+                >
+                  <span ng-bind="row.value"></span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/custom-downloads-bf.js"></script>
+  </body>
+</html>

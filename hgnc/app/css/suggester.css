@@ -1,0 +1,46 @@
+/* Variables */
+ /* --scrollbar-size: .375rem; */
+:root {
+  --scrollbar-size: 1rem;
+  --scrollbar-minlength: 1.5rem;
+  --scrollbar-ff-width: thin;
+  --scrollbar-track-color: transparent;
+  --scrollbar-color: rgba(0,0,0,.3);
+  --scrollbar-color-hover: rgba(0,0,0,.4);
+  --scrollbar-color-active: rgb(0,0,0);
+}
+
+.ui-autocomplete {
+  max-height: 175px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+  scrollbar-width: var(--scrollbar-ff-width);
+  scrollbar-color: var(--scrollbar-color) var(--scrollbar-track-color) !important;
+}
+
+.ui-autocomplete::-webkit-scrollbar {
+  height: var(--scrollbar-size);
+  width: var(--scrollbar-size);
+}
+.ui-autocomplete::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-track-color);
+}
+.ui-autocomplete::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+  border-radius: 3px;
+}
+.ui-autocomplete::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-color-hover);
+}
+.ui-autocomplete::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-color-active);
+}
+.ui-autocomplete::-webkit-scrollbar-thumb:vertical {
+  min-height: var(--scrollbar-minlength);
+}
+.ui-autocomplete::-webkit-scrollbar-thumb:horizontal {
+  min-width: var(--scrollbar-minlength);
+}

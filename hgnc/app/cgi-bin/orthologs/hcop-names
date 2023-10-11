@@ -1,0 +1,49 @@
+#!/usr/bin/env perl
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use Apache2::Const -compile => qw(HTTP_INTERNAL_SERVER_ERROR HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
+use HGNC::DB::Accessor::HCOP::Names;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $suffix = $req->param( 'suffix' );
+my $query = $req->param( 'q' );
+my $tax_id = $req->param( 'taxID' );
+my $accessor;
+eval {
+  $accessor = HGNC::DB::Accessor::HCOP::Names->new(
+    suffix   => $suffix,
+    query    => $query,
+    taxon_id => $tax_id
+  );
+};
+if($@){
+  if($@->message =~ m/^Attribute \(.+\) does not pass the type constraint/){
+    $r->status(Apache2::Const::HTTP_BAD_REQUEST);
+    return Apache2::Const::DONE;
+  }
+  else {
+    $r->status(Apache2::Const::HTTP_INTERNAL_SERVER_ERROR);
+    return Apache2::Const::DONE;
+  }
+}
+
+
+
+if($accessor->error){
+  if($accessor->error->{warn} eq 'NOT FOUND'){
+    $r->status(Apache2::Const::HTTP_NO_CONTENT);
+    return Apache2::Const::DONE;  
+  }
+  $r->status(Apache2::Const::HTTP_INTERNAL_SERVER_ERROR);
+  return Apache2::Const::DONE;
+}
+else {
+  my $json = JSON->new;
+  $json = $json->convert_blessed(1);
+  my $json_text = $json->encode($accessor->names);
+  $r->content_type('application/json; charset=UTF-8');
+  $r->print($json_text);
+}

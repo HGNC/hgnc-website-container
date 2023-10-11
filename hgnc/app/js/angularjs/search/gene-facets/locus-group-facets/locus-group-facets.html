@@ -1,0 +1,19 @@
+<span class="settings-header">Filter by gene locus type</span>
+    <ul class="list-unstyled group-facets">
+      <li ng-repeat="group in $ctrl.facets.locus_set">
+        <!-- href="/tools/search/#!/genes?query={{ $ctrl.query }}&filter=locus_group%3A%22{{ group.name }}%22&rows={{ $ctrl.rows }}&start={{ $ctrl.start }}" -->
+        <a ng-class="{'first-group': $first}" ng-click="$ctrl.add({key: 'locus_group', value: group.name})" class="link">
+          <span ng-bind="group.name"></span>
+          <span class="facet-count" ng-bind="group.count"></span>
+        </a>
+        <ul ng-if="group.types" class="list-unstyled type-facets">
+          <li ng-repeat="type in group.types">
+            <!-- href="/tools/search/#!/genes?query={{ $ctrl.query }}&filter=locus_type%3A%22{{ type.name }}%22&rows={{ $ctrl.rows }}&start={{ $ctrl.start }}" -->
+            <a ng-click="$ctrl.add({key: 'locus_type', value: type.name})" class="link">
+              <span ng-bind="type.name"></span>
+              <span class="facet-count" ng-bind="type.count"></span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>

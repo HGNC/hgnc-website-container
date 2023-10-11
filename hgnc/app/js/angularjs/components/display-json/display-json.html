@@ -1,0 +1,9 @@
+<div class="json-container">
+  <div ng-show="vm.json" ng-bind-html="vm.json"></div>
+  <div ng-show="vm.error">
+    Error getting <span ng-bind="vm.jsonSrc"></span>. Please contact <a href="mailto:itsupport@hgnc.freshdesk.com?subject=Cannot%20get%20JSON%20data&body=JSON%20SRC%20=%20{{vm.jsonSrc}}">HGNC IT support</a>
+  </div>
+  <div id="spinner-container" ng-show="vm.error === false && vm.json === ''" style="position: relative; background: inherit; margin: auto; width: 130px; height: 130px;">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#003366'}"></span>
+  </div>
+</div>
