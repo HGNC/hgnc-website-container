@@ -1,0 +1,9 @@
+<div class="xml-container">
+  <div ng-show="vm.xmlText" ng-bind-html="vm.xmlText"></div>
+  <div ng-show="vm.error">
+    Error getting <span ng-bind="vm.xmlSrc"></span>. Please contact <a href="mailto:itsupport@hgnc.freshdesk.com?subject=Cannot%20get%20XML%20data&body=XML%20SRC%20=%20{{vm.xmlSrc}}">HGNC IT support</a>
+  </div>
+  <div id="spinner-container" ng-show="vm.error === false && vm.xmlText === ''" style="position: relative; background: inherit; margin: auto; width: 130px; height: 130px;">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#003366'}"></span>
+  </div>
+</div>

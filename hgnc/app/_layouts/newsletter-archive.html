@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>{{ page.title }} | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/default-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.10.12/css/jquery.dataTables.min.css"
+    />
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">{{ page.title }}</h1>
+        <noscript>
+          <p class="warning grid_24">
+            <strong>Warning:</strong>
+            Search requires JavaScript to function.
+            <a
+              target="_blank"
+              title="Learn how to enable JavaScript"
+              href="/help/browser"
+              >more...</a
+            >
+          </p>
+        </noscript>
+        <table id="nl-archive" class="table table-bordered table-striped">
+          <thead>
+            <th>Issue</th>
+            <th>Month</th>
+            <th>Year</th>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  href="https://blog.genenames.org/newsletters/2019/05/03/Spring_newsletter/"
+                  >HGNC Newsletter Spring 2019</a
+                >
+              </td>
+              <td>May</td>
+              <td>2019</td>
+            </tr>
+            {% for post in site.categories['newsletters'] %}
+            <tr>
+              <td>
+                <a href="{{ post.url }}">{{ post.title }}</a>
+              </td>
+              <td>
+                {{ post.date | date: '%B' }}
+              </td>
+              <td>
+                {{ post.date | date: '%Y' }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/default-bf.js"></script>
+    <script
+      type="text/javascript"
+      src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"
+    ></script>
+    <script type="text/javascript">
+      $(document).ready(function() {
+        $('#nl-archive').DataTable({
+          searching: false,
+          ordering: false
+        });
+      });
+    </script>
+  </body>
+</html>

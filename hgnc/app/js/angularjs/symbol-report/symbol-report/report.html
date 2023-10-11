@@ -1,0 +1,43 @@
+<script type="text/ng-template" id="myModalContent.html">
+      <div class="modal-header">
+          <h3 class="modal-title" ng-bind="title"></h3>
+      </div>
+      <div class="modal-body">
+          <div ng-bind-html="content"></div>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-primary" type="button" ng-click="ok()">Close</button>
+      </div>
+    </script>
+
+<div ng-if="vm.data">
+  <hgnc-data-panel hgnc-data="vm.data"></hgnc-data-panel>
+</div>
+
+<div ng-if="vm.data.status !== 'Entry Withdrawn' && vm.data.status !== 'Symbol Withdrawn'">
+  <gene-panel gene-data="vm.data.external_resources.genes" symbol="vm.data.symbol" list-open="vm.listOpen"></gene-panel>
+
+  <nucleotide-panel nucleotide-data="vm.data.external_resources.nucleotides" symbol="vm.data.symbol"
+    list-open="vm.listOpen"></nucleotide-panel>
+
+  <protein-panel protein-data="vm.data.external_resources.proteins" symbol="vm.data.symbol" list-open="vm.listOpen">
+  </protein-panel>
+
+  <homolog-panel homolog-data="vm.data.external_resources.homologs" symbol="vm.data.symbol" list-open="vm.listOpen">
+  </homolog-panel>
+
+  <specialist-panel specialist-data="vm.data.external_resources.specialists" symbol="vm.data.symbol"
+    list-open="vm.listOpen"></specialist-panel>
+
+  <clinical-panel clinical-data="vm.data.external_resources.clinical" symbol="vm.data.symbol" list-open="vm.listOpen">
+  </clinical-panel>
+
+  <other-res-panel other-res-data="vm.data.external_resources.others" symbol="vm.data.symbol" list-open="vm.listOpen">
+  </other-res-panel>
+
+  <reference-panel reference-data="vm.data.external_resources.references" symbol="vm.data.symbol"></reference-panel>
+</div>
+
+<div ng-if="vm.data.status === 'Entry Withdrawn' || vm.data.status === 'Symbol Withdrawn'">
+  <reference-panel reference-data="vm.data.external_resources.references" symbol="vm.data.symbol"></reference-panel>
+</div>

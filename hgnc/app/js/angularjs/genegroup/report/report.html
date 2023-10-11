@@ -1,0 +1,280 @@
+<div id="main" class="container genegroup-report" ng-cloak>
+  <div ng-if="vm.group.groupID">
+    <h1 class="title">
+      <span class="prefix">Gene group:</span>
+      <span class="suffix">
+        {[{vm.group.groupName}]}
+        <span ng-if="vm.group.rootSymbol">({[{vm.group.rootSymbol}]})</span>
+      </span>
+      <a class="clickable help" title="Help" href="/help/genegroup/">
+        <i class="fa fa-question-circle"></i>
+      </a>
+    </h1>
+
+    <div ng-if="vm.group.aliases.length" class="section">
+      <strong class="section-header"
+        >Also known as
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i></a
+        >:</strong
+      >
+      <span ng-bind="vm.group.aliases"></span>
+    </div>
+
+    <div ng-if="vm.group.superGroups.length" class="section">
+      <strong class="section-header"
+        >A subgroup of
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i></a
+        >:</strong
+      >
+      <span ng-repeat="fam in vm.group.superGroups">
+        "<a ng-href="/data/genegroup/#!/group/{[{fam.groupID}]}"
+          >{[{ fam.groupName }]}<span ng-if="fam.rootSymbol">
+            ({[{ fam.rootSymbol }]})</span
+          ></a
+        >"<span ng-if="! $last">,</span>
+      </span>
+    </div>
+
+    <hag-map
+      data-group="vm.group.groupID"
+      ng-if="vm.group.subGroups.length || vm.group.superGroups.length"
+    ></hag-map>
+
+    <div ng-if="vm.group.description">
+      <p>
+        <strong
+          ng-bind="vm.group.description.label"
+          class="section-header desc-label"
+          ng-if="vm.group.description.label"
+        ></strong>
+        <span ng-bind-html="vm.group.description.body"></span>
+        <span ng-if="vm.group.description.source || vm.group.description.go"
+          >[<span
+            >Source:
+            <a
+              ng-href="{[{vm.group.description.sourceURL}]}"
+              ng-bind="vm.group.description.source"
+              ng-if="vm.group.description.sourceURL"
+            ></a
+            ><span
+              ng-if="! vm.group.description.sourceURL"
+              ng-bind="vm.group.description.source"
+            ></span></span
+          ><span ng-if="vm.group.description.go"
+            >. See also <a ng-href="{[{vm.group.description.go}]}">GO</a></span
+          >]</span
+        >
+      </p>
+    </div>
+
+    <dom-draw
+      data-uniprot="vm.group.typicalUniProt"
+      data-gene="vm.group.typicalGene"
+      data-gene-id="vm.group.typicalGeneID"
+      ng-if="vm.group.typicalGeneID"
+    ></dom-draw>
+
+    <div ng-if="vm.group.subGroups.length">
+      <h2>
+        Group contains the following subgroups
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </h2>
+      <div class="columns">
+        <ul>
+          <li ng-repeat="fam in vm.group.subGroups">
+            <a ng-href="/data/genegroup/#!/group/{[{fam.groupID}]}">
+              {[{ fam.groupName }]}
+              <span ng-if="fam.rootSymbol">({[{ fam.rootSymbol }]})</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div ng-if="vm.group.genes.length">
+      <genes-in-node
+        data-genes="vm.group.genes"
+        data-group="vm.group.groupID"
+      ></genes-in-node>
+    </div>
+
+    <div ng-if="vm.group.recursiveGeneCount !== '0'">
+      <genes-in-branch
+        data-count="vm.group.recursiveGeneCount"
+        data-group="vm.group.groupID"
+      ></genes-in-branch>
+    </div>
+
+    <div ng-if="vm.group.comments" class="row key-val-container">
+      <div class="col-md-3 col-sm-4 key-label">
+        Comments
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </div>
+      <div class="col-md-9 col-sm-8 value-container">
+        <span ng-bind-html="vm.group.comments"></span>
+      </div>
+    </div>
+
+    <div ng-if="vm.group.advisors" class="row key-val-container">
+      <div class="col-md-3 col-sm-4 key-label">
+        Specialist advisors
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </div>
+      <div class="col-md-9 col-sm-8 value-container">
+        <div ng-repeat="ad in vm.group.advisors" class="field-value">
+          <span ng-if="ad.url">
+            <a ng-href="{[{ad.url}]}" ng-bind="ad.name"></a>
+          </span>
+          <span ng-if="! ad.url" ng-bind="ad.name"></span>
+        </div>
+      </div>
+    </div>
+
+    <div ng-if="vm.group.resources" class="row key-val-container">
+      <div class="col-md-3 col-sm-4 key-label">
+        External resources
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </div>
+      <div class="col-md-9 col-sm-8 value-container">
+        <div ng-repeat="r in vm.group.resources" class="field-value">
+          <span ng-if="r.url">
+            <a ng-href="{[{r.url}]}" ng-bind="r.name"></a>
+          </span>
+          <span ng-if="! r.url" ng-bind="r.name"></span>
+        </div>
+      </div>
+    </div>
+
+    <div ng-if="vm.group.pubmedIDs" class="row key-val-container">
+      <div class="col-md-3 col-sm-4 key-label">
+        Publications
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </div>
+      <div class="col-md-9 col-sm-8 value-container">
+        <pubmedalizer
+          class="pubmed"
+          data-pubmed-ids="vm.group.pubmedIDs"
+        ></pubmedalizer>
+      </div>
+    </div>
+
+    <div ng-if="vm.group" class="row key-val-container">
+      <div class="col-md-3 col-sm-4 key-label">
+        Downloads
+        <a
+          href="/help/genegroup/#core-fields"
+          class="clickable"
+          ng-click="$event.preventDefault();vm.openHelp({event: $event, title: 'Gene group help'})"
+          ><i class="fa fa-question-circle"></i
+        ></a>
+      </div>
+      <div class="col-md-9 col-sm-8">
+        <div ng-if="vm.group.recursiveGeneCount > 0" class="field-value">
+          Genes within the group and subgroups:
+          <a
+            ng-href="/cgi-bin/genegroup/download?id={[{ vm.group.groupID }]}&type=branch"
+            tooltip-placement="top"
+            uib-tooltip="Tab separated"
+          >
+            <img
+              src="/img/icon/file/txt-file.svg"
+              alt="text"
+              class="file-icon"
+            />
+          </a>
+          <a
+            ng-href="/cgi-bin/genegroup/download?id={[{ vm.group.groupID }]}&type=branch&format=json"
+            tooltip-placement="top"
+            uib-tooltip="JSON format"
+          >
+            <img
+              src="/img/icon/file/json-file.svg"
+              alt="text"
+              class="file-icon"
+            />
+          </a>
+        </div>
+
+        <div ng-if="vm.group.genes.length" class="field-value">
+          Genes within the current group only:
+          <a
+            ng-href="/cgi-bin/genegroup/download?id={[{ vm.group.groupID }]}&type=node"
+            tooltip-placement="top"
+            uib-tooltip="Tab separated"
+          >
+            <img
+              src="/img/icon/file/txt-file.svg"
+              alt="text"
+              class="file-icon"
+            />
+          </a>
+          <a
+            ng-href="/cgi-bin/genegroup/download?id={[{ vm.group.groupID }]}&type=node&format=json"
+            tooltip-placement="top"
+            uib-tooltip="JSON format"
+          >
+            <img
+              src="/img/icon/file/json-file.svg"
+              alt="json"
+              class="file-icon"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xs-12">
+      <div class="pull-right">
+        <a href="/data/genegroup">
+          <i class="fa fa-list-alt fa-lg" aria-hidden="true"></i>
+          back to index ...
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="gg-report alert alert-danger"
+    role="alert"
+    ng-if="! vm.group.groupID"
+  >
+    Gene group not found!
+  </div>
+
+  <div id="spinner-container" ng-show="vm.spin">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+  </div>
+</div>

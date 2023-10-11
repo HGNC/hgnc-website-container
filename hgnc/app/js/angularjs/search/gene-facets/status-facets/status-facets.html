@@ -1,0 +1,13 @@
+<span class="settings-header">Filter by gene entry status</span>
+<ul class="list-unstyled symbol-status-facets">
+  <li ng-repeat="status in $ctrl.facets.status_set">
+    <a
+      ng-click="$ctrl.add({key: 'status', value: status.name})"
+      ng-class="{'first-group': $first}"
+      class="link"
+    >
+      <span ng-bind="status.name"></span>
+      <span class="facet-count" ng-bind="status.count"></span>
+    </a>
+  </li>
+</ul>

@@ -19,6 +19,7 @@ ENV SOLR_HOST $SOLR_HOST
 ENV SOLR_PORT $SOLR_PORT
 
 
-COPY . /var/www/.
-RUN /var/www/build.sh
+COPY ./build.sh /tmp/build.sh
+RUN /tmp/build.sh
+RUN rm /tmp/build.sh
 ENTRYPOINT [ "bash" ]

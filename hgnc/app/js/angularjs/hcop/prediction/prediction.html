@@ -1,0 +1,209 @@
+<div class="prediction row">
+  <div class="col-sm-2">
+    <h2 ng-bind="ctrl.prediction.species_name"></h2>
+    <img title="{{ ctrl.taxIdsToLatinName[ctrl.prediction.tax_id] }}" ng-src="{{ ctrl.taxIdsToImg[ctrl.prediction.tax_id] }}" />
+    <div class="reciprocal-container">
+      <button
+        type="button"
+        class="btn btn-default btn-xs"
+        ng-click="ctrl.doReciprocalSearch()"
+      >
+        reciprocal search
+      </button>
+      <i
+        class="fa fa-question-circle clickable"
+        popover-trigger="mouseenter"
+        uib-popover-html="ctrl.reciprocolPopover()"
+        popover-placement="right"
+      ></i>
+    </div>
+  </div>
+  <div class="col-sm-7">
+    <dl class="dl-horizontal">
+      <dt>{{ ctrl.prediction.class }} symbol</dt>
+      <dd>
+        <strong
+          ><a
+            ng-href="{{ ctrl.prediction.gene_symbol_link }}"
+            ng-bind="ctrl.prediction.gene_symbol"
+            class="hcop-symbol"
+            external-to-tab
+          ></a
+        ></strong>
+        <i
+          class="fa fa-info-circle clickable"
+          popover-trigger="mouseenter"
+          uib-popover="Source: {{ ctrl.prediction.gene_symbol_source }}"
+          popover-placement="right"
+        ></i>
+      </dd>
+      <dt>{{ ctrl.prediction.class }} name</dt>
+      <dd>
+        <span class="break-word" ng-bind="ctrl.prediction.gene_name"></span>
+        <i
+          class="fa fa-info-circle clickable"
+          popover-trigger="mouseenter"
+          uib-popover="Source: {{ ctrl.prediction.gene_name_source }}"
+          popover-placement="right"
+        ></i>
+      </dd>
+      <dt>Locus type</dt>
+      <dd>
+        <span ng-bind="ctrl.prediction.locus_type"></span>
+        <i
+          class="fa fa-info-circle clickable"
+          popover-trigger="mouseenter"
+          uib-popover="Source: {{ ctrl.prediction.locus_type_source }}"
+          popover-placement="right"
+        ></i>
+      </dd>
+      <dt>Chromosomal location</dt>
+      <dd ng-bind="ctrl.prediction.chrom_location"></dd>
+      <dt>Gene resources</dt>
+      <dd>
+        <span ng-if="ctrl.prediction.mod_id">
+          <a
+            ng-if="ctrl.prediction.tax_id === '9606'"
+            ng-href="/data/gene-symbol-report/#!/hgnc_id/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-hgnc"
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '284812'"
+            ng-href="https://www.pombase.org/gene/{{ ctrl.prediction.mod_id }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-pombe"
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '10090'"
+            ng-href="http://www.informatics.jax.org/marker/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-mgi"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '10116'"
+            ng-href="http://rgd.mcw.edu/tools/genes/genes_view.cgi?id={{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-rgd"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '9031'"
+            ng-href="http://birdgenenames.org/cgnc/GeneReport?id={{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-cgnc"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '8364'"
+            ng-href="http://www.xenbase.org/gene/showgene.do?method=displayGeneSummary&geneId={{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-xenbase"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '7955'"
+            ng-href="http://zfin.org/{{ ctrl.prediction.mod_id }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-zfin"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '7227'"
+            ng-href="http://flybase.org/reports/{{
+              ctrl.prediction.mod_id
+            }}.html"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-flybase"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '6239'"
+            ng-href="https://wormbase.org/species/c_elegans/gene/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-wormbase"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '4932'"
+            ng-href="https://www.yeastgenome.org/locus/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-sgd"
+            external-to-tab
+          ></a>
+          <a
+            ng-if="ctrl.prediction.tax_id === '9913'"
+            ng-href="http://www.bovinegenome.org/genepages/btau40/genes/{{
+              ctrl.prediction.mod_id
+            }}"
+            ng-bind="ctrl.prediction.mod_id"
+            class="hgnc-icon hgnc-icon-bgd"
+            external-to-tab
+          ></a>
+        </span>
+        <a
+          ng-if="ctrl.prediction.vgnc_id"
+          ng-href="https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/{{
+            ctrl.prediction.vgnc_id
+          }}"
+          class="hgnc-icon hgnc-icon-vgnc"
+          ng-bind="ctrl.prediction.vgnc_id"
+          external-to-tab
+        ></a>
+        <a
+          ng-if="ctrl.prediction.ensembl_id && ctrl.prediction.tax_id === '284812'"
+          ng-href="https://fungi.ensembl.org/id/{{
+            ctrl.prediction.ensembl_id
+          }}"
+          class="hgnc-icon hgnc-icon-ensembl"
+          ng-bind="ctrl.prediction.ensembl_id"
+          external-to-tab
+        ></a>
+        <a
+          ng-if="ctrl.prediction.ensembl_id && ctrl.prediction.tax_id !== '284812'"
+          ng-href="https://www.ensembl.org/id/{{ ctrl.prediction.ensembl_id }}"
+          class="hgnc-icon hgnc-icon-ensembl"
+          ng-bind="ctrl.prediction.ensembl_id"
+          external-to-tab
+        ></a>
+        <a
+          ng-if="ctrl.prediction.ncbi_gene_id"
+          ng-href="https://www.ncbi.nlm.nih.gov/gene/{{
+            ctrl.prediction.ncbi_gene_id
+          }}"
+          class="hgnc-icon hgnc-icon-ncbi"
+          ng-bind="ctrl.prediction.ncbi_gene_id"
+          external-to-tab
+        ></a>
+      </dd>
+    </dl>
+  </div>
+  <div class="col-sm-3">
+    <span class="hcop-field-label">Assertion derived from:</span>
+    <a
+      ng-repeat="evid in ctrl.prediction.evidence"
+      ng-href="{{ evid.url }}"
+      class="ortho-resource-link"
+      popover-trigger="'mouseenter'"
+      uib-popover-html="ctrl.evidencePopover(evid.source)"
+      popover-placement="bottom-right"
+      target="_blank"
+      ><img ng-src="{{ ctrl.evidenceSourceToFavicon[evid.source] }}"
+    /></a>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<script type="text/ng-template" id="save-help.html">
+  <p>Saves the results as a tab delimited text file. The layout of this table is subject to change as a result of user feedback and new fields being added to HCOP.</p>
+</script>
+
+<form novalidate class="hcop-form">
+  <div class="row section">
+    <div class="col-xs-12 col-sm-6 col-md-4 field">
+      <label class="first" for="primary-species">Search for orthologs between</label>
+      <select id="primary-species " name="querySpecies" ng-model="ctrl.queryTaxID" ng-options="spec.name for spec in ctrl.querySpecies" class="form-control" ng-change="ctrl.querySpeciesSpecificOptions(ctrl.queryTaxID)"></select>
+    </div>
+  </div>
+
+  <div class="row section">
+    <field-set class="col-xs-12">
+      <legend>and</legend>
+      <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 hcop-checkbox" ng-repeat="spec in ctrl.comparitors">
+          <div class="checkbox-inline">
+            <label>
+              <input type="checkbox" ng-model="spec['filter']" name="comparitorSpecies" ng-disabled="spec.disabled" ng-change="ctrl.comparitorSpeciesSpecificOptions()">
+              {{ spec.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </field-set>
+    <div class"row">
+      <div class="col-xs-12">
+        <button type="button" class="btn btn-default pull-right check-toggle" ng-click="ctrl.deselectComparitorTaxIDs()" ng-if="ctrl.selectedAllComparitors">Deselect all</button>
+        <button type="button" class="btn btn-default pull-right check-toggle" ng-click="ctrl.selectComparitorTaxIDs()" ng-if="!ctrl.selectedAllComparitors">Select all</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row section">
+    <field-set class="col-xs-12">
+      <legend>include orthologs from</legend>
+      <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 hcop-checkbox" ng-repeat="res in ctrl.resources">
+          <div class="checkbox-inline">
+            <label>
+              <input type="checkbox" ng-model="res['filter']" name="resources" ng-disabled="res.disabled">
+              <img ng-src="{{ res.icon }}">
+              {{ res.name }}
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <button type="button" class="btn btn-default pull-right check-toggle" ng-click="ctrl.deselectResources()" ng-if="ctrl.selectedAllResources">Deselect all</button>
+          <button type="button" class="btn btn-default pull-right check-toggle" ng-click="ctrl.selectResources()" ng-if="!ctrl.selectedAllResources">Select all</button>
+        </div>
+      </div>
+    </field-set>
+  </div>
+
+  <div class="row section">
+    <div class="col-xs-12 col-sm-6 col-md-4 field">
+      <label for="where">where</label>
+      <select id="where" class="form-control" name="queryType" ng-model="ctrl.queryType" ng-options="type.name for type in ctrl.queryTypes"></select>
+    </div>
+
+    <div class="col-xs-12 col-sm-6 col-md-4 field">
+      <label for="query-input"><span class="highlight">either</span> enter identifier(s)</label>
+      <input id="query-input" class="form-control" type="text" name="query" ng-model="ctrl.query" ng-change="ctrl.splitQuery()">
+    </div>
+
+    <div class="col-xs-12 col-sm-6 col-md-4 field">
+      <label for="file-selectort"><span class="highlight">or</span> upload file</label>
+      <input id="file-selector" class="form-control" type="file" onchange="angular.element(this).scope().ctrl.fileChanged(this.files)">
+      <div ng-if="! ctrl.browser.supportsFileReading">
+        <p>Please update your browser to use this feature.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row section">
+    <div class="col-xs-12 margin-above">
+      <button type="submit" class="btn btn-primary pull-right" ng-click="ctrl.onSubmit()" ng-disabled="ctrl.queries.length < 1 || ctrl.tTaxIDs.length < 1">Submit</button>
+    </div>
+  </div>
+</form>
+
+<div class="results-container" ng-if="ctrl.dataset">
+  <div class="row">
+    <div class="col-xs-12 margin-below">
+      <span>Save results to <i class="fa fa-question-circle clickable" popover-trigger="outsideClick" uib-popover-template="'save-help.html'" popover-placement="right"></i>:</span>
+      <!-- <img ng-if="! ctrl.complete.isComplete" src="/img/icon/file/txt_file_coquette_easyicon_net_32_grey.png" alt="text (tsv) file - not ready"> -->
+      <span ng-if="! ctrl.complete.isComplete">Writing file</span>
+      <img ng-if="ctrl.complete.isComplete" class="download file-icon" src="/img/icon/file/txt-file.svg" ng-click="ctrl.toText()" alt="text (tsv) file">
+    </div>
+  </div>
+  <div ng-repeat="(key, value) in ctrl.dataset">
+    <div class="alert alert-danger" role="alert" ng-if="value.data.error" ng-bind-html="value.data.error"></div>
+    <hcop-result data-hcop="value.data" data-resources="ctrl.resources" reciprocal-search="ctrl.onReciprocalSearch(qtype, query, species)" ng-if="value.data.species_name" data-page="'hcop'"></hcop-result>
+  </div>
+</div>
+
+<hcop-bulk-download></hcop-bulk-download>

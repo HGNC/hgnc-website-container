@@ -1,0 +1,464 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/hcop-bf.css";
+
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+body {
+  color: #3d3d3d;
+}
+
+.external {
+  white-space: normal;
+}
+
+.title-bar {
+  color: #3d3d3d;
+  background-color: #fde9b2;
+  border-radius: 4px;
+  border: 4px solid #fab800;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  font-size: 16px;
+  font-weight: 900;
+}
+.page-title .gene-symbol {
+  color: #003366;
+  font-weight: 900;
+}
+
+.page-title .other-ident {
+  width: 100%;
+}
+
+.page-title .name,
+.page-title .other-ident .id,
+.page-title .other-ident .locus-type {
+  display: block;
+  margin-bottom: 10px;
+}
+
+uib-tab-heading {
+  font-weight: bold;
+}
+
+.nav-tabs {
+  border-bottom: 1px solid #3d3d3d;
+  font-weight: 700;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+  color: #3d3d3d;
+  cursor: default;
+  background-color: #fff;
+  border: 1px solid #3d3d3d;
+  border-bottom-color: transparent;
+}
+
+.nav-tabs > li > a:hover {
+  border-color: #eee #eee #3d3d3d;
+}
+
+div.tab-content {
+  padding-top: 10px;
+}
+
+.buffer {
+  margin-bottom: 5px;
+}
+
+.icon-offset {
+  margin-left: -15px;
+}
+
+.article {
+  margin-bottom: 10px;
+}
+
+.article i {
+  color: #7f9ed3;
+}
+
+.article i:hover {
+  color: #fab700;
+}
+
+.panel-body > .col {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.label-default.hgnc-curated {
+  border: 1px solid #fbd467;
+  background-color: #fde9b2;
+  color: #454545;
+  display: inline-block;
+}
+
+.label-default.vgnc-curated {
+  border: 1px solid #628f4d;
+  background-color: #e4efd8;
+  color: #628f4d;
+  display: inline-block;
+}
+
+tag.placeholder,
+tag.ambiguous,
+tag.stable {
+  margin-bottom: 10px;
+  display: block;
+  vertical-align: 6px;
+}
+
+.page-title > tag.placeholder .label-default,
+.page-title > tag.ambiguous .label-default,
+.page-title > tag.stable .label-default {
+  background-color: #7f9ed3;
+  color: #fde9b2;
+  font-size: 12px;
+}
+
+.hgnc-table {
+  padding: 0;
+}
+
+.hgnc-table .row,
+.row.title-bar {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hgnc-table .th {
+  font-weight: bold;
+}
+
+.hgnc-table .td {
+  padding-left: 10px;
+  margin-left: 0;
+}
+
+.hgnc-table .td.row.transparent {
+  background-color: transparent;
+}
+
+.hgnc-table .td.row .col-xs-5,
+.hgnc-table .td.row .col-xs-7 {
+  padding: 0;
+}
+
+.hgnc-table .section {
+  padding-bottom: 5px;
+}
+
+.section {
+  margin-top: 5px;
+}
+
+.hgnc-table .flex-cont {
+  display: flex;
+  max-height: 80px;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.hgnc-table .flex-item {
+  margin-right: 0.3em;
+  float: left;
+}
+
+.flex-item:after {
+  content: "\;";
+}
+
+.flex-item:last-child:after {
+  content: "";
+}
+
+.hgnc-table .names:before {
+  content: '"';
+}
+
+.hgnc-table .names:after {
+  content: '"';
+}
+
+.extra-link {
+  display: inline-block;
+}
+
+.extra-link-set {
+  padding-left: 10px;
+}
+
+.set-middle,
+.set-last {
+  padding-top: 5px;
+}
+
+@media (min-width: 768px) {
+  .page-title .gene-symbol,
+  .page-title .name,
+  .page-title .other-ident .locus-type,
+  .page-title .other-ident .id,
+  .page-title tag {
+    display: inline-block;
+  }
+
+  .page-title .other-ident .id {
+    float: right;
+  }
+  /*
+  .page-title .name {
+    margin-left: -5px;
+  }
+  */
+
+  .hgnc-table .section {
+    padding: 0;
+    padding-bottom: 5px;
+  }
+
+  .hgnc-table .th {
+    float: left;
+    width: 175px;
+    overflow: hidden;
+    clear: left;
+    text-align: right;
+    text-overflow: ellipsis;
+    font-weight: bold;
+  }
+
+  .hgnc-table .td {
+    word-wrap: break-word;
+    margin-left: 175px;
+    padding-left: 1em;
+  }
+}
+
+@media (min-width: 992px) {
+  /*.hgnc-table .row:nth-of-type(2n) {
+    background-color: #f0f8ff;
+  }*/
+
+  .hgnc-table .section {
+    padding-bottom: 0;
+  }
+  .hgnc-table .row {
+    padding-bottom: 5px;
+    padding-top: 5px;
+  }
+}
+
+/**
+ * Responsive Bootstrap Tabs by @hayatbiralem
+ * 15 May 2015
+ */
+@media screen and (max-width: 479px) {
+  .nav-tabs-responsive > li {
+    display: none;
+    width: 23%;
+  }
+  .nav-tabs-responsive > li > a {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: normal;
+    width: 100%;
+    width: 100%;
+    text-align: center;
+    vertical-align: top;
+  }
+  .nav-tabs-responsive > li.active {
+    width: 54%;
+  }
+  .nav-tabs-responsive > li.active:first-child {
+    margin-left: 23%;
+  }
+  .nav-tabs-responsive > li.active,
+  .nav-tabs-responsive > li.prev,
+  .nav-tabs-responsive > li.next {
+    display: block;
+  }
+  .nav-tabs-responsive > li.prev,
+  .nav-tabs-responsive > li.next {
+    -webkit-transform: scale(0.9);
+    transform: scale(0.9);
+  }
+  .nav-tabs-responsive > li.next > a,
+  .nav-tabs-responsive > li.prev > a {
+    -webkit-transition: none;
+    transition: none;
+  }
+  .nav-tabs-responsive > li.next > a .text,
+  .nav-tabs-responsive > li.prev > a .text {
+    display: none;
+  }
+  .nav-tabs-responsive > li.next > a:after,
+  .nav-tabs-responsive > li.next > a:after,
+  .nav-tabs-responsive > li.prev > a:after,
+  .nav-tabs-responsive > li.prev > a:after {
+    position: relative;
+    top: 1px;
+    display: inline-block;
+    font-family: "Glyphicons Halflings";
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .nav-tabs-responsive > li.prev > a:after {
+    content: "\e079";
+  }
+  .nav-tabs-responsive > li.next > a:after {
+    content: "\e080";
+  }
+  .nav-tabs-responsive > li.dropdown > a > .caret {
+    display: none;
+  }
+  .nav-tabs-responsive > li.dropdown > a:after {
+    content: "\e114";
+  }
+  .nav-tabs-responsive > li.dropdown.active > a:after {
+    display: none;
+  }
+  .nav-tabs-responsive > li.dropdown.active > a > .caret {
+    display: inline-block;
+  }
+  .nav-tabs-responsive > li.dropdown .dropdown-menu.pull-xs-left {
+    left: 0;
+    right: auto;
+  }
+  .nav-tabs-responsive > li.dropdown .dropdown-menu.pull-xs-center {
+    right: auto;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
+  }
+  .nav-tabs-responsive > li.dropdown .dropdown-menu.pull-xs-right {
+    left: auto;
+    right: 0;
+  }
+}
+/**
+ * Demo Styles
+ */
+.wrapper {
+  padding: 15px 0;
+}
+
+.bs-example-tabs .nav-tabs {
+  margin-bottom: 15px;
+}
+
+@media (max-width: 479px) {
+  #narrow-browser-alert {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* reduce space - START */
+.panel {
+  margin-bottom: 10px;
+}
+
+.panel-heading {
+  padding: 5px 8px;
+}
+
+.panel-body {
+  padding: 8px;
+}
+
+.set-middle,
+.set-last {
+  padding-top: 0;
+}
+
+@media (min-width: 992px) {
+  .hgnc-table .row {
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+}
+
+.row {
+  margin-right: -8px;
+  margin-left: -8px;
+}
+
+footer .row {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.title-bar {
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.title-bar {
+  color: #003366;
+  background-color: #fff;
+  border-radius: 0;
+  border: none;
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-bottom: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.nav > li > a {
+  position: relative;
+  display: block;
+  padding: 5px 15px;
+}
+
+div.report .panel-primary {
+  border-color: #fab800;
+}
+
+div.report .panel-primary > .panel-heading {
+  background-color: #fab800;
+  border-color: #fab800;
+  color: #3d3d3d;
+}
+
+div.app-name p {
+  margin: 0;
+}
+
+.withdrawn-warning {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.withdrawn-warning i.fa.fa-exclamation-triangle {
+  color: #c00;
+}
+
+/* reduce space - STOP */

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    <script>
+      dataLayer = [];
+    </script>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>Gene symbol report | HUGO Gene Nomenclature Committee</title>
+    <meta name="description" content="HUGO Gene Nomenclature Committee (HGNC) approved gene symbol report" />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/symbol-report-bf.css"
+    />
+
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page symbol-report">
+      {% include bootstrap-masthead.html %}
+
+      <div ui-view></div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+
+    <script type="text/javascript" src="/js/symbol-report-bf.js"></script>
+  </body>
+</html>

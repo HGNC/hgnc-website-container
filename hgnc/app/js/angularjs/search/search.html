@@ -1,0 +1,92 @@
+<div id="spinner-container" ng-show="vm.spin">
+  <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+</div>
+<div id="main" class="container">
+  <div class="row">
+    <div class="col-sm-12 title-bar">
+      <h1 class="title">Search results</h1>
+      <filter-control
+        class="collapse-control"
+        ng-if="vm.data.pageData.num_found != 0"
+      ></filter-control>
+    </div>
+  </div>
+  <div>
+    <not-found
+      ng-if="vm.data.pageData.num_found == 0"
+      search-type="'all'"
+      query="vm.params.query"
+    ></not-found>
+    <div ng-if="vm.data.pageData.num_found != 0">
+      <div class="col-sm-facets collapse" id="collapseFilters">
+        <applied-facets
+          class="applied-filters"
+          filters="vm.data.filters"
+          query="vm.params.query"
+        >
+        </applied-facets>
+
+        <page-facets
+          class="facets"
+          facets="vm.data.facets"
+          start="0"
+          rows="vm.params.rows"
+          query="vm.params.query"
+        >
+        </page-facets>
+
+        <status-facets
+          class="facets"
+          facets="vm.data.facets"
+          start="0"
+          rows="vm.params.rows"
+          query="vm.params.query"
+          filters="vm.data.filters"
+        >
+        </status-facets>
+
+        <locus-group-facets
+          class="facets"
+          facets="vm.data.facets"
+          start="0"
+          rows="vm.params.rows"
+          query="vm.params.query"
+          filters="vm.data.filters"
+        >
+        </locus-group-facets>
+
+        <tag-facets
+          class="facets"
+          facets="vm.data.facets"
+          start="0"
+          rows="vm.params.rows"
+          query="vm.params.query"
+          filters="vm.data.filters"
+        ></tag-facets>
+
+        <download
+          query="vm.params.query"
+          filters="vm.data.filters"
+          num-results="vm.data.pageData.num_found"
+        ></download>
+
+        <items-per-page
+          class="items-per-page"
+          on-update="vm.updateRows(option)"
+          query="vm.params"
+        ></items-per-page>
+      </div>
+      <div class="col-sm-results">
+        <search-paginator
+          page-data="vm.data.pageData"
+          class="search-paginator"
+        ></search-paginator>
+        <search-results documents="vm.data.documents"></search-results>
+        <search-paginator
+          page-data="vm.data.pageData"
+          class="search-paginator"
+        ></search-paginator>
+      </div>
+    </div>
+  </div>
+</div>

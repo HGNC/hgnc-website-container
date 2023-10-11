@@ -1,0 +1,67 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "node_modules/ng-table/dist/ng-table.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  border-top: none;
+}
+
+.table th {
+  display: none;
+}
+
+.table tr.ng-table-filters > th {
+  display: block;
+}
+
+.table td {
+  display: block;
+}
+.table td:first-child {
+  padding-top: 0.5em;
+}
+.table td:last-child {
+  padding-bottom: 0.5em;
+}
+.table td:before {
+  content: attr(data-th) "";
+  font-weight: bold;
+  display: block;
+}
+
+.table th:before {
+  content: attr(data-title-text) "";
+  display: block;
+  font-weight: bold;
+}
+
+.table th,
+.table td {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .table td:before,
+  .table th:before {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .table th,
+  .table td {
+    display: table-cell;
+  }
+
+  .table tr.ng-table-filters > th {
+    display: table-cell;
+  }
+}

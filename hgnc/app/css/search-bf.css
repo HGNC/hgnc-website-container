@@ -1,0 +1,345 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/github-syntax-hl.css";
+@import "/css/toc.css";
+
+h1.title {
+  display: inline;
+}
+
+.title-bar {
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.col-sm-facets,
+.col-sm-results {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-bottom: 20px;
+}
+
+.collapse-control {
+  display: inline;
+}
+.collapse-control > button,
+.collapse-control > button:active,
+.collapse-control > button:focus {
+  float: right;
+  background-color: #fff;
+  color: #003366;
+  border-color: #ccc;
+  font-weight: bold;
+  font-size: 20px;
+  padding-top: 0;
+}
+
+.collapse-control > button:hover {
+  background-color: #dee0e2;
+  border-color: #ccc;
+  color: #003366;
+}
+
+.collapse-control > button > span {
+  font-size: 12px;
+}
+
+.collapse-control > button > .fa {
+  vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+  .title-bar {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .col-sm-facets.collapse {
+    display: block;
+    height: auto !important;
+  }
+
+  .collapse-control {
+    display: none;
+  }
+
+  .col-sm-facets {
+    width: 28%;
+    padding-left: 0;
+    padding-right: 0;
+    float: left;
+  }
+
+  .col-sm-results {
+    width: 72%;
+    padding-right: 0;
+    float: left;
+  }
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+.settings-header {
+  font-weight: bold;
+  background-color: #003366;
+  border-radius: 5px 5px 5px 5px;
+  color: #fff;
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+  padding-left: 5px;
+  padding-top: 0;
+  padding-bottom: 1px;
+  line-height: normal;
+}
+
+.applied-filters a:hover,
+.facets a:hover {
+  background-color: #dee0e2;
+}
+
+.applied-filters a,
+.facets a {
+  display: block;
+  color: #003366;
+  font-size: 12px;
+  padding: 1px 0 1px 0;
+}
+
+.applied-filters a {
+  font-size: 16px;
+}
+
+.applied-filters a .fa-trash {
+  font-size: 20px;
+}
+
+.facets .group-facets > li > a,
+.facets .symbol-status-facets > li > a,
+.applied-filters li > a,
+.facets .page-type-facets > li > a {
+  font-weight: bold;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.facets .symbol-status-facets > li > a.first-group,
+.facets .group-facets > li > a.first-group {
+  margin-top: 5px;
+}
+
+.facets .type-facets > li > a {
+  overflow: hidden;
+  padding-left: 12px;
+}
+
+.facets .facet-count,
+.applied-filters .facet-count {
+  float: right;
+  clear: right;
+}
+
+.facets .link,
+.applied-filters .link {
+  cursor: pointer;
+}
+
+.items-per-page select {
+  width: 150px;
+  cursor: pointer;
+}
+
+.search-paginator {
+  margin-bottom: 10px;
+  font-weight: bold;
+  background-color: #003366;
+  border-radius: 5px 5px 5px 5px;
+  color: #fff;
+  overflow: hidden;
+  line-height: normal;
+  display: block;
+}
+
+.search-paginator input.pagenum {
+  color: #003366;
+}
+
+.search-paginator .result_count {
+  padding-top: 1px;
+  padding-left: 5px;
+  float: left;
+  font-size: 16px;
+}
+
+.search-paginator .paginator {
+  padding: 0;
+  padding-right: 5px;
+  border-radius: 0;
+  float: right !important;
+  font-size: 12px;
+}
+
+.search-paginator .paginator .btn-default.btn {
+  background-color: #fff;
+  color: #003366;
+  line-height: normal;
+  vertical-align: baseline;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 2px;
+}
+
+.search-paginator .paginator .btn-default.btn:hover {
+  background-color: #dee0e2;
+  color: #003366;
+}
+
+.search-result {
+  padding-left: 5px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.search-result:hover {
+  background-color: #dee0e2;
+}
+
+.search-result .title {
+  font-size: 16px;
+  color: #003366;
+}
+
+.search-result .search-info,
+.search-result .search-matches {
+  font-size: 12px;
+  color: #3d3d3d;
+  clear: both;
+}
+
+.search-result .search-info div {
+  margin-right: 10px;
+}
+
+.search-result .key {
+  font-weight: bold;
+  color: #7f9ed3;
+}
+
+.search-result .search-matches .key {
+  float: left;
+  margin-right: 5px;
+}
+
+.search-result th::after {
+  content: ":";
+}
+
+.search-result th {
+  white-space: nowrap;
+  vertical-align: top;
+  padding-right: 0.5em;
+}
+
+.search-result .highlight,
+.search-result .search-matches b {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.label {
+  padding: 0.1em 0.4em 0.2em;
+  font-size: 90%;
+}
+
+.label-gene {
+  background-color: #ef981b;
+}
+
+.label-group {
+  background-color: #003366;
+}
+
+span[class*="glyphicon-one-fine"] {
+  margin-bottom: -0.5em;
+  margin-top: -1.5em;
+  overflow: hidden;
+  overflow: hidden;
+}
+
+.glyphicon-one-fine-orange-dot:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #ef981b;
+}
+
+.glyphicon.Gene:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #ef981b;
+}
+
+.glyphicon-one-fine-blue-dot:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #003366;
+}
+
+.glyphicon.Group:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #003366;
+}
+
+.glyphicon-one-fine-grey-dot:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #777;
+}
+
+.glyphicon.Site:before {
+  content: "\25cf";
+  font-size: 3em;
+  color: #777;
+}
+
+.type-key {
+  display: none;
+}
+
+.facets a {
+  overflow: none;
+}
+
+.download-options {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.download-options img {
+  cursor: pointer;
+}
+
+@media (min-width: 540px) {
+  .search-result .search-info div {
+    float: left;
+  }
+}
+
+@media (min-width: 768px) {
+  .items-per-page select {
+    width: 100%;
+  }
+}
+
+progress {
+  width: 100%;
+}

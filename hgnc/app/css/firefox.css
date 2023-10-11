@@ -1,0 +1,25 @@
+@-moz-document url-prefix() { 
+  .jumbotron form.search>div.input-group>input.form-control,
+  .jumbotron form.search>div.input-group>div.input-group-btn>button.btn,
+  .jumbotron a.help{
+    margin-top: -3px;
+  }
+}
+
+@media (min-width: 667px){
+  @-moz-document url-prefix() { 
+    .jumbotron form.search>div.input-group>input.form-control,
+    .jumbotron form.search>div.input-group>div.input-group-btn>button.btn,
+    .jumbotron a.help{
+      margin-top: 0;
+    }
+  }
+}
+
+
+@-moz-document url-prefix() {
+  .ui-autocomplete {
+    max-height: 190px;
+  }
+  
+}

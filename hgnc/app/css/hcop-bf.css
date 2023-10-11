@@ -1,0 +1,208 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/github-syntax-hl.css";
+@import "/css/toc.css";
+
+.margin-above {
+  margin-top: 10px;
+}
+
+.margin-below {
+  margin-bottom: 10px;
+}
+
+form.hcop-form {
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.hcop-form .hcop-checkbox {
+  padding-right: 10px;
+}
+
+.hcop-form legend {
+  margin-top: 10px;
+  border: none;
+  margin-bottom: 4px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.hcop-form legend .check-toggle {
+  font-size: 12px;
+  padding: 5px;
+}
+
+.panel-primary > .panel-heading a.title {
+  color: #fff !important;
+}
+
+.hcop-result .panel-body {
+  padding-bottom: 0;
+}
+
+.hcop-result h2 {
+  margin: 0;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.reciprocal {
+  margin-top: 5px;
+}
+
+.hcop-result .hcop-symbol {
+  font-size: 16px;
+}
+
+.hcop-result .zebra .prediction {
+  background-color: #dee0e2;
+}
+
+.hcop-result .prediction {
+  border-top: 1px solid #000;
+  padding-top: 15px;
+}
+
+.hcop-result .first-org .first-pred .prediction {
+  border-top: 0 solid #000;
+  padding-top: 0;
+}
+
+.hcop-result .hgnc-icon {
+  white-space: pre;
+}
+
+.hcop-result .hgnc-icon::before {
+  margin-right: 2px;
+}
+
+.hcop-result .hgnc-icon-ncbi::before {
+  content: url(/img/external-resource/icon/ncbi_icon.png);
+}
+
+.hcop-result .hgnc-icon-vgnc::before {
+  content: url(/img/hgnc/icon/vgnc_icon.png);
+}
+
+.hcop-result .hgnc-icon-bgd::before {
+  content: url(/img/external-resource/icon/bgd_icon.png);
+}
+
+.hcop-result .hgnc-icon-ensembl::before {
+  content: url(/img/external-resource/icon/ensembl_icon.png);
+}
+
+.hcop-result .hgnc-icon-hgnc::before {
+  content: url(/img/hgnc/icon/hgnc_icon.png);
+}
+
+.hcop-result .hgnc-icon-mgi::before {
+  content: url(/img/external-resource/icon/mgi_icon.png);
+}
+
+.hcop-result .hgnc-icon-rgd::before {
+  content: url(/img/external-resource/icon/rgd_icon.png);
+}
+
+.hcop-result .hgnc-icon-cgnc::before {
+  content: url(/img/external-resource/icon/cgnc_icon.png);
+}
+
+.hcop-result .hgnc-icon-sgd::before {
+  content: url(/img/external-resource/icon/sgd_icon.png);
+}
+
+.hcop-result .hgnc-icon-xenbase::before {
+  content: url(/img/external-resource/icon/xenbase_icon.png);
+}
+
+.hcop-result .hgnc-icon-zfin::before {
+  content: url(/img/external-resource/icon/zfin_icon.png);
+}
+
+.hcop-result .hgnc-icon-flybase::before {
+  content: url(/img/external-resource/icon/flybase_icon.png);
+}
+
+.hcop-result .hgnc-icon-pombe::before {
+  content: url(/img/external-resource/icon/pombase_icon.png);
+}
+
+.hcop-result .hgnc-icon-wormbase::before {
+  content: url(/img/external-resource/icon/wormbase_icon.png);
+}
+
+.ortho-resource-link:hover {
+  text-decoration: none;
+}
+
+.ortho-resource-link img {
+  border: 1px solid #3d3d3d;
+  margin-bottom: 4px;
+  margin-right: 4px;
+}
+
+.ortho-resource-link img:hover {
+  border: 1px solid #fab800;
+}
+
+.hcop-field-label {
+  display: block;
+  font-weight: bold;
+}
+
+.popover {
+  color: #3d3d3d;
+}
+
+.reciprocal-container {
+  margin-top: 5px;
+}
+
+.reciprocal-container .popover {
+  width: 400px;
+}
+
+.bulk-downloads-container {
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.hcop-form .field label {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.hcop-form .field label.first {
+  margin-top: 0;
+}
+
+.hcop-form field-set label {
+  font-weight: normal;
+}
+
+.bulk-downloads-container field-set legend {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.download:hover {
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .dl-horizontal dd {
+    word-wrap: break-word;
+  }
+}

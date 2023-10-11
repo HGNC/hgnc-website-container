@@ -1,0 +1,75 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
+use utf8;
+use JSON qw( decode_json encode_json );
+use HGNC::Report::HCOP::ValidateInput;
+use HGNC::DB::Accessor::HCOP::ReportByHuman;
+use HGNC::DB::Accessor::HCOP::ReciprocalReport;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+
+my $q = $req->param('q');
+my $q_type = $req->param('q_type');
+my $q_tax_id = $req->param('q_tax_id');
+my @t_tax_ids = $req->param('t_tax_id');
+
+my $input;
+eval{
+  $input = HGNC::Report::HCOP::ValidateInput->new(
+    parameters => {
+      q_tax_id => $q_tax_id,
+      t_tax_ids => \@t_tax_ids,
+      q => $q,
+      q_type => $q_type,
+      query => $q
+    }
+  );
+};
+if($@){
+  $r->status(400);
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, $@->message);
+  return Apache2::Const::DONE;
+}
+
+my $report;
+if ($input->q_tax_id == 9606){
+  $report = HGNC::DB::Accessor::HCOP::ReportByHuman->new(
+    query_type => $input->q_type,
+    query_value => $input->query,
+    target_taxons => $input->t_tax_ids
+  );
+}
+else {
+  $report = HGNC::DB::Accessor::HCOP::ReciprocalReport->new(
+    query_type => $input->q_type,
+    query_taxon => $input->q_tax_id,
+    query_value => $input->query,
+    target_taxons => $input->t_tax_ids
+  );
+}
+
+
+if($report->error){
+  $r->status(400);
+  my $warning = sprintf '<span><strong>%s</strong>: %s</span>', $report->error->{error}, $report->error->{message};
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, $warning);
+  return Apache2::Const::DONE;
+}
+elsif(! defined $report->report ){
+  $r->status(204);
+  return Apache2::Const::DONE;
+}
+else {
+  my $json = JSON->new;
+  $json = $json->convert_blessed(1);
+  $r->status(200);
+  $r->content_type('application/json; charset=UTF-8');
+  my $json_text = $json->encode($report->report);
+  $r->print($json_text);
+  return Apache2::Const::DONE;
+}

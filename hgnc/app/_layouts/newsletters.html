@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %}
+    {% include meta-tags.html %}
+    <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
+    <link type="text/css" rel="stylesheet" media="all" href="/css/default-bf.css">
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %}
+    {% include ie-warning.html %}
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <h1 class="title">{{page.title}}</h1>
+        <noscript>
+          <p class="warning grid_24">
+            <strong>Warning:</strong>
+            Search requires JavaScript to function.
+            <a target="_blank" title="Learn how to enable JavaScript" href="/help/browser">more...</a>
+          </p>
+        </noscript>
+        <div class="post">
+
+          <header class="nl-header">
+            <p class="post-meta">{{ page.date | date: "%b %-d, %Y" }}</p>
+          </header>
+
+          <article class="post-content">
+            {{ content | toc_generate }}
+          </article>
+
+          <footer>
+            <p>
+            If you would like to be added to our HGNC Newsletter mailing list or if you have questions or comments on any human gene nomenclature issue, please email us at:
+            <br/>
+            <a href="mailto:hgnc@genenames.org">hgnc@genenames.org</a>
+            </p>
+            <p>
+              <a href="/news/newsletters">View the HGNC Newsletter Archive</a>
+            </p>
+          </footer>
+        </div>
+      </div>
+    
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/default-bf.js"></script>
+  </body>
+</html>

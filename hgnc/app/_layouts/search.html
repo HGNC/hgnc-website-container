@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <meta
+      name="Description"
+      content="HUGO Gene Nomenclature Committee (HGNC) search. The user can search the HGNC symbol and group reports, as well as other pages within the site, and can filter the results."
+    />
+    <title>{{page.title}} | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/search-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page search">
+      {% include bootstrap-masthead.html %}
+
+      <!--div ng-view></div-->
+      <search-form></search-form>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/search-bf.js"></script>
+  </body>
+</html>

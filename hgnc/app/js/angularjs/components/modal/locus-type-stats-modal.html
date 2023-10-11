@@ -1,0 +1,26 @@
+<div class="modal-header">
+  <h3 class="modal-title" ng-bind="modal.title"></h3>
+</div>
+<div class="modal-body">
+  <div class="content">
+    <table class="table table-condensed stats">
+      <tbody>
+        <tr ng-repeat="locusTypeObj in modal.stats.locusTypes">
+          <th ng-bind="locusTypeObj.locusType"></th>
+          <td data-th="{[{ locusTypeObj.locusType }]}">
+            <span class="indent" ng-bind="locusTypeObj.count"></span>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Total</th>
+          <td data-th="Total"><span class="indent" ng-bind="modal.stats.total"></span></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+<div class="modal-footer">
+  <button class="btn btn-primary" type="button" ng-click="modal.ok()">Close</button>
+</div>

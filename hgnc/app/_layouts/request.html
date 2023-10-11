@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="RequestSymbolCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>Gene symbol request | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/request-symbol-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="symbol-report page">
+      {% include bootstrap-masthead.html %}
+      <div id="main" class="container">
+        <h1 class="title">
+          Gene symbol request
+          <a class="clickable help" title="Help" href="/help/request-symbol/">
+            <i class="fa fa-question-circle"></i>
+          </a>
+        </h1>
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h2 class="panel-title">Important notice</h2>
+          </div>
+          <div class="panel-body">
+            <p>
+              Please read the
+              <a href="/help/request-symbol">gene symbol request help</a> before
+              filling out the form below. If you are looking to send us
+              feedback, please use our
+              <a href="/contact/feedback">feedback form</a> instead.
+            </p>
+            <p>
+              The HGNC no longer assign symbols in phenotypic series, this
+              activity has been passed to OMIM, so please contact them with your
+              request using the "contact us" button at
+              <a href="http://www.omim.org/" target="_blank">OMIM.org</a>.
+            </p>
+            <p>
+              If the proposed gene symbol is for a non-human species, please contact
+               the <a href="/help/faq/#!/#tocAnchor-1-1-8">relevant gene nomenclature committee.</a>
+            </p>
+            <!-- <p>
+              <strong
+                ><span style="color: #339966"
+                  >Due to the festive holiday period there may be a slight delay
+                  in responding to email requests and queries until</span
+                >
+                <span style="color: #DD100F">5th January 2023</span>.</strong
+              >
+            </p>
+            <p>
+              <strong
+                ><span style="color: #339966"
+                  >We wish all our users happy and healthy holidays and good
+                  wishes for 2022.</span
+                ></strong
+              >
+            </p>  -->
+          </div>
+        </div>
+        <p>
+          Please provide as much information as possible in the form below and
+          click '<strong>Submit</strong>'. All non-public information will be
+          treated in confidence.
+        </p>
+        <hr />
+        <form class="request-form" name="requestForm" novalidate>
+          <div class="form-group">
+            <label for="group-name-field" class="control-label"
+              >Family name</label
+            >
+            <input
+              name="group-name"
+              type="text"
+              class="form-control"
+              id="group-name-field"
+              placeholder=""
+              ng-model="vm.groupName"
+            />
+          </div>
+          <div class="form-group">
+            <label for="first-name-field" class="control-label"
+              >First name</label
+            >
+            <input
+              name="first-name"
+              type="text"
+              class="form-control"
+              id="first-name-field"
+              placeholder=""
+              ng-model="vm.firstName"
+            />
+          </div>
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <label for="email-field" class="control-label"
+              >Email <sup style="color: red">*</sup></label
+            >
+            <input
+              name="email"
+              type="email"
+              class="form-control"
+              id="email-field"
+              placeholder="e.g. name@my-domain.com"
+              required
+              ng-model="vm.email"
+            />
+            <p
+              class="help-block error"
+              ng-if="requestForm.email.$error.required"
+            >
+              Email is required
+            </p>
+            <p class="help-block error" ng-if="requestForm.email.$error.email">
+              Email address is invalid
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="affiliation-field" class="control-label"
+              >Affiliation</label
+            >
+            <input
+              name="affiliation"
+              type="text"
+              class="form-control"
+              id="affiliation-field"
+              placeholder=""
+              ng-model="vm.affiliation"
+            />
+          </div>
+          <div class="form-group">
+            <label for="pub-status-field" class="control-label"
+              >Publication status</label
+            >
+            <select
+              id="pub-status-field"
+              class="form-control"
+              ng-model="vm.pubStatus"
+            >
+              <option selected="" value="unpublished">Unpublished</option>
+              <option value="published">Published</option>
+              <option value="in_press">In Press</option>
+              <option value="submitted">Submitted</option>
+              <option value="in_prep">In Preparation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pub-info-field" class="control-label"
+              >Publication information</label
+            >
+            <textarea
+              name="message"
+              class="form-control"
+              id="pub-info-field"
+              placeholder=""
+              rows="5"
+              ng-model="vm.pubInfo"
+            ></textarea>
+            <p class="help-block">
+              Please add any relevant
+              <a href="https://www.ncbi.nlm.nih.gov/pubmed" target="_blank"
+                >PMID</a
+              >(s), or if not yet published the relevant journal name and
+              manuscript number.
+            </p>
+          </div>
+
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <label for="gene-symbol-field" class="control-label"
+              >Proposed gene symbol <sup style="color: red">*</sup></label
+            >
+            <input
+              name="gene-symbol"
+              type="text"
+              class="form-control"
+              id="gene-symbol-field"
+              required
+              ng-model="vm.symbol"
+              ng-pattern="/^[A-Z]{1}[A-Z 0-9 -]*$/"
+            />
+            <p
+              class="help-block error"
+              ng-if="requestForm['gene-symbol'].$error.pattern"
+            >
+              The symbol must start with at least 1 letter. Symbols can be a
+              mixture of letters and numbers but all letters must be UPPERCASE
+            </p>
+            <p
+              class="help-block error"
+              ng-if="requestForm['gene-symbol'].$error.required"
+            >
+              Gene symbol is required
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="gene-name-field" class="control-label"
+              >Proposed gene name/description</label
+            >
+            <input
+              name="gene-name"
+              type="text"
+              class="form-control"
+              id="gene-name-field"
+              ng-model="vm.geneName"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="locus-type-field" class="control-label">Locus Type</label>
+            <input
+              name="locus-type"
+              type="text"
+              class="form-control"
+              id="locus-type-field"
+              ng-model="vm.locusType"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="chrm-field" class="control-label"
+              >Chromosomal location</label
+            >
+            <input
+              name="chrm"
+              type="text"
+              class="form-control"
+              id="chrm-field"
+              ng-model="vm.chrm"
+              placeholder="e.g. X, 7q34 or MT"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="alias-field" class="control-label"
+              >Other symbols and names used</label
+            >
+            <input
+              name="alias"
+              type="text"
+              class="form-control"
+              id="alias-field"
+              ng-model="vm.alias"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="ext-gene-id-field" class="control-label"
+              >NCBI Gene ID/Ensembl Gene ID</label
+            >
+            <input
+              name="ext-gene-id"
+              type="text"
+              class="form-control"
+              id="ext-gene-id-field"
+              ng-model="vm.extGeneID"
+              placeholder="e.g. 673 or ENSG00000157764"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="seq-acc-id-field" class="control-label"
+              >Public sequence accession IDs</label
+            >
+            <input
+              name="seq-acc-id"
+              type="text"
+              class="form-control"
+              id="seq-acc-id-field"
+              ng-model="vm.seqAccID"
+            />
+            <p class="help-block">
+              From sources such as
+              <a href="https://www.ebi.ac.uk/ena/" target="_blank">ENA</a>/<a
+                href="https://www.ncbi.nlm.nih.gov/genbank/"
+                target="_blank"
+                >GenBank</a
+              >,
+              <a href="https://www.ncbi.nlm.nih.gov/refseq/" target="_blank"
+                >RefSeq</a
+              >
+              and <a href="http://www.uniprot.org/" target="_blank">UniProt</a>.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="dna-seq-field" class="control-label"
+              >DNA sequence</label
+            >
+            <textarea
+              name="dna-seq"
+              class="form-control"
+              id="dna-seq-field"
+              rows="5"
+              ng-model="vm.dnaSeq"
+            ></textarea>
+            <p class="help-block">
+              If your sequence(s) do not fit in the box provided, please send as
+              an attachment to hgnc@genenames.org.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="prot-seq-field" class="control-label"
+              >Protein sequence</label
+            >
+            <textarea
+              name="prot-seq"
+              class="form-control"
+              id="prot-seq-field"
+              rows="5"
+              ng-model="vm.protSeq"
+            ></textarea>
+            <p class="help-block">
+              If your sequence(s) do not fit in the box provided, please send as
+              an attachment to hgnc@genenames.org.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="comments-field" class="control-label"
+              >Additional comments and information</label
+            >
+            <textarea
+              name="comments"
+              class="form-control"
+              id="comments-field"
+              rows="5"
+              ng-model="vm.comments"
+            ></textarea>
+            <p class="help-block">
+              e.g.
+              <a href="http://enzyme.expasy.org/" target="_blank">Enzyme ID</a>,
+              <a href="http://omim.org/help/about" target="_blank">OMIM ID</a>,
+              <a href="http://www.informatics.jax.org/" target="_blank"
+                >MGI ID</a
+              >.
+            </p>
+          </div>
+
+          <div class="form-group" show-errors="{showSuccess: true}">
+            <div class="checkbox">
+              <label class="control-label" for="consent">
+                <input
+                  id="consent"
+                  type="checkbox"
+                  ng-model="vm.consent"
+                  name="consent"
+                  class="form-control"
+                  required
+                />
+                <sup style="color: red">*</sup>We may store your name &amp;
+                email address for our own records &amp; internal use only
+                (please see our
+                <a
+                  href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc-requests-and-feedback"
+                  >Privacy notice</a
+                >). Please tick the box if you agree to this.
+              </label>
+            </div>
+            <p
+              class="help-block error"
+              ng-if="feedbackForm.consent.$error.required"
+            >
+              You must give your consent for using your personal details as
+              described in our privacy policy in order to submit this form.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <no-captcha
+              g-recaptcha-response="gRecaptchaResponse"
+              control="noCaptchaCtrl"
+              ng-class="{'recaptcha-error': vm.captchaError}"
+            >
+            </no-captcha>
+            <p class="text-danger" ng-show="vm.captchaError" ng-cloak>
+              Please click the recaptcha box
+            </p>
+          </div>
+
+          <div class="form-group">
+            <button ng-click="vm.send()" class="btn btn-primary">Submit</button>
+            <button ng-click="vm.resetForm()" class="btn btn-default">
+              Reset
+            </button>
+            <div class="pull-right">
+              <em
+                ><span style="color: red">*</span> denotes a required field</em
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <script type="text/javascript" src="/js/request-symbol-bf.js"></script>
+  </body>
+</html>

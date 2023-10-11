@@ -1,0 +1,10 @@
+<span class="label label-default"
+      ng-if="$ctrl.show"
+      ng-class="{'hgnc-curated': $ctrl.source === 'HGNC', 'vgnc-curated': $ctrl.source === 'VGNC'}"
+      data-toggle="tooltip"
+      uib-tooltip="{{$ctrl.tooltipText}}"
+      tooltip-placement="{{$ctrl.tooltipPlacement}}">
+  <i class="fa fa-tag"></i>
+  <span ng-if="$ctrl.source === 'HGNC'">Curated</span>
+  <span ng-if="$ctrl.source === 'VGNC'">VGNC</span>
+</span>

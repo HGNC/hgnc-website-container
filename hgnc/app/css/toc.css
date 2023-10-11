@@ -1,0 +1,7 @@
+#toc-container ul,
+#toc-container ol {
+  padding-left: 15px;
+}
+#toc-container ul {
+  padding-left: 20px;
+}

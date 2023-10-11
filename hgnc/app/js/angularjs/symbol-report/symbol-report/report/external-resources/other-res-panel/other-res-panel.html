@@ -1,0 +1,23 @@
+<div class="panel panel-default" ng-if="$ctrl.otherResData">
+  <div class="panel-heading">
+    <a role="button" ng-click="$ctrl.togglePanel();" class="title">
+      Other resources for
+      <span ng-bind="$ctrl.symbol">
+    </a>
+    <a
+      href="/help/symbol-report/index.html#other_db"
+      class="clickable"
+      ng-click="$event.preventDefault();$ctrl.openHelp({event: $event, title: 'Symbol report help'})"
+      ><i class="fa fa-question-circle"></i
+    ></a>
+    <a role="button" ng-click="$ctrl.togglePanel();" class="pull-right title">
+      <i
+        class="far ng-scope fa-caret-square-up"
+        ng-class="{'fa-caret-square-up': $ctrl.panelOpen, 'fa-caret-square-down': !$ctrl.panelOpen}"
+      ></i>
+    </a>
+  </div>
+  <div class="panel-body" ng-show="$ctrl.panelOpen">
+    <ext-res-panel-body sections="$ctrl.otherResData" list-open="$ctrl.listOpen"></ext-res-panel-body>
+  </div>
+</div>

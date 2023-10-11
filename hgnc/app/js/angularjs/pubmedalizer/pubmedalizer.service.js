@@ -1,0 +1,77 @@
+export default class EuropePMC {
+  constructor($q, $http, $exceptionHandler, $sce){
+    'ngInject';
+
+    this._$q = $q;
+    this._$http = $http;
+    this._$exceptionHandler = $exceptionHandler;
+    this._$sce = $sce;
+  }
+
+  getReference(pmids){
+    const re = /\s*,\s*/;
+    const query = pmids.split(re)
+                     .map((pmid) => `ext_id:${pmid}`)
+                     .join(' OR ');
+    const url = this._$sce.trustAsResourceUrl([
+      'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=',
+      query,
+      '&resulttype=core&format=json'].join(''));
+    
+    return this._$http.jsonp(url)
+                .then((response) => {
+                  const data = [];
+                  if(response.data.errCode){
+                    return this._$q.reject(response.data.errCode + ': '+ response.data.errMsg);
+                  } else {
+                    for(let i = 0; i < response.data.resultList.result.length; i++){
+                      const rawRef = response.data.resultList.result[i];
+                      const refObj = {
+                        pmid: 'PMID: '+rawRef.pmid,
+                        pmidInt: rawRef.pmid,
+                        title: rawRef.title,
+                        authorString: 'Unknown',
+                        firstAuthor: 'Unknown',
+                        journal: 'Unknown'
+                      };
+                      if(rawRef.authorString){
+                        refObj.authorString = rawRef.authorString;
+                      }
+
+                      if(rawRef.journalInfo){
+                        let journal = rawRef.journalInfo.journal.isoabbreviation + ' ';
+                        if(rawRef.journalInfo.dateOfPublication){
+                          journal += rawRef.journalInfo.dateOfPublication;
+                          journal += ';';
+                        }
+                        if(rawRef.journalInfo.volume){
+                          journal += rawRef.journalInfo.volume;
+                        }
+                        if(rawRef.journalInfo.issue){
+                          journal += '('+rawRef.journalInfo.issue+')';
+                        }
+                        if(rawRef.pageInfo){
+                          journal += rawRef.pageInfo;
+                        }
+                        refObj.journal = journal;
+                      }
+
+                      if(rawRef.authorList){
+                        refObj.firstAuthor = rawRef.authorList.author[0].fullName;
+                        if(rawRef.authorList.author.length > 1){
+                          refObj.etal = 'et al.';
+                        }
+                      }
+
+                      if(rawRef.abstractText){
+                        refObj.abstractText = 'Abstract: '+rawRef.abstractText;
+                      }
+                      data.push(refObj);
+                      
+                    }
+                    return data;
+                  }
+                })
+                .catch((error) => this._$exceptionHandler(error));
+  }
+}

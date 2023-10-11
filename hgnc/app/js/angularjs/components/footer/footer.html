@@ -1,0 +1,313 @@
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="grantinfo col-sm-12">
+          <p>
+            The work of the HGNC is supported by National Human Genome Research
+            Institute (NHGRI) grant U24HG003345 &amp;
+            <span style="white-space: nowrap"
+              >Wellcome Trust grant 208349/Z/17/Z</span
+            >.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-middle">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-3">
+          <a href="/" class="home-link" target="_self">
+            <img
+              class="footer-brand"
+              alt="Home"
+              src="/img/hgnc/logo/hgnc-light-bkgrd-no-txt.svg"
+            />
+            <i class="fa fa-home"></i>
+          </a>
+          <h3 ng-click="vm.dataListIsCollapsed = !vm.dataListIsCollapsed">
+            Gene data
+          </h3>
+          <ul id="data-list" ng-hide="vm.dataListIsCollapsed">
+            <li>
+              <a href="/tools/search/#!/genes" target="_self"
+                >Gene symbol reports</a
+              >
+            </li>
+            <li>
+              <a href="/data/genegroup" target="_self">Gene group reports</a>
+            </li>
+          </ul>
+          <h3 ng-click="vm.toolsListIsCollapsed = !vm.toolsListIsCollapsed">
+            Tools
+          </h3>
+          <ul id="tools-list" ng-hide="vm.toolsListIsCollapsed">
+            <li>
+              <a href="http://biomart.genenames.org/" target="_self">BioMart</a>
+            </li>
+            <li><a href="/tools/hcop" target="_self">HCOP</a></li>
+            <li>
+              <a href="/tools/multi-symbol-checker" target="_self"
+                >Multi-symbol checker</a
+              >
+            </li>
+            <li><a href="/tools/search/#!/all" target="_self">Search</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-3">
+          <h3 ng-click="vm.aboutListIsCollapsed = !vm.aboutListIsCollapsed">
+            About
+          </h3>
+          <ul id="about-list" ng-hide="vm.aboutListIsCollapsed">
+            <li><a href="/about" target="_self">About the HGNC</a></li>
+            <li><a href="/about/guidelines/" target="_self">Guidelines</a></li>
+            <li><a href="/useful/instructions-to-authors/" target="_self">Instructions to Authors</a></li>
+            <li><a href="/about/license/" target="_self">License</a></li>
+            <li><a href="/about/team" target="_self">HGNC team</a></li>
+            <li><a href="/about/meetings" target="_self">Meetings</a></li>
+            <li><a href="/about/naming-flowcharts" target="_self">Naming flowcharts</a></li>
+            <li>
+              <a
+                href="https://www.ebi.ac.uk/data-protection/privacy-notice/hgnc"
+                target="_self"
+                >Privacy notice</a
+              >
+            </li>
+            <li>
+              <a href="/about/publications" target="_self">Publications</a>
+            </li>
+            <li>
+              <a href="/about/sab" target="_self">Scientific Advisory Board</a>
+            </li>
+            <li>
+              <a href="/about/specialist-advisors" target="_self"
+                >Specialist advisors</a
+              >
+            </li>
+            <li><a href="/about/workshops" target="_self">Workshops</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-3">
+          <h3 ng-click="vm.helpListIsCollapsed = !vm.helpListIsCollapsed">
+            Help
+          </h3>
+          <ul id="help-list" ng-hide="vm.helpListIsCollapsed">
+            <li><a href="/help/faq" target="_self">FAQ</a></li>
+            <li><a href="/help" target="_self">Help index</a></li>
+            <li><a href="/useful/links/" target="_self">Useful links</a></li>
+          </ul>
+          <h3
+            ng-click="vm.downloadsListIsCollapsed = !vm.downloadsListIsCollapsed"
+          >
+            Downloads
+          </h3>
+          <ul id="downloads-list" ng-hide="vm.downloadsListIsCollapsed">
+            <li>
+              <a href="http://biomart.genenames.org/" target="_self">BioMart</a>
+            </li>
+            <li><a href="/download/archive" target="_self">Complete set archive</a></li>
+            <li>
+              <a href="/download/custom" target="_self">Custom downloads</a>
+            </li>
+            <li><a href="/help/rest" target="_self">REST service</a></li>
+            <li>
+              <a href="/download/statistics-and-files" target="_self"
+                >Statistics &amp; download files</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="col-sm-3">
+          <h3 ng-click="vm.newsListIsCollapsed = !vm.newsListIsCollapsed">
+            News
+          </h3>
+          <ul id="news-list" ng-hide="vm.newsListIsCollapsed">
+            <li>
+              <a href="/news/announcements" target="_self"
+                >HGNC announcements</a
+              >
+            </li>
+            <li>
+              <a href="https://blog.genenames.org" target="_self"
+                >Genenames blog</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://blog.genenames.org/categories/#newsletters"
+                target="_self"
+                >Current newsletter</a
+              >
+            </li>
+            <li>
+              <a href="/news/newsletters" target="_self">Newsletter archive</a>
+            </li>
+          </ul>
+          <h3 ng-click="vm.contactListIsCollapsed = !vm.contactListIsCollapsed">
+            Contact us
+          </h3>
+          <ul id="contact-list" ng-hide="vm.contactListIsCollapsed">
+            <li><a href="/contact" target="_self">Details</a></li>
+            <li><a href="/contact/feedback" target="_self">Feedback</a></li>
+            <li>
+              <a href="/contact/request" target="_self">Request symbol</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-24">
+          <div class="copyright-block">
+            <span class="copyright"
+              >Copyright <i class="far fa-copyright"></i> HGNC 2023</span
+            >
+            <span class="social-media-block">
+              <a
+                class="social-media"
+                href="https://twitter.com/genenames"
+                target="_self"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                class="social-media"
+                href="https://github.com/HGNC"
+                target="_self"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                class="social-media"
+                href="https://www.youtube.com/channel/UCqGBx2FrgmeXlbeRTCkvI3g"
+                target="_self"
+                ><i class="fab fa-youtube-square"></i
+              ></a>
+              <a
+                class="social-media"
+                href="https://blog.genenames.org"
+                target="_self"
+                ><i class="fas fa-blog"></i
+              ></a>
+              <a
+                class="social-media last"
+                href="/contact/feedback"
+                target="_self"
+                ><i class="fa fa-comment"></i
+              ></a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-24">
+          <div class="footer-logo-block">
+            <span class="first-group">
+              <span class="gcbr-logo">
+                <a href="https://globalbiodata.org/" target="_blank" class="footerlogoshref gcbr">
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/GCBR-Logo-Black.svg"
+                    alt="Global Core Biodata Resource"
+                    title="Global Core Biodata Resource"
+                  />
+                </a>
+              </span>
+              <span class="cambs-logo"
+                ><a
+                  href="https://www.cam.ac.uk/"
+                  target="_blank"
+                  class="footerlogoshref cambs"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/cambs-long-gs.svg"
+                    alt="University of Cambridge"
+                    title="University of Cambridge"
+                  /> </a
+              ></span>
+            </span>
+            <span class="second-group">
+              <span class="ebi-logo">
+                <a
+                  href="https://www.ebi.ac.uk/"
+                  target="_blank"
+                  class="footerlogoshref ebi"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/EMBL_EBI_logo-grayscale.svg"
+                    alt="The European Bioinformatics Institute (EBI)"
+                    title="The European Bioinformatics Institute (EBI)"
+                  />
+                </a>
+              </span>
+              <span class="hugo-logo"
+                ><a
+                  href="http://www.hugo-international.org/"
+                  target="_blank"
+                  class="footerlogoshref hugo"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/hugo-logo.svg"
+                    alt="Human Genome Organisation (HUGO)"
+                    title="Human Genome Organisation (HUGO)"
+                  /> </a
+              ></span>
+            </span>
+            <span class="last-logo-group">
+              <span class="nhgri-logo"
+                ><a
+                  href="http://www.genome.gov/"
+                  target="_blank"
+                  class="footerlogoshref nhgri"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/NHGRI.svg"
+                    alt="The National Human Genome Research Institute (NHGRI)"
+                    title="The National Human Genome Research Institute (NHGRI)"
+                  /> </a
+              ></span>
+              <span class="elixir-uk-logo"
+                ><a
+                  href="https://elixiruknode.org/"
+                  target="_blank"
+                  class="footerlogoshref elixir-uk"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/elixir_unitedkingdom_grayscale_transparent_bkgrd.svg"
+                    alt="ELIXIR-UK - UK life science infrastructure for biological information."
+                    title="ELIXIR-UK - UK life science infrastructure for biological information."
+                  /> </a
+              ></span>
+              <span class="wt-logo"
+                ><a
+                  href="https://www.wellcome.ac.uk/"
+                  target="_blank"
+                  class="footerlogoshref wt"
+                >
+                  <img
+                    class="footerlogosimage"
+                    src="/img/external-resource/logo/wellcome-logo-black-trans.svg"
+                    alt="Wellcome Trust"
+                    title="Wellcome Trust"
+                  /> </a
+              ></span>
+            </span>
+          </div>
+          <div class="footer-license-block">
+            <p class="text-muted text-center">
+              <a class="no-icon" href="https://creativecommons.org/share-your-work/public-domain/cc0/" target="_blank"><img src="/img/icon/CC0.png" alt="CC0 license icon"></a>
+              <small><a href="/about/license">All HGNC data are freely available under the Creative Commons Zero license (CC0)</a></small>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

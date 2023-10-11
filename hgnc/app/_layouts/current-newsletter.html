@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>Newsletter | HUGO Gene Nomenclature Committee</title>
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/default-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+      {% include bootstrap-masthead.html %}
+
+      <div id="main" class="container">
+        <noscript>
+          <p class="warning grid_24">
+            <strong>Warning:</strong>
+            Search requires JavaScript to function.
+            <a
+              target="_blank"
+              title="Learn how to enable JavaScript"
+              href="/help/browser"
+              >more...</a
+            >
+          </p>
+        </noscript>
+        {% for post in site.categories['newsletters'] limit:1 %}
+        <h1>
+          {{ post.title }}{% if page.season == "winter" %}<img
+            src="/img/season/winter.png"
+            style="height: 50px"
+          />{% elsif page.season == "spring" %}<img
+            src="/img/season/spring.png"
+            style="height: 50px; margin-left: 10px"
+          />{% elsif page.season == "summer" %}<img
+            src="/img/season/summer.png"
+            style="height: 50px"
+          />{% elsif page.season == "autumn" %}<img
+            src="/img/season/autumn.png"
+            style="height: 50px; margin-left: 10px"
+          />{% endif %}
+        </h1>
+        <p>{{ post.date | date: "%b %-d, %Y" }}</p>
+        {{ post.content | toc_generate }} {% endfor %}
+      </div>
+
+      <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/default-bf.js"></script>
+  </body>
+</html>

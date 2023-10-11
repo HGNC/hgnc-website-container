@@ -1,0 +1,106 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use JSON qw( decode_json encode_json );
+use HGNC::DB::Accessor::Gene::SymbolCheckGenes;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+
+my @queries = $req->param('queries[]');
+@queries = check_queries(@queries);
+
+my $case = $req->param('case') || 'insensitive';
+
+my %filters = ();
+$filters{'Approved symbol'} = $req->param('approved')  eq 'true' ? 1 : 0 if $req->param('approved');
+$filters{'Previous symbol'} = $req->param('previous')  eq 'true' ? 1 : 0 if $req->param('previous');
+$filters{'Alias symbol'}    = $req->param('synonyms')  eq 'true' ? 1 : 0 if $req->param('synonyms');
+$filters{'Entry withdrawn'} = $req->param('withdrawn') eq 'true' ? 1 : 0 if $req->param('withdrawn');
+$filters{'Unmatched'}       = $req->param('unmatched') eq 'true' ? 1 : 0 if $req->param('unmatched');
+
+my $genes = HGNC::DB::Accessor::Gene::SymbolCheckGenes->new(case => $case)->genes;
+
+
+my @results;
+foreach my $candidate (@queries){
+  my $orig_candidate = $candidate;
+  $candidate = uc $candidate if $case eq 'insensitive';
+
+  if(my $hit = $genes->{$candidate}){
+    foreach my $sub_hit (@$hit){
+      if($filters{$sub_hit->{matchType}}){
+        $sub_hit->{input} = $orig_candidate;
+        push @results, $sub_hit;
+      }
+    }
+  }
+  elsif($filters{Unmatched}){
+    push @results, {
+      input           => $orig_candidate,
+      matchType       => 'Unmatched',
+      approvedSymbol  => '',
+      approvedName    => '',
+      hgncId          => '',
+      location        => ''
+    };
+  }
+}
+my $json = JSON->new;
+if(scalar @results){
+  my $json_text = $json->encode(\@results);
+  $r->content_type('application/json; charset=UTF-8');
+  $r->print($json_text);
+}
+else{
+  $r->status(204);
+  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+}
+
+sub check_queries {
+  my @queries = @_;
+  if(scalar @queries){  
+    my @vetted;
+    while(my $candidate = shift @queries){
+      given ($candidate){
+        when (m/(.+)?[\.\\\/~:;,]$/){
+          $candidate = $1;
+          break unless $candidate;
+          continue;
+        }
+        when (m/\((.+)?\)|\((.+)?|(.+)?\)/) {
+          $candidate = $1;
+          break unless $candidate;
+          continue;
+        }
+        when (m/^\W+$/){
+          break;
+        }
+        when (m/^\d+$/){
+          break;
+        }
+        default {
+          push @vetted, $candidate if $candidate;
+        }
+      }
+    }
+    @vetted = uniq(@vetted);
+    return @vetted;
+  }
+  return undef;
+}
+
+sub uniq {# Class method not object method
+  my %seen = ();
+  my @r = ();
+  foreach my $a (@_) {
+    unless ($seen{$a}) {
+      push @r, $a;
+      $seen{$a} = 1;
+    }
+  }
+  return @r;
+}

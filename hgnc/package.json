@@ -1,0 +1,126 @@
+{
+  "name": "jekyllrb",
+  "version": "0.0.0",
+  "description": "Yeoman workflow for jekyllrb",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.8.1",
+    "@uirouter/angularjs": "1.0.7",
+    "angular": "^1.8.0",
+    "angular-file-saver": "1.1.3",
+    "angular-no-captcha": "git+https://github.com/hgnc/angular-no-captcha",
+    "angular-route": "1.6.1",
+    "angular-sanitize": "^1.8.0",
+    "angular-spinner": "0.8.1",
+    "angular-ui-bootstrap": "2.4.0",
+    "bootstrap": "3.3.7",
+    "html5shiv": "3.7.3",
+    "jquery-mousewheel": "git+https://github.com/hgnc/jquery-mousewheel",
+    "jquery-placeholder": "2.1.1",
+    "jquery-ui-dist": "^1.12.1",
+    "jquery.customSelect": "0.5.2",
+    "jquery.raphael.spinner": "git+https://github.com/hgnc/jquery.raphael.spinner",
+    "malihu-custom-scrollbar-plugin": "git+https://github.com/hgnc/malihu-custom-scrollbar-plugin#3.x",
+    "ng-showdown": "^1.1.0",
+    "ng-table": "git+https://github.com/hgnc/ng-table#master",
+    "ng-table-export": "git+https://github.com/hgnc/ng-table-export#master",
+    "ngQueue": "git+https://github.com/hgnc/ngQueue",
+    "normalize.css": "5.0.0",
+    "qTip": "git+https://github.com/hgnc/qTip",
+    "raphael-browserify": "git+https://github.com/HGNC/raphael",
+    "superfish": "1.7.9"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.2",
+    "@babel/preset-env": "^7.20.2",
+    "angular-bootstrap-show-errors": "2.3.0",
+    "angular-mocks": "1.6.1",
+    "angular-stub-changes": "1.0.2",
+    "ansi-colors": "^3.2.4",
+    "autoprefixer": "^9.4.10",
+    "babel-plugin-angularjs-annotate": "0.8.2",
+    "babelify": "^10.0.0",
+    "browserify": "^16.2.3",
+    "browserify-css": "^0.15.0",
+    "browserify-ngannotate": "^2.0.0",
+    "browserify-shim": "^3.8.14",
+    "fancy-log": "^1.3.3",
+    "fs": "0.0.1-security",
+    "fs-extra": "1.0.0",
+    "glob": "^7.1.3",
+    "gulp": "^4.0.0",
+    "gulp-angular-templatecache": "^2.2.6",
+    "gulp-cache-bust": "^1.4.1",
+    "gulp-clean": "^0.4.0",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-exec": "^3.0.2",
+    "gulp-imagemin": "^4.0.0",
+    "gulp-notify": "^3.2.0",
+    "gulp-purgecss": "^2.3.0",
+    "gulp-rename": "^1.4.0",
+    "gulp-shell": "^0.8.0",
+    "gulp-sourcemaps": "^2.6.5",
+    "gulp-strip-comments": "^2.5.2",
+    "gulp-uglify": "^3.0.2",
+    "imagemin-jpegtran": "7.0.0",
+    "imagemin-optipng": "^8.0.0",
+    "jasmine-core": "^3.3.0",
+    "karma": "^4.0.1",
+    "karma-browserify": "^6.0.0",
+    "karma-firefox-launcher": "^1.1.0",
+    "karma-jasmine": "^2.0.1",
+    "karma-ng-html2js-preprocessor": "^1.0.0",
+    "karma-spec-reporter": "0.0.32",
+    "lodash": "^4.17.21",
+    "marked": "^0.6.1",
+    "path": "^0.12.7",
+    "pump": "^3.0.0",
+    "vinyl-buffer": "^1.0.1",
+    "vinyl-source-stream": "^2.0.0",
+    "watchify": "^3.11.1"
+  },
+  "browser": {
+    "modernizr": "./app/js/modernizr.js",
+    "jquery": "./node_modules/jquery/dist/jquery.js",
+    "jquery-ui": "./node_modules/jquery-ui-dist/jquery-ui.js",
+    "jquery.mCustomScrollbar": "./node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.js",
+    "jquery.raphael.spinner": "./node_modules/jquery.raphael.spinner/jquery.raphael.spinner.js",
+    "qTip": "./node_modules/qTip/jquery.qtip.js",
+    "ng-table-export": "./node_modules/ng-table-export/ng-table-export.js",
+    "raphael": "./node_modules/raphael-browserify/raphael.js",
+    "ngQueue": "./node_modules/ngQueue/ngQueue.js",
+    "angular-bootstrap-show-errors": "./node_modules/angular-bootstrap-show-errors/src/showErrors.js"
+  },
+  "browserify-shim": {
+    "modernizr": "Modernizr",
+    "jquery": "$",
+    "jquery-ui": {
+      "depends": "jquery",
+      "exports": null
+    },
+    "raphael": "Raphael",
+    "jquery.mCustomScrollbar": {
+      "exports": "$.mCustomScrollbar",
+      "depends": [
+        "jquery:$"
+      ]
+    },
+    "jquery.raphael.spinner": {
+      "exports": "$.spinner",
+      "depends": [
+        "jquery:$",
+        "raphael:Raphael"
+      ]
+    },
+    "qtip": {
+      "exports": "$.qtip",
+      "depends": [
+        "jquery:$"
+      ]
+    }
+  },
+  "browserify": {
+    "transform": [
+      "browserify-shim"
+    ]
+  }
+}

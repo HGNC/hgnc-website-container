@@ -1,0 +1,46 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import "node_modules/ng-table/dist/ng-table.css";
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+
+#symbols-text-field {
+  height: 238px;
+}
+
+.hgnc-inline-form-group {
+  display: table;
+  width: 100%;
+}
+
+.hgnc-inline-label {
+  display: table-cell;
+}
+
+.hgnc-inline-input {
+  display: table-cell;
+  width: 100%;
+}
+
+#symbols-file-label {
+  width: 105px;
+}
+
+.ng-table th.sortable .sort-indicator:after,
+.ng-table th.sortable .sort-indicator:before {
+  top: auto;
+}
+
+.ng-table th.sortable .sort-indicator:before {
+  bottom: 0;
+}
+
+.ng-table th.sortable .sort-indicator:after {
+  bottom: 6px;
+}
+
+.results {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}

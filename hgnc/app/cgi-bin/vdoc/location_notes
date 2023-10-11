@@ -1,0 +1,37 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use HGNC::DB::Accessor::Vdoc::LocationNotes;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $limit = $req->param('limit');
+
+my $report;
+
+if($limit && $limit =~ m/^[1]{1}$/) {
+  $report = HGNC::DB::Accessor::Vdoc::LocationNotes->new(limit => $limit)->report;
+}
+else {
+  $report = HGNC::DB::Accessor::Vdoc::LocationNotes->new()->report;
+}
+
+$r->content_type('text/plain; charset=UTF-8');
+$r->print("HGNC_ID\tApproved_Symbol\tLocus_type\tGene_ID\tEnsembl_ID\tVEGA_ID\tCCDS_ID\tCoordinates\n");
+if ($report) {
+  my @notes = @$report;
+  while (my $note = shift @notes) {
+    my $row = sprintf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
+      $note->hgnc_id,
+      $note->symbol,
+      $note->type,
+      $note->gene_id,
+      $note->ensembl_id,
+      $note->vega_id,
+      $note->ccds_id,
+      $note->coord;
+    $r->print($row);
+  }
+}

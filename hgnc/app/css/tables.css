@@ -1,0 +1,162 @@
+/* Generic table styling */
+
+table tbody tr.missmatch td {
+background-color: #F5CCCC;
+}
+table tbody tr td span.missmatch a {
+font-weight: bold;
+}
+
+/* tables with pagination */
+
+table[class*="paginate"] {
+font-family: arial;
+font-size: 12px;
+text-align: left;
+width: 100%;
+border: none;
+margin: 0;
+position: inherit;
+border-collapse: separate;
+}
+table[class*="paginate"] thead tr th, table[class*="paginate"] tfoot tr td {
+color: #00375A;
+background-color: #D2D7E2;
+padding: 4px;
+}
+table[class*="paginate"] tbody td, table.body_scroll tbody td {
+color: #3D3D3D;
+padding: 4px;
+background-color: #FFF;
+vertical-align: top;
+}
+table[class*="paginate"] tbody tr.even td {
+background-color: #F1F5F8;
+}
+
+table.paginate tbody tr {
+display: none;
+}
+
+table.paginate tbody tr.show {
+display: table-row;
+}
+
+table.body_scroll {
+font-family: arial;
+font-size: 8pt;
+text-align: left;
+width: 100%;
+border: none;
+margin: 0;
+position: inherit;
+border-collapse: separate; /* important for correct column alignmnet in webkit browsers */
+}
+table.body_scroll thead tr th, table.body_scroll tfoot tr td {
+background-color: #D2D7E2;
+padding: 4px;
+}
+
+/* Divs to place spinner over pagination table while row data is fetched and loaded */
+div .Spinner {
+position: relative;
+width: 100%;
+overflow-x: auto;
+float: left;
+padding-right: 4px;
+}
+div #spinner {
+position: absolute;
+display: block;
+        z-index : 1;
+top: 50%;
+left: 50%;
+}
+
+/* style for pagination links */
+
+ul.pages {
+float: right;
+list-style: none;
+padding: 0;
+margin: 0;
+overflow: auto;
+font: 12px 'Verdana';
+color: #00375A;
+}
+ul.pages li {
+float: left;
+margin-right: 2px;
+}
+ul.pages li a {
+display: block;
+padding: 1px 5px;
+border: solid 1px #00375A;
+color: #00375A;
+background-color: white;
+-moz-border-radius: 3px;
+-webkit-border-radius: 3px;
+border-radius: 3px;
+}
+ul.pages li a:hover {
+background: #00375A;
+color: white;
+text-decoration: none;
+}
+ul.pages a .disabled {
+pointer-events: none;
+cursor: default;
+}
+ul.pages .inactive, .pages .inactive:hover {
+background: none;
+border: solid 1px #B5BEBE;
+color: #B5BEBE;
+background-color: white;
+cursor: default;
+padding: 1px 5px;
+}
+ul.pages .active {
+padding: 2px 5px 1px 5px;
+font-weight: bold;
+}
+ul.pages select {
+border: 1px solid #00375A;
+color: #00375A;
+margin-left: 5px;
+}
+ul.pages input[type="text"] {
+width: 30px;
+border: 1px solid #00375A;
+}
+
+div.pages.error {
+float: right;
+color: red;
+clear: both;
+padding: 0;
+margin: 0;
+}
+
+/* style div around tables with body_scroll class */
+div.body_scroll {
+overflow-y: hidden;
+overflow-x: hidden;
+position: relative;
+margin: 0;
+padding-right: 4px;
+}
+
+table {
+  border-spacing: 0;
+}
+#myTable {
+  width: 100%;
+}
+th, td {
+  border: 1px solid #F1F1F1;
+  border-collapse: collapse;
+}
+
+#total_label {
+  font-weight: bold;
+}
