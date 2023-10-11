@@ -73,7 +73,8 @@ apt-get install -y libtest-mockobject-perl
 apt-get install -y libtest-exception-perl
 apt-get install -y libtest-mockmodule-perl
 
-cd /var/www/hgnc
-npm install
-gulp build-dev
+# git submodule update --init --recursive
+# cd /var/www/hgnc
+# npm install
+# gulp build-dev
 # npm audit fix
