@@ -1,0 +1,4 @@
+[submodule "hgnc-live"]
+	path = hgnc-live
+	url = https://github.com/HGNC/genenames_jekyll.git
+	branch = cloud-live
