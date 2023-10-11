@@ -20,6 +20,9 @@ ENV SOLR_PORT $SOLR_PORT
 
 
 COPY ./build.sh /tmp/build.sh
+RUN chmod +x /tmp/build.sh
+COPY ./run.sh /tmp/run.sh
+RUN chmod +x /tmp/run.sh
 RUN /tmp/build.sh
 RUN rm /tmp/build.sh
-ENTRYPOINT [ "bash" ]
+ENTRYPOINT [ "/tmp/run.sh", "start" ]
