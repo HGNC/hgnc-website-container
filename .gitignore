@@ -1,3 +1,4 @@
-html
-dev
+hgnc/dev
 vgnc
+daemon.pid
+!hgnc/app/lib/perl5/VGNC
