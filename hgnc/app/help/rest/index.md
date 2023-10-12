@@ -12,38 +12,38 @@ published: true
 <p>The genenames.org REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.</p>
 
 <h2>HGNC REST API</h2>
-<p>There are three requests that can be made using the genenames.org REST web-service, but all use the same root URL of <a href="https://rest.genenames.org/">https://rest.genenames.org/</a>. The types of request you may use are explained below.</p>
+<p>There are three requests that can be made using the genenames.org REST web-service, but all use the same root URL of <a href="/rest/">https://rest.genenames.org/</a>. The types of request you may use are explained below.</p>
 
 <p><strong>Please only send REST requests at a rate of 10 requests per second</strong> otherwise you may swamp the server and reduce the speed and user experience for all. If we are experiencing higher rates, causing an adverse affect on the service we may IP block the machine and send a 403 error from our servers. If you experience 403 errors please contact us via our <a href="/contact/feedback/">feedback form</a>.</p>
 
 <h3>"<code>info</code>" request</h3>
-<p>The info request (<a href="https://rest.genenames.org/info">https://rest.genenames.org/info</a>) is used to request information about the service rather than fetching any data from the server. The response from info will contain information such as when the data within the server was last updated (lastModified), the number of documents (numDoc), which fields can be queried using <strong>search</strong> and <strong>fetch</strong> (searchableFields) and which fields may be returned by fetch (storedFields). Below is an example of a JSON response and an XML response.</p>
+<p>The info request (<a href="/rest/info">https://rest.genenames.org/info</a>) is used to request information about the service rather than fetching any data from the server. The response from info will contain information such as when the data within the server was last updated (lastModified), the number of documents (numDoc), which fields can be queried using <strong>search</strong> and <strong>fetch</strong> (searchableFields) and which fields may be returned by fetch (storedFields). Below is an example of a JSON response and an XML response.</p>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
-  <display-json data-json-src="'https://rest.genenames.org/info'"></display-json>
+  <display-json data-json-src="'/rest/info'"></display-json>
 </div>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
-  <display-xml-code data-xml-src="'https://rest.genenames.org/info'"></display-xml-code>
+  <display-xml-code data-xml-src="'/rest/info'"></display-xml-code>
 </div>
 
 <h3>"<code>fetch</code>" request</h3>
 <p>The <strong>fetch</strong> request is the main request to retrieve particular records for the server that will return back all the fields as seen in the "storedFields" section of the <strong>info</strong> response. The <strong>fetch</strong> method requires the user to add the queriable field (as seen in the "searchableFields" section of the <strong>info</strong>) and the query term to the url. As seen below:</p>
-<p><a href="https://rest.genenames.org/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a></p>
-<p><strong>Fetch</strong> will not accept wildcards or multiple queries and will only accept a <code>field/term</code>. This does not mean that only one record will be returned however as it is allowed to ask for all records with an approved symbol (ie <a href="https://rest.genenames.org/fetch/status/Approved" title="https://rest.genenames.org/fetch/status/Approved">https://rest.genenames.org/fetch/status/Approved</a>). Please note that this query will take a longer time to respond and will return a large amount of data (ie 38000 records). If the term contains spaces then the term will have to be quoted with double quotes like "A-kinase anchor protein, 350kDa". The quotes and spaces must be URL encoded so the " needs to be %22 and spaces need to be replaced to %20 which would create a URL like the following:</p>
-<p><a href="https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></p>
+<p><a href="/rest/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a></p>
+<p><strong>Fetch</strong> will not accept wildcards or multiple queries and will only accept a <code>field/term</code>. This does not mean that only one record will be returned however as it is allowed to ask for all records with an approved symbol (ie <a href="/rest/fetch/status/Approved" title="https://rest.genenames.org/fetch/status/Approved">https://rest.genenames.org/fetch/status/Approved</a>). Please note that this query will take a longer time to respond and will return a large amount of data (ie 38000 records). If the term contains spaces then the term will have to be quoted with double quotes like "A-kinase anchor protein, 350kDa". The quotes and spaces must be URL encoded so the " needs to be %22 and spaces need to be replaced to %20 which would create a URL like the following:</p>
+<p><a href="/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></p>
 <p>Below are examples of a JSON and an XML response:</p>
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
-  <display-json data-json-src="'https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-json>
+  <display-json data-json-src="'/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-json>
 </div>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
-  <display-xml-code data-xml-src="'https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-xml-code>
+  <display-xml-code data-xml-src="'/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-xml-code>
 </div>
 
 <h3>"<code>search</code>" request</h3>
 <p>The <strong>search</strong>&nbsp;request is more powerful than <strong>fetch</strong> for querying the database, but <strong>search</strong> will only returns the fields hgnc_id, symbol and score. This is because this tool is mainly intended to query the server to find possible entries of interest or to check data (such as your own symbols) rather than to fetch information about the genes. If you want to retrieve all the data for a set of genes from the search result, the user could use the hgnc_id returned by&nbsp;<strong>search</strong>&nbsp;to then fire off a <strong>fetch</strong> request by hgnc_id.&nbsp;<strong>Search</strong>request URLs can be very similar to the <strong>fetch</strong> request URL by substituting /fetch/ with /search/ like so:</p>
-<p><a href="https://rest.genenames.org/search/symbol/ZNF3">https://rest.genenames.org/search/symbol/ZNF3</a></p>
+<p><a href="/rest/search/symbol/ZNF3">https://rest.genenames.org/search/symbol/ZNF3</a></p>
 <p>The above is a simple query to search the server for records that have a symbol named ZNF3. Search can do more powerful request then just a simple look up on a field as seen in the examples below:</p>
 <table class="table">
   <thead>
@@ -54,44 +54,44 @@ published: true
   </thead>
   <tbody>
   <tr>
-   <td><a href="https://rest.genenames.org/search/BRAF">https://rest.genenames.org/search/BRAF</a></td>
+   <td><a href="/rest/search/BRAF">https://rest.genenames.org/search/BRAF</a></td>
    <td>Search all <a href="#searchable_field">searchable fields</a> for the term BRAF</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol/ZNF*">https://rest.genenames.org/search/symbol/ZNF*</a></td>
+   <td><a href="/rest/search/symbol/ZNF*">https://rest.genenames.org/search/symbol/ZNF*</a></td>
    <td>Return all records that have symbols that start with ZNF</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol/ZNF?">https://rest.genenames.org/search/symbol/ZNF?</a></td>
+   <td><a href="/rest/search/symbol/ZNF?">https://rest.genenames.org/search/symbol/ZNF?</a></td>
    <td>Return all records that have symbols that start with ZNF with and includes an extra character after ZNF ie ZNF3 but not ZNF12</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol:ZNF3">https://rest.genenames.org/search/symbol:ZNF3</a></td>
+   <td><a href="/rest/search/symbol:ZNF3">https://rest.genenames.org/search/symbol:ZNF3</a></td>
    <td>An alternative form of https://rest.genenames.org/search/symbol/ZNF3</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol:ZNF*+AND+status:Approved">https://rest.genenames.org/search/symbol:ZNF*+AND+status:Approved</a></td>
+   <td><a href="/rest/search/symbol:ZNF*+AND+status:Approved">https://rest.genenames.org/search/symbol:ZNF*+AND+status:Approved</a></td>
    <td>Return all records that have symbols that start with ZNF which have been approved by the HGNC</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol:ZNF3+OR+ZNF12">https://rest.genenames.org/search/symbol:ZNF3+OR+ZNF12</a></td>
+   <td><a href="/rest/search/symbol:ZNF3+OR+ZNF12">https://rest.genenames.org/search/symbol:ZNF3+OR+ZNF12</a></td>
    <td>Return ZNF3 and ZNF12</td>
   </tr>
   <tr>
-   <td><a href="https://rest.genenames.org/search/symbol:ZNF*+NOT+status:Approved">https://rest.genenames.org/search/symbol:ZNF*+NOT+status:Approved</a></td>
+   <td><a href="/rest/search/symbol:ZNF*+NOT+status:Approved">https://rest.genenames.org/search/symbol:ZNF*+NOT+status:Approved</a></td>
    <td>Return all records that have symbols that start with ZNF which are not approved (ie entry withdrawn)</td>
   </tr>
   </tbody>
 </table>
-<p>If a phrase (ie multiple words) is used as within a search term, the term will have to be double quoted and URL encoded. For example the term "Entry withdrawn" would become %22Entry%20withdrawn%22 and so an alternative to the last example within the table above would be <a href="https://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22">https://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22</a></p>
+<p>If a phrase (ie multiple words) is used as within a search term, the term will have to be double quoted and URL encoded. For example the term "Entry withdrawn" would become %22Entry%20withdrawn%22 and so an alternative to the last example within the table above would be <a href="/rest/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22">https://rest.genenames.org/search/symbol:ZNF*+AND+status:%22Entry%20withdrawn%22</a></p>
 <p>See the <a href="/help/search#Advanced_search">Advanced search</a> topic in the search help page for more information about searching.</p>
-<p>Below are examples of a JSON and an XML response for the query&nbsp;<a href="https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22">https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22</a>:</p>
+<p>Below are examples of a JSON and an XML response for the query&nbsp;<a href="/rest/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22">https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22</a>:</p>
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><strong>JSON output</strong>
-  <display-json data-json-src="'https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-json>
+  <display-json data-json-src="'/rest/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-json>
 </div>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><strong>XML output</strong>
-  <display-xml-code data-xml-src="'https://rest.genenames.org/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-xml-code>
+  <display-xml-code data-xml-src="'/rest/search/name:%22MAPK%20interacting%22+AND+locus_type:%22gene%20with%20protein%20product%22'"></display-xml-code>
 </div>
 
 <h3>Searchable field definition</h3>
@@ -99,132 +99,132 @@ published: true
 <dl class="group-spaced">
  <dt id="alias_name"><strong>alias_name</strong></dt>
  <dd><span>Other names used to refer to this gene</span>&nbsp;as seen in the "<a href="/help/symbol-report#alias_names" target="_blank">Alias names</a>" field in the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">https://rest.genenames.org/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></dd>
+ <dd><a href="/rest/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">https://rest.genenames.org/search/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="alias_symbol"><strong>alias_symbol</strong></dt>
  <dd><span>Other symbols used to refer to this gene</span>as seen in the "<a href="/help/symbol-report#alias_syms" target="_blank">Alias symbols</a>" field in the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/alias_symbol/BRAF1">https://rest.genenames.org/search/alias_symbol/BRAF1</a></dd>
+ <dd><a href="/rest/search/alias_symbol/BRAF1">https://rest.genenames.org/search/alias_symbol/BRAF1</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ccds_id"><strong>ccds_id</strong></dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/CCDS">Consensus CDS</a>&nbsp;ID. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/ccds_id/CCDS5863">https://rest.genenames.org/search/ccds_id/CCDS5863</a></dd>
+ <dd><a href="/rest/search/ccds_id/CCDS5863">https://rest.genenames.org/search/ccds_id/CCDS5863</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ccds_id"><strong>curator_notes</strong></dt>
  <dd>This field contains additional information related to the entry that has been manually added by an HGNC curator as seen in the "<a href="/help/symbol-report#curator_notes" target="_blank">Curator notes</a>" field in the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/curator_notes/functional">https://rest.genenames.org/search/curator_notes/functional</a></dd>
+ <dd><a href="/rest/search/curator_notes/functional">https://rest.genenames.org/search/curator_notes/functional</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ena"><strong>ena</strong></dt>
  <dd><a href="http://www.insdc.org">International Nucleotide Sequence Database Collaboration</a> (<a href="https://www.ncbi.nlm.nih.gov/genbank/">GenBank</a>, <a href="https://www.ebi.ac.uk/ena/">ENA</a> and <a href="http://www.ddbj.nig.ac.jp/">DDBJ</a>)<span>&nbsp;accession number(s)</span>. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/ena/M95712">https://rest.genenames.org/search/ena/M95712</a></dd>
+ <dd><a href="/rest/search/ena/M95712">https://rest.genenames.org/search/ena/M95712</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ensembl_gene_id"><strong>ensembl_gene_id</strong></dt>
  <dd><a href="https://www.ensembl.org/">Ensembl</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764">https://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764</a></dd>
+ <dd><a href="/rest/search/ensembl_gene_id/ENSG00000157764">https://rest.genenames.org/search/ensembl_gene_id/ENSG00000157764</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="entrez_id"><strong>entrez_id</strong></dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">Entrez gene</a>&nbsp;ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/entrez_id/673">https://rest.genenames.org/search/entrez_id/673</a></dd>
+ <dd><a href="/rest/search/entrez_id/673">https://rest.genenames.org/search/entrez_id/673</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="hgnc_id"><strong>hgnc_id</strong></dt>
  <dd><a href="/help/symbol-report" target="_blank">HGNC ID</a>. <span>A unique ID created by the HGNC for every approved symbol</span>.</dd>
- <dd><a href="https://rest.genenames.org/search/hgnc_id/1097">https://rest.genenames.org/search/hgnc_id/1097</a></dd>
+ <dd><a href="/rest/search/hgnc_id/1097">https://rest.genenames.org/search/hgnc_id/1097</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="location"><strong>location</strong></dt>
  <dd><p>The chromosomal location. For numbered chromosomes, please use two digits (e.g. <code>01</code> for chromosome 1, but <code>10</code> for chromosome 10). The X and Y chromosomes will not need to be prefixed with a 0. To search for genes on the mitochodria use the word <code>mitochondria</code>. Many records have the chromosome arm and the band within the chromosomal location field and so to get all records on a particular chromosome please use the wildcard <code>*</code> after the chromosome. Alternatively you could search all records on a particular arm of a chromosome and even the band (e.g. <code>01q*</code> or <code>07q21.2</code>). Please be aware that not all records have the arm and the chromosomal band as many only state the chromosome.</p></dd>
- <dd><a href="https://rest.genenames.org/search/location/01*">https://rest.genenames.org/search/location/01*</a></dd>
+ <dd><a href="/rest/search/location/01*">https://rest.genenames.org/search/location/01*</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="locus_group"><strong>locus_group</strong></dt>
  <dd><span>A group name for a set of related locus types as defined by the HGNC (e.g. non-coding RNA)</span>.</dd>
- <dd><a href="https://rest.genenames.org/search/locus_group/%22non-coding%20RNA%22">https://rest.genenames.org/search/locus_group/\%22non-coding%20RNA%22</a></dd>
+ <dd><a href="/rest/search/locus_group/%22non-coding%20RNA%22">https://rest.genenames.org/search/locus_group/\%22non-coding%20RNA%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="locus_type"><strong>locus_type</strong></dt>
  <dd>The <a href="/help/symbol-report" target="_blank">locus type</a>&nbsp;as defined by the HGNC <span>(e.g. RNA, transfer)</span>.</dd>
- <dd><a href="https://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22">https://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
+ <dd><a href="/rest/search/locus_type/%22RNA,%20long%20non-coding%22">https://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="mane_select"><strong>mane_select</strong></dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/refseq/MANE/">MANE Select</a>&nbsp;nucleotide accession with version (i.e. NCBI RefSeq or Ensembl transcript ID and version). Found within the "<a href="/help/symbol-report#homologs" target="_blank">Nucleotide resources</a>" section of the gene symbol report e.g. NM_001374258.1 or ENST00000644969.2</dd>
- <dd><a href="https://rest.genenames.org/search/mane_select/%22NM_001374258.1%22">https://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
+ <dd><a href="/rest/search/mane_select/%22NM_001374258.1%22">https://rest.genenames.org/search/locus_type/%22RNA,%20long%20non-coding%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="mgd_id"><strong>mgd_id</strong></dt>
  <dd><a href="http://www.informatics.jax.org/">Mouse genome informatics</a>&nbsp;database ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/mgd_id/%22MGI:88190%22">https://rest.genenames.org/search/mgd_id/%22MGI:88190%22</a></dd>
+ <dd><a href="/rest/search/mgd_id/%22MGI:88190%22">https://rest.genenames.org/search/mgd_id/%22MGI:88190%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="name"><strong>name</strong></dt>
  <dd>HGNC approved name for the gene. Equates to the "<a href="/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22">https://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22</a></dd>
+ <dd><a href="/rest/search/name/%22zinc%20finger%20protein%20536%22">https://rest.genenames.org/search/name/%22zinc%20finger%20protein%20536%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="omim_id"><strong>omim_id</strong></dt>
  <dd>An <a href="http://www.omim.org/">Online Mendelian Inheritance in Man (OMIM)</a> ID</dd>
- <dd><a href="https://rest.genenames.org/search/omim_id/194510">https://rest.genenames.org/search/omim_id/194510</a></dd>
+ <dd><a href="/rest/search/omim_id/194510">https://rest.genenames.org/search/omim_id/194510</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="prev_name"><strong>prev_name</strong></dt>
  <dd><span>Gene names previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report#prev_names" target="_blank">Previous names</a>" field within the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">https://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22</a></dd>
+ <dd><a href="/rest/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22">https://rest.genenames.org/search/prev_name/%22solute%20carrier%20family%205%20(choline%20transporter),%20member%207%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="prev_symbol"><strong>prev_symbol</strong></dt>
  <dd><span>Symbols previously approved by the HGNC for this gene</span>. Equates to the "<a href="/help/symbol-report#prev_syms" target="_blank">Previous symbols</a>" field within the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/prev_symbol/RN5S49">https://rest.genenames.org/search/prev_symbol/RN5S49</a></dd>
+ <dd><a href="/rest/search/prev_symbol/RN5S49">https://rest.genenames.org/search/prev_symbol/RN5S49</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="refseq_accession"><strong>refseq_accession</strong></dt>
  <dd><a href="https://www.ncbi.nlm.nih.gov/refseq">RefSeq</a>&nbsp;nucleotide accession. This field may be found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/refseq_accession/NM_033360">https://rest.genenames.org/search/refseq_accession/NM_033360</a></dd>
+ <dd><a href="/rest/search/refseq_accession/NM_033360">https://rest.genenames.org/search/refseq_accession/NM_033360</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="rgd_id"><strong>rgd_id</strong></dt>
  <dd><a href="http://rgd.mcw.edu/">Rat genome database</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Homologs</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/rgd_id/%22RGD:2981%22">https://rest.genenames.org/search/rgd_id/%22RGD:2981%22</a></dd>
+ <dd><a href="/rest/search/rgd_id/%22RGD:2981%22">https://rest.genenames.org/search/rgd_id/%22RGD:2981%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="rna_central_id"><strong>rna_central_id</strong></dt>
  <dd>An <a href="https://rnacentral.org/">RNAcentral</a> ID. Found within the "<a href="/help/symbol-report#sequences" target="_blank">Nucleotide resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/rna_central_id/URS000075AC83">https://rest.genenames.org/search/rna_central_id/URS000075AC83</a></dd>
+ <dd><a href="/rest/search/rna_central_id/URS000075AC83">https://rest.genenames.org/search/rna_central_id/URS000075AC83</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="status"><strong>status</strong></dt>
  <dd><span>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".</span></dd>
- <dd><a href="https://rest.genenames.org/search/status/Approved">https://rest.genenames.org/search/status/Approved</a></dd>
+ <dd><a href="/rest/search/status/Approved">https://rest.genenames.org/search/status/Approved</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="symbol"><strong>symbol</strong></dt>
  <dd>The HGNC approved gene symbol. Equates to the "<a href="/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/symbol/KLF4">https://rest.genenames.org/search/symbol/KLF4</a></dd>
+ <dd><a href="/rest/search/symbol/KLF4">https://rest.genenames.org/search/symbol/KLF4</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="symbol_report_tag"><strong>symbol_report_tag</strong></dt>
  <dd>The tag that may appear next to the title of the symbol report. The tag can be "Ambigous" for ambiguous locus type genes, "Placeholder symbol" and "Stable symbol". The tag is case sensitive so please use an uppercase letter at the beginning as seen in the previous sentence</dd>
- <dd><a href="https://rest.genenames.org/search/symbol_report_tag/Ambiguous">https://rest.genenames.org/search/symbol_report_tag/Ambiguous</a></dd>
+ <dd><a href="/rest/search/symbol_report_tag/Ambiguous">https://rest.genenames.org/search/symbol_report_tag/Ambiguous</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="ucsc_id"><strong>ucsc_id</strong></dt>
  <dd><a href="http://genome.cse.ucsc.edu/">UCSC</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/ucsc_id/%22uc001rgp%22">https://rest.genenames.org/search/ucsc_id/%22uc001rgp%22</a></dd>
+ <dd><a href="/rest/search/ucsc_id/%22uc001rgp%22">https://rest.genenames.org/search/ucsc_id/%22uc001rgp%22</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="uniprot_ids"><strong>uniprot_ids</strong></dt>
  <dd><a href="http://www.uniprot.org/">UniProt</a>&nbsp;protein accession. Found within the "<a href="/help/symbol-report#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/uniprot_ids/P00568">https://rest.genenames.org/search/uniprot_ids/P00568</a></dd>
+ <dd><a href="/rest/search/uniprot_ids/P00568">https://rest.genenames.org/search/uniprot_ids/P00568</a></dd>
  <dd></dd>
  <dd></dd>
  <dt id="vega_id"><strong>vega_id</strong></dt>
  <dd><a href="http://vega.sanger.ac.uk/">Vega</a>&nbsp;gene ID. Found within the "<a href="/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
- <dd><a href="https://rest.genenames.org/search/vega_id/OTTHUMG00000020722">https://rest.genenames.org/search/vega_id/OTTHUMG00000020722</a></dd>
+ <dd><a href="/rest/search/vega_id/OTTHUMG00000020722">https://rest.genenames.org/search/vega_id/OTTHUMG00000020722</a></dd>
  <dd></dd>
  <dd></dd>
 </dl>
@@ -492,7 +492,7 @@ published: true
 
 <h2>VGNC API extention to the REST API</h2>
 <p>It is now possible to <code>search</code> &amp; <code>fetch</code>
-<a href="https://vertebrate.genenames.org">VGNC (vertebrate.genenames.org)</a>
+<a href="/vgnc">VGNC (vertebrate.genenames.org)</a>
 data with the REST API using the same request types mentioned above in the
 <a href="/help/rest/#!/#tocAnchor-1-1-1">info request</a>,
 <a href="/help/rest/#!/#tocAnchor-1-1-2">fetch request</a> %amp;
@@ -500,12 +500,12 @@ data with the REST API using the same request types mentioned above in the
 prefix the request type with <code>vgnc/</code> and you will be
 searching and retrieving records within the VGNC sister site</p>
 
-<p>The <a href="https://vertebrate.genenames.org">Vertebrate Gene Nomenclature
+<p>The <a href="/vgnc">Vertebrate Gene Nomenclature
 Committee (VGNC)</a> is an extension of the established HGNC (HUGO Gene
 Nomenclature Committee) project and is responsible for assigning standardized
 names to genes in vertebrate species that currently lack a nomenclature
 committee. For more information about the VGNC see our
-<a href="https://vertebrate.genenames.org/about/">About the VGNC page</a> on
+<a href="/vgnc/about/">About the VGNC page</a> on
 our sister site.</p>
 
 <h3>"<code>info</code>" request</h3>
@@ -517,7 +517,7 @@ was last updated (lastModified), the number of documents (numDoc), which fields 
 be queried using search and fetch (searchableFields) and which fields may be
 returned by fetch (storedFields). Below is an example of a JSON response and an XML
 response for this type of request (i.e.
-<a href="https://rest.genenames.org/info">https://rest.genenames.org/vgnc/info</a>)</p>
+<a href="/rest/info">https://rest.genenames.org/vgnc/info</a>)</p>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
   <span style="color: #000; font-weight: bold;">JSON output</span>
@@ -540,7 +540,7 @@ about fetch please see the HGNC <a href="/help/rest/#!/#tocAnchor-1-1-2">fetch
 request</a> section above.</p>
 
 <p>Below are examples of fetch results for
-<a href="https://rest.genenames.org/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a>
+<a href="/rest/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a>
 when using the Accept header for XML and JSON (see <a href="/help/rest/#!/#tocAnchor-1-11">
 Content type</a>).</p>
 
@@ -562,7 +562,7 @@ information about <strong>search</strong> see the HGNC
 <a href="/help/rest/#!/#tocAnchor-1-1-3">search request</a> section above.</p>
 
 <p>Below are examples of a JSON and an XML response for the query
-<a href="https://rest.genenames.org/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685">
+<a href="/rest/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685">
 https://rest.genenames.org/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685</a></p>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -583,93 +583,93 @@ field.</p>
 <dl class="group-spaced">
   <dt id="alias_name"><strong>alias_name</strong></dt>
   <dd>Other names used to refer to this gene as seen in the
-  "<a href="https://vertebrate.genenames.org/help/symbol-report/#alias_names">Alias names</a>"
+  "<a href="/vgnc/help/symbol-report/#alias_names">Alias names</a>"
   field in the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22">https://rest.genenames.org/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22</a></dd>
+  <dd><a href="/rest/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22">https://rest.genenames.org/vgnc/search/alias_name/%22cytochrome%20P450%20family%208%20subfamily%20A%20member%201%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-alias_symbol"><strong>alias_symbol</strong></dt>
-  <dd>Other symbols used to refer to this gene as seen in the "<a href="http://vertebrate.genenames.org/help/symbol-report#alias_syms">Alias symbols</a>" field in the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/alias_symbol/cOR10A3">https://rest.genenames.org/vgnc/search/alias_symbol/cOR10A3</a></dd>
+  <dd>Other symbols used to refer to this gene as seen in the "<a href="/vgnc/help/symbol-report#alias_syms">Alias symbols</a>" field in the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/alias_symbol/cOR10A3">https://rest.genenames.org/vgnc/search/alias_symbol/cOR10A3</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-ensembl_gene_id"><strong>ensembl_gene_id</strong></dt>
-  <dd><a href="https://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="http://vertebrate.genenames.org/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/ensembl_gene_id/ENSBTAG00000009735">https://rest.genenames.org/vgnc/search/ensembl_gene_id/ENSBTAG00000009735</a></dd>
+  <dd><a href="https://www.ensembl.org/">Ensembl</a> gene ID. Found within the "<a href="/vgnc/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/ensembl_gene_id/ENSBTAG00000009735">https://rest.genenames.org/vgnc/search/ensembl_gene_id/ENSBTAG00000009735</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-latin_species"><strong>latin_species</strong></dt>
   <dd>The latin/scientific genus and species name for an organism.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/latin_species/%22bos%20taurus%22">https://rest.genenames.org/vgnc/search/latin_species/%22bos%20taurus%22</a></dd>
+  <dd><a href="/rest/vgnc/search/latin_species/%22bos%20taurus%22">https://rest.genenames.org/vgnc/search/latin_species/%22bos%20taurus%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-locus_group"><strong>locus_group</strong></dt>
   <dd>A group name for a set of related locus types as defined by the HGNC (e.g. protein-coding gene).</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/locus_group/%22protein-coding%20gene%22">https://rest.genenames.org/vgnc/search/locus_group/%22protein-coding%20gene%22</a></dd>
+  <dd><a href="/rest/vgnc/search/locus_group/%22protein-coding%20gene%22">https://rest.genenames.org/vgnc/search/locus_group/%22protein-coding%20gene%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-locus_type"><strong>locus_type</strong></dt>
-  <dd>The <a href="http://vertebrate.genenames.org/help/symbol-report#locus_type">locus type</a> as defined by the VGNC (e.g. gene with protein product).</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/locus_type/%22gene%20with%20protein%20product%22">https://rest.genenames.org/vgnc/search/locus_type/%22gene%20with%20protein%20product%22</a></dd>
+  <dd>The <a href="/vgnc/help/symbol-report#locus_type">locus type</a> as defined by the VGNC (e.g. gene with protein product).</dd>
+  <dd><a href="/rest/vgnc/search/locus_type/%22gene%20with%20protein%20product%22">https://rest.genenames.org/vgnc/search/locus_type/%22gene%20with%20protein%20product%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-name"><strong>name</strong></dt>
-  <dd>VGNC approved name for the gene. Equates to the "<a href="http://vertebrate.genenames.org/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/name/%22alpha-1-B%20glycoprotein%22">https://rest.genenames.org/vgnc/search/name/%22alpha-1-B%20glycoprotein%22</a></dd>
+  <dd>VGNC approved name for the gene. Equates to the "<a href="/vgnc/help/symbol-report#app_name" target="_blank">Approved name</a>" field within the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/name/%22alpha-1-B%20glycoprotein%22">https://rest.genenames.org/vgnc/search/name/%22alpha-1-B%20glycoprotein%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-ncbi_gene_id"><strong>ncbi_gene_id</strong></dt>
-  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a> ID. Found within the "<a href="http://vertebrate.genenames.org/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/ncbi_gene_id/518955">https://rest.genenames.org/vgnc/search/ncbi_gene_id/518955</a></dd>
+  <dd><a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a> ID. Found within the "<a href="/vgnc/help/symbol-report#gene" target="_blank">Gene resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/ncbi_gene_id/518955">https://rest.genenames.org/vgnc/search/ncbi_gene_id/518955</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-orthologous_hgnc_id"><strong>orthologous_hgnc_id</strong></dt>
   <dd>A human ortholog's HGNC ID that may be associated to a vertebrate ortholog.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/orthologous_hgnc_id/HGNC:5">https://rest.genenames.org/vgnc/search/orthologous_hgnc_id/HGNC:5</a></dd>
+  <dd><a href="/rest/vgnc/search/orthologous_hgnc_id/HGNC:5">https://rest.genenames.org/vgnc/search/orthologous_hgnc_id/HGNC:5</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-prev_symbol"><strong>prev_symbol</strong></dt>
-  <dd>Symbols previously approved by the VGNC for this gene. Equates to the "<a href="http://vertebrate.genenames.org/help/symbol-report#prev_syms">Previous symbols</a>" field within the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/prev_symbol/AARS">https://rest.genenames.org/vgnc/search/prev_symbol/AARS</a></dd>
+  <dd>Symbols previously approved by the VGNC for this gene. Equates to the "<a href="/vgnc/help/symbol-report#prev_syms">Previous symbols</a>" field within the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/prev_symbol/AARS">https://rest.genenames.org/vgnc/search/prev_symbol/AARS</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-species"><strong>species</strong></dt>
   <dd>The common english name for a species e.g. Cat</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/species/cat">https://rest.genenames.org/vgnc/search/species/cat</a></dd>
+  <dd><a href="/rest/vgnc/search/species/cat">https://rest.genenames.org/vgnc/search/species/cat</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-status"><strong>status</strong></dt>
   <dd>Status of the symbol report, which can be either "Approved" or "Entry Withdrawn".</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/status/%22Entry%20Withdrawn%22">https://rest.genenames.org/vgnc/search/status/%22Entry%20Withdrawn%22</a></dd>
+  <dd><a href="/rest/vgnc/search/status/%22Entry%20Withdrawn%22">https://rest.genenames.org/vgnc/search/status/%22Entry%20Withdrawn%22</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-symbol"><strong>symbol</strong></dt>
-  <dd>The VGNC approved gene symbol. Equates to the "<a href="https://vertebrate.genenames.org/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/symbol/BRAF">https://rest.genenames.org/vgnc/search/symbol/BRAF</a></dd>
+  <dd>The VGNC approved gene symbol. Equates to the "<a href="/vgnc/help/symbol-report#app_sym" target="_blank">Approved symbol</a>" field within the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/symbol/BRAF">https://rest.genenames.org/vgnc/search/symbol/BRAF</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-uniprot_id"><strong>uniprot_id</strong></dt>
-  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="https://vertebrate.genenames.org/help/symbol-report#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/uniprot_id/H2QVI0">https://rest.genenames.org/vgnc/search/uniprot_id/H2QVI0</a></dd>
+  <dd><a href="http://www.uniprot.org/">UniProt</a> protein accession. Found within the "<a href="/vgnc/help/symbol-report#protein" target="_blank">Protein resources</a>" section of the gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/uniprot_id/H2QVI0">https://rest.genenames.org/vgnc/search/uniprot_id/H2QVI0</a></dd>
   <dd></dd>
   <dd></dd>
 
   <dt id="v-vgnc_id"><strong>vgnc_id</strong></dt>
-  <dd><a href="https://vertebrate.genenames.org/help/symbol-report" target="_blank">VGNC ID</a>. A unique ID created by the VGNC for every gene symbol report.</dd>
-  <dd><a href="https://rest.genenames.org/vgnc/search/vgnc_id/VGNC:14003">https://rest.genenames.org/vgnc/search/vgnc_id/VGNC:14003</a></dd>
+  <dd><a href="/vgnc/help/symbol-report" target="_blank">VGNC ID</a>. A unique ID created by the VGNC for every gene symbol report.</dd>
+  <dd><a href="/rest/vgnc/search/vgnc_id/VGNC:14003">https://rest.genenames.org/vgnc/search/vgnc_id/VGNC:14003</a></dd>
   <dd></dd>
   <dd></dd>
 </dl>
@@ -721,13 +721,13 @@ field.</p>
   <dd></dd>
 
   <dt><strong>group_id (int array)</strong></dt>
-  <dd><a href="https://vertebrate.genenames.org/data/genegroup/">VGNC gene group</a> ID to which the gene belongs.</dd>
+  <dd><a href="/vgnc/data/genegroup/">VGNC gene group</a> ID to which the gene belongs.</dd>
   <dd>https://vertebrate.genenames.org/data/genegroup/#!/group/&lt;ID&gt;</dd>
   <dd></dd>
   <dd></dd>
 
   <dt><strong>group_name (string array)</strong></dt>
-  <dd><a href="https://vertebrate.genenames.org/data/genegroup/">VGNC gene group</a> names to which the gene belongs.</dd>
+  <dd><a href="/vgnc/data/genegroup/">VGNC gene group</a> names to which the gene belongs.</dd>
   <dd></dd>
   <dd></dd>
 
@@ -833,7 +833,7 @@ field.</p>
 
 <h2>Content type</h2>
 <p>As you may have worked out from the earlier sections there are two result formats you can request from the server (more may follow in future) which are JSON and XML. As with most REST APIs you select your result format by sending a header containing an <strong>Accept</strong>&nbsp;within your request. If you are using a web browser such as safari or firefox the browser will send an Accept:text/xml within the header (the REST servers default type) so browsers will always return XML. Using a command line tool or your own program/script you can select the output format by setting the Accept as part of your request header. Below is an example of setting the <strong>Accept</strong> <code>content-type</code> and requesting info using <code>curl</code>:</p>
-<pre style="background: rgba(238,238,238,0.92); color: #000;">curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="https://rest.genenames.org/info" title="https://rest.genenames.org/info">https://rest.genenames.org/info</a>
+<pre style="background: rgba(238,238,238,0.92); color: #000;">curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="/rest/info" title="https://rest.genenames.org/info">https://rest.genenames.org/info</a>
 </pre>
 <p>Below is a table of content types that the server can return:</p>
 <table class="table">
@@ -917,13 +917,13 @@ field.</p>
 <p>Command line examples of downloading data from the REST service using <a href="http://curl.haxx.se">curl</a> and <a href="http://www.gnu.org/software/wget/">wget</a>.</p>
 <pre style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #06f; font-style: italic;"># Retrieve REST service information as JSON using curl</span>
 <span style="color: #06f; font-style: italic;"># -H = Add custom header </span>
-curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="https://rest.genenames.org/info" title="https://rest.genenames.org/info">https://rest.genenames.org/info</a>
+curl -H<span style="color: #093;">"Accept:application/json"</span> <a href="/rest/info" title="https://rest.genenames.org/info">https://rest.genenames.org/info</a>
 
 <span style="color: #06f; font-style: italic;"># Fetch gene symbol record for HGNC ID 1097 as XML using wget</span>
 <span style="color: #06f; font-style: italic;"># -q = quiet</span>
 <span style="color: #06f; font-style: italic;"># -O- = Write to stdout</span>
 <span style="color: #06f; font-style: italic;"># --header = Add custom header</span>
-wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="https://rest.genenames.org/fetch/hgnc_id/1097" title="https://rest.genenames.org/fetch/hgnc_id/1097">https://rest.genenames.org/fetch/hgnc_id/1097</a>
+wget -qO- --header=<span style="color: #093;">'Accept:text/xml'</span> <a href="/rest/fetch/hgnc_id/1097" title="https://rest.genenames.org/fetch/hgnc_id/1097">https://rest.genenames.org/fetch/hgnc_id/1097</a>
 
 </pre>
 <h3>Perl requests</h3>

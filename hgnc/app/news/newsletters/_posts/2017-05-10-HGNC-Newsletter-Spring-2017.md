@@ -90,5 +90,5 @@ Paul and Beth will be attending the **[36th International Society for Animal Gen
 [40]: http://www.independent.co.uk/life-style/health-and-families/depression-gene-link-dna-nkpd1-erasmus-medical-center-rare-mental-illness-health-a7667456.html
 [41]: /data/gene-symbol-report/#!/hgnc_id/HGNC:24739
 [42]: http://www.intlpag.org/
-[43]: http://vertebrate.genenames.org/
+[43]: /vgnc
 [44]: http://www.isag.us/2017/

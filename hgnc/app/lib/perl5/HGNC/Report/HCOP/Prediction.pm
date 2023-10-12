@@ -459,7 +459,7 @@ around BUILDARGS => sub {
       'POMBASE' => 'https://www.pombase.org/gene/%s',
       'WORMBASE' => 'https://wormbase.org/species/c_elegans/gene/%s',      
       'VGNC' =>
-        'https://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s'
+        '/vgnc/data/gene-symbol-report/#!/vgnc_id/%s'
     );
     if ( $obj_values{gene_symbol_source} eq 'HGNC'
       || $obj_values{gene_symbol_source} eq 'MGI'

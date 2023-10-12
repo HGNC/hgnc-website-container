@@ -9,17 +9,17 @@ published: true
 ---
 
 <p>
-  The <a href="http://biomart.genenames.org">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.
+  The <a href="/biomart">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.
 </p>
 
 <h2>BioMart overview &amp; project</h2>
 <p>BioMart is a generic data management system which offers a range of advanced query interfaces and administration tools.</p>
 <p>The system comes with built-in support for query-optimisation and database federation. BioMart provides users with the ability to conduct fast, powerful queries using either web, graphical, or text based applications, or programatically using web service or software libraries written in Perl and Java. For data providers, the system simplifies the task of integrating their own data with other datasets hosted on the network.</p>
 <p>All the software, including an easy to install BioMart website, is available for local installation. BioMart software is completely Open Source, licensed under the LGPL, and freely available to anyone without restrictions.</p>
-<p>For more information about the BioMart project and to download the code visit the <a href="http://www.biomart.org">BioMart</a> site.</p>
+<p>For more information about the BioMart project and to download the code visit the <a href="/biomart">BioMart</a> site.</p>
 
 <h2>HGNC Marts</h2>
-<p>The <a href="http://biomart.genenames.org">HGNC BioMart homepage</a> provide a list of HGNC Marts that are available to use. By clicking on a Mart name the user will be taken to a mart form for the dataset of choice. So far we have two marts to choose from, a gene mart for gene symbol centric data and a family mart for the gene group centric data.</p>
+<p>The <a href="/biomart">HGNC BioMart homepage</a> provide a list of HGNC Marts that are available to use. By clicking on a Mart name the user will be taken to a mart form for the dataset of choice. So far we have two marts to choose from, a gene mart for gene symbol centric data and a family mart for the gene group centric data.</p>
 <p>All the mart forms have the same template where the form is split into three parts, Datasets, Filters and Attributes.</p>
 <h3>Datasets</h3>
 <p>The datasets part of the mart form is for the user to select the database and the dataset they would like to query and download. The HGNC only have one database and so the database dropdown can be ignored.&nbsp;If the user has entered the site via the HGNC BioMart homepage the user will not have to change the dataset. However if the user has changed their mind and want to download data from another dataset the user can select a different dataset using the "Datasets" dropdown box which will change the form. As we have already mentioned we have two datasets to choose from so far, the gene dataset and the family/group dataset.</p>

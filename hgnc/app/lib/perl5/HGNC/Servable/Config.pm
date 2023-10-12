@@ -11,7 +11,16 @@ $HGNC::Servable::Config = {
     'user'   => $ENV{DB_USER},
     'passwd' => $ENV{DB_PASS},
     'port'   => $ENV{DB_PORT}
-  }
+  },
+  'biomart' => {
+    'host' => $ENV{BIOMART_HOST}
+  },
+  'vgnc' => {
+    'host' => $ENV{VGNC_HOST}
+  },
+  'rest' => {
+    'host' => $ENV{REST_HOST}
+  },
 };
 
 1;

@@ -62,7 +62,7 @@ published: true
 <ul>
     <li>Mouse: <a href="http://www.informatics.jax.org/mgihome/nomen/index.shtml">http://www.informatics.jax.org/mgihome/nomen/index.shtml</a></li>
     <li>Rat: <a href="http://rgd.mcw.edu/nomen/nomen.shtml">http://rgd.mcw.edu/nomen/nomen.shtml</a></li>
-    <li>VGNC<sup>*</sup>:<a href="https://vertebrate.genenames.org/contact/request/">https://vertebrate.genenames.org/contact/request/</a>
+    <li>VGNC<sup>*</sup>:<a href="/vgnc/contact/request/">https://vertebrate.genenames.org/contact/request/</a>
       <ul>
       <li>Chimpanzee</li>
       <li>Macaque</li>
