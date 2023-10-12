@@ -11,7 +11,7 @@ published:  true
 <h2><a href="/help/faq">Frequently asked questions</a></h2>
 <p>Please view the FAQs page to find answers to commonly asked questions.</p>
 <h2><a href="/help/biomart" target="_self">BioMart help</a></h2>
-<p>The <a href="http://biomart.genenames.org/">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.</p>
+<p>The <a href="/biomart">HGNC BioMart</a> application allows users to create customised data tables without the need for any programming knowledge by interacting with a form to filter the data and select the columns/attributes they want within the table. This page details how to interact with the BioMart Mart form and provides definitions of the filters and attributes.</p>
 <h2><a href="/help/browser" target="_self">Browser Help</a></h2>
 <p>Since there are many different browsers and versions of browser being used across the world, here are some helpful tips to which browsers to use and how to enable javascript on your browser to make sure your user experience of our site is a good one.</p>
 <h2><a href="/help/custom-downloads" target="_self">Custom downloads help</a></h2>

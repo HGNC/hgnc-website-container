@@ -104,7 +104,7 @@ sub BUILD {
       foreach my $orth (@{$homologs->homologs}){
         my $species = ucfirst $orth->species;
         $species{$species} = [] unless($species{$species});
-        my $u = sprintf 'http://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/%s', $orth->vgnc_id;
+        my $u = sprintf '/vgnc/data/gene-symbol-report/#!/vgnc_id/%s', $orth->vgnc_id;
         push @{$species{$species}}, HGNC::Report::Gene::ExternalResource::HomologResource->new(
           species => $species,
           id      => $orth->vgnc_id,

@@ -4,9 +4,9 @@ title: "genenames.org is now HTTPS compliant"
 date: 2017-09-27
 ---
 
-Our sites [www.genenames.org](www.genenames.org) and [vertebrate.genenames.org](vertebrate.genenames.org) are now HTTPS compliant at the request of many of our users and will redirect all HTTP requests to HTTPS. Our REST ([rest.genenames.org](rest.genenames.org)) and BioMart ([biomart.genenames.org](biomart.genenames.org)) services are also HTTPS compliant however; we have decided that these services should also continue to serve via HTTP. To use our REST or BioMart services choose your protocol by placing either http:// or https:// in front of the url address.
+Our sites [www.genenames.org](www.genenames.org) and [vertebrate.genenames.org](/vgnc) are now HTTPS compliant at the request of many of our users and will redirect all HTTP requests to HTTPS. Our REST ([rest.genenames.org](rest.genenames.org)) and BioMart ([biomart.genenames.org](/biomart)) services are also HTTPS compliant however; we have decided that these services should also continue to serve via HTTP. To use our REST or BioMart services choose your protocol by placing either http:// or https:// in front of the url address.
 
-If you are have any issues accessing either [www.genenames.org](www.genenames.org) or [vertebrate.genenames.org](vertebrate.genenames.org) we suggest that you clear your browser cache. For help on removing the cache see our [browser help](https://www.genenames.org/help/browser) page.
+If you are have any issues accessing either [www.genenames.org](www.genenames.org) or [vertebrate.genenames.org](/vgnc) we suggest that you clear your browser cache. For help on removing the cache see our [browser help](https://www.genenames.org/help/browser) page.
 
 ![alt text](/img/screenshot/https.png "HTTPS URL")
 

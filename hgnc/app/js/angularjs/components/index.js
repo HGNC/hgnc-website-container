@@ -44,6 +44,12 @@ compMod.service("GetDBLastUpdated", GetDBLastUpdated);
 import DBLastUpdated from "./db-last-updated/db-last-updated.component";
 compMod.component("dbLastUpdated", DBLastUpdated);
 
+import GetHosts from "./nav/nav.service";
+compMod.service("GetHosts", GetHosts);
+
+import Nav from "./nav/nav.component";
+compMod.component("hgncNav", Nav);
+
 import HTTPMethods from "../services/http-method.service";
 compMod.service("HTTPMethods", HTTPMethods);
 

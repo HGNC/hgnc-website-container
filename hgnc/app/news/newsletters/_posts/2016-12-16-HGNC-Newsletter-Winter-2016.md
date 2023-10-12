@@ -54,15 +54,15 @@ Marenco L, Wang R, McDougal R, Olender T, Twik M, Bruford E, Liu X, Zhang J, Lan
 
 Nebert DW, Dong H, Bruford EA, Thompson DC, Joenje H, Vasiliou V. **Letter to the editor for "Update of the human and mouse Fanconi anemia genes".** Hum Genomics 2016 2016 Jul 4;10(1):25. PMID: [27377885][36] PMCID: [PMC4932714][37]
 
-[1]: http://vertebrate.genenames.org/
+[1]: /vgnc
 [2]: /news/newsletters/2016/06/13/HGNC-Newsletter-Spring-Summer-2016/
-[3]: http://vertebrate.genenames.org
-[4]: http://vertebrate.genenames.org
+[3]: /vgnc
+[4]: /vgnc
 [5]: http://www.genenames.org
-[6]: http://vertebrate.genenames.org
-[7]: http://vertebrate.genenames.org/download/statistics-and-files/
-[8]: http://vertebrate.genenames.org/data/gene-symbol-report/#!/vgnc_id/VGNC:14500
-[9]: http://vertebrate.genenames.org
+[6]: /vgnc
+[7]: /vgnc/download/statistics-and-files/
+[8]: /vgnc/data/gene-symbol-report/#!/vgnc_id/VGNC:14500
+[9]: /vgnc
 [10]: https://www.ncbi.nlm.nih.gov/projects/CCDS/
 [11]: /data/genefamily/#!/set/1328
 [12]: /data/genefamily/#!/set/1335

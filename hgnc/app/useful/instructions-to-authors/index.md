@@ -53,9 +53,9 @@ The HUGO Gene Nomenclature Committee (HGNC) is responsible for approving and imp
 [1]: /tools/multi-symbol-checker
 [2]: /contact/request/
 [3]: mailto:hgnc@genenames.org
-[4]: https://vertebrate.genenames.org/about/species-list/ "https://vertebrate.genenames.org/about/species-list/"
-[5]: https://vertebrate.genenames.org/ "https://vertebrate.genenames.org/"
-[6]: https://vertebrate.genenames.org/contact/request/ "https://vertebrate.genenames.org/contact/request/"
+[4]: /vgnc/about/species-list/ "/vgnc/about/species-list/"
+[5]: /vgnc/ "/vgnc/"
+[6]: /vgnc/contact/request/ "/vgnc/contact/request/"
 [7]: http://www.informatics.jax.org/ "http://www.informatics.jax.org"
 [8]: http://rgd.mcw.edu/ "http://rgd.mcw.edu"
 [9]: http://birdgenenames.org/cgnc/ "http://birdgenenames.org/cgnc/"

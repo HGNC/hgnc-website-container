@@ -12,7 +12,7 @@ categories: newsletters
 
 ## NHGRI funding for HGNC and VGNC
 
-We are delighted to confirm the renewal of our funding from the National Human Genome Research Institute (NHGRI) of the USA's National Institutes of Health (U24HG003345). Together with our grant from the Wellcome Trust this will enable us to continue our human gene naming and also support the continuation of our [VGNC](https://vertebrate.genenames.org/) work on naming genes across key vertebrate species that lack a dedicated nomenclature committee. Our NHGRI funding also provides subcontracts for our specialist advisors for the olfactory receptor and cytochrome P450 families and will allow us to investigate cross-vertebrate naming in other complex families such as the UDP glucuronyltransferases and soluble glutathione-S-transferases.
+We are delighted to confirm the renewal of our funding from the National Human Genome Research Institute (NHGRI) of the USA's National Institutes of Health (U24HG003345). Together with our grant from the Wellcome Trust this will enable us to continue our human gene naming and also support the continuation of our [VGNC](/vgnc) work on naming genes across key vertebrate species that lack a dedicated nomenclature committee. Our NHGRI funding also provides subcontracts for our specialist advisors for the olfactory receptor and cytochrome P450 families and will allow us to investigate cross-vertebrate naming in other complex families such as the UDP glucuronyltransferases and soluble glutathione-S-transferases.
 
 ## Please try our beta release at beta.genenames.org
 

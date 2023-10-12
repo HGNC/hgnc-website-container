@@ -194,7 +194,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
   <ol>
     <li>mouse orthologs that link to the <a href="http://www.informatics.jax.org/">Mouse Genome Informatics</a> resource. Mouse gene symbols are approved by the <a name="mgnc"></a>Mouse Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">MGNC</a>).</li>
     <li>rat ortholog that link to the <a href="http://rgd.mcw.edu/">Rat Genome Database</a>. Rat gene symbols are approved by the Rat Genome and Nomenclature Committee (<a href="http://rgd.mcw.edu/nomen/nomen.shtml">RGNC</a>).</li>
-    <li>Other vertebrate orthologs named by the <a href="https//vertebrate.genenames.org">Vertebrate Gene Nomenclature Committee (VGNC)</a>. VGNC is responsible for assigning standardized names to genes in vertebrate species that currently lack a nomenclature committee.</li>
+    <li>Other vertebrate orthologs named by the <a href="/vgnc">Vertebrate Gene Nomenclature Committee (VGNC)</a>. VGNC is responsible for assigning standardized names to genes in vertebrate species that currently lack a nomenclature committee.</li>
   </ol>
 </div>
 <div id="sequences">
