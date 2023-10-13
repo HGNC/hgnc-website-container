@@ -80,7 +80,6 @@ sub _build_user_agent {
     my ($ua) = @_;
     require Furl;
     my $furl = Furl->new( agent => $ua, timeout => 5 );
-    $furl->env_proxy();
     return $furl;
 }
 

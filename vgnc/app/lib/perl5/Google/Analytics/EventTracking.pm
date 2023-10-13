@@ -18,11 +18,6 @@ has tid => (
   required => 1
 );
 
-has proxy => (
-  isa => 'Maybe[Str]',
-  is => 'ro'
-);
-
 has page_name => (
   isa      => 'Str',
   is       => 'ro',
@@ -87,7 +82,6 @@ sub BUILD {
     $cid = sprintf '595a7897-9dcc-499b-9cd6-%d%d%d%d', @ip;
   }
 
-  $ENV{HTTP_PROXY} = $self->proxy if $self->proxy;
   $self->{measurement_protocol} = Google::Analytics::MeasurementProtocol->new(
     tid => $self->tid,
     cid => $cid

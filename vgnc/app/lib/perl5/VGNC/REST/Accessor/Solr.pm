@@ -14,7 +14,6 @@ has _user_agent => (
   lazy => 1,
   default  => sub{
     my $ua = LWP::UserAgent->new;
-    #$ua->proxy(['http', 'https'], 'http://www-proxy.ebi.ac.uk:3128/');
     return $ua;
   },
 );
