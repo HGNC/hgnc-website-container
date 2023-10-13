@@ -57,7 +57,7 @@ a2enmod headers
 
 git config --global user.email "kag56@cam.ac.uk"
 
-# build hgnc
+# build vgnc
 echo "Include /var/www/conf.d/jekyll.conf" >> /etc/apache2/apache2.conf
 
 ## Install ruby
@@ -77,16 +77,9 @@ npm install -g gulp-cli gulp
 npm install -g karma-cli
 
 ## Install perl modules
-# apt-get install -y libtest-www-mechanize-perl
-# apt-get install -y libdbd-mock-perl
-# apt-get install -y libtest-mockobject-perl
-# apt-get install -y libtest-exception-perl
-# apt-get install -y libtest-mockmodule-perl
-
-
-
-git submodule update --init --recursive
-cd /var/www/vgnc
-npm install
-gulp build-dev
-# npm audit fix
+apt-get install -y libthrowable-perl
+apt-get install -y libtest-www-mechanize-perl
+apt-get install -y libdbd-mock-perl
+apt-get install -y libtest-mockobject-perl
+apt-get install -y libtest-exception-perl
+apt-get install -y libtest-mockmodule-perl

@@ -10,6 +10,10 @@ ARG DB_PORT
 ARG SOLR_HOST
 ARG SOLR_PORT
 
+ARG BIOMART_HOST
+ARG HGNC_HOST
+ARG REST_HOST
+
 ENV DB_HOST $DB_HOST
 ENV DB_USER $DB_USER
 ENV DB_PASS $DB_PASS
@@ -18,7 +22,14 @@ ENV DB_PORT $DB_PORT
 ENV SOLR_HOST $SOLR_HOST
 ENV SOLR_PORT $SOLR_PORT
 
+ENV BIOMART_HOST $BIOMART_HOST
+ENV HGNC_HOST $HGNC_HOST
+ENV REST_HOST $REST_HOST
 
-COPY . /var/www/.
-RUN /var/www/build.sh
-ENTRYPOINT [ "bash" ]
+COPY ./build.sh /tmp/build.sh
+RUN chmod +x /tmp/build.sh
+COPY ./run.sh /tmp/run.sh
+RUN chmod +x /tmp/run.sh
+RUN /tmp/build.sh
+RUN rm /tmp/build.sh
+ENTRYPOINT [ "/tmp/run.sh", "start" ]
