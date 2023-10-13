@@ -1,4 +1,0 @@
-[submodule "vgnc"]
-	path = vgnc
-	url = https://github.com/HGNC/genenames_jekyll.git
-	branch = cloud-dev-vgnc
