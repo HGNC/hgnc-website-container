@@ -29,5 +29,5 @@ published:  true
   <li>Chrome 49+</li>
   <li>Edge 79+</li>
 </ul>
-<p>We recommend <a href="https://www.google.com/chrome/" title="Get chrome">Chrome</a> for browsing www.genenames.org.</p>
+<p>We recommend <a href="https://www.google.com/chrome/" title="Get chrome">Chrome</a> for browsing vertebrate.genenames.org.</p>
 <p>IE is no longer supported and the site may not work correctly using any version. Visit <a href="http://browsehappy.com/" target="_self">Browse happy</a> for an independent run through of modern browsers.</p>

@@ -48,10 +48,10 @@ All submissions and resulting discussions with VGNC are treated confidentially. 
 [5]: https://www.ncbi.nlm.nih.gov/gene
 [6]: https://www.ensembl.org/Homo_sapiens/index.html
 [7]: http://www.omim.org/
-[8]: https://www.genenames.org/about/guidelines
+[8]: /hgnc/about/guidelines
 [9]: http://www.informatics.jax.org/
 [10]: /contact/request
 [11]: mailto:vgnc@genenames.org
 [12]: http://expasy.org/enzyme/
 [13]: http://www.informatics.jax.org/mgihome/nomen/index.shtml
-[14]: https://www.genenames.org/tools/search/#!/
+[14]: /hgnc/tools/search/#!/

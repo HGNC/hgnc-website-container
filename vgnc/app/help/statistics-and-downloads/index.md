@@ -97,7 +97,7 @@ published:  true
   <dd>Symbol used within&nbsp;<a href="http://genome.weizmann.ac.il/horde/">HORDE</a>&nbsp;for the gene</dd>
   
   <dt>hgnc_orthologs</dt>
-  <dd><a href="https://www.genenames.org">HGNC</a> database IDs. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Orthologs</a>" section of the gene symbol report.</dd>
+  <dd><a href="/hgnc">HGNC</a> database IDs. Found within the "<a href="/help/symbol-report#homologs" target="_blank">Orthologs</a>" section of the gene symbol report.</dd>
 
 </dl>
 

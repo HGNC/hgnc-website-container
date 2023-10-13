@@ -1,0 +1,14 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use JSON qw( encode_json );
+
+my $r = Apache2::RequestUtil->request;
+
+$r->content_type('application/json; charset=UTF-8');
+$r->print(encode_json({
+  'biomart' => $ENV{BIOMART_HOST},
+  'hgnc' => $ENV{HGNC_HOST},
+  'rest' => $ENV{REST_HOST},
+}));

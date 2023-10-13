@@ -1,5 +1,5 @@
 class FooterCtrl {
-  constructor() {
+  constructor(GetHosts) {
     'ngInject';
 
     this.dataListIsCollapsed = true;
@@ -9,6 +9,22 @@ class FooterCtrl {
     this.downloadsListIsCollapsed = true;
     this.contactListIsCollapsed = true;
     this.newsListIsCollapsed = true;
+    this.biomartHost = undefined;
+    this.hgncHost = undefined;
+    this.restHost = undefined;
+    this._GetHosts = GetHosts;
+    this.getHosts();
+  }
+
+  getHosts() {
+    this._GetHosts
+      .getHosts()
+      .then(hosts => {
+        this.biomartHost = hosts.biomart;
+        this.vgncHost = hosts.vgnc;
+        this.restHost = hosts.rest;
+      })
+      .catch(error => console.log(error));
   }
 }
 

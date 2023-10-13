@@ -31,7 +31,7 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
     <a name="app_sym"></a>Approved symbol
   </h3>
   <p>
-    The official gene symbol approved by the VGNC, which is typically a short form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to the <a href="https://www.genenames.org/about/guidelines">guidelines</a> page on the HGNC website).
+    The official gene symbol approved by the VGNC, which is typically a short form of the gene name. Symbols are approved in accordance with the Guidelines for Human Gene Nomenclature (please refer to the <a href="/hgnc/about/guidelines">guidelines</a> page on the HGNC website).
   </p>
 </div>
 <div id="app_name">
@@ -174,7 +174,7 @@ Each gene with an approved VGNC symbol has its own Symbol Report that contains o
      This section contains links to orthologs of the gene in selected species. The table contains the following:
   </p>
   <ol>
-    <li>Human orthologs that link to the <a href="http://www.genenames.org/">HGNC</a> resource. Human gene symbols are approved by the <a name="hgnc"></a>HUGO Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">HGNC</a>).</li>
+    <li>Human orthologs that link to the <a href="/hgnc">HGNC</a> resource. Human gene symbols are approved by the <a name="hgnc"></a>HUGO Genomic Nomenclature Committee (<a href="http://www.informatics.jax.org/mgihome/nomen/">HGNC</a>).</li>
     <li>Other vertebrate orthologs named by the <a href="https//vertebrate.genenames.org">Vertebrate Gene Nomenclature Committee (VGNC)</a>.</li>
   </ol>
 </div>

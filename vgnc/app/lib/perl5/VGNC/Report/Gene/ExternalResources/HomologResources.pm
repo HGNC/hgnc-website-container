@@ -67,7 +67,7 @@ sub BUILD {
         species => 'Human',
         speciesLatin => '(Homo sapiens)',
         id      => $orth->hgnc_id,
-        url     => 'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/'. $orth->hgnc_id,
+        url     => '/hgnc/data/gene-symbol-report/#!/hgnc_id/'. $orth->hgnc_id,
         symbol  => $orth->symbol,
         type    => 'HGNC',
         source  => 'HGNC'
