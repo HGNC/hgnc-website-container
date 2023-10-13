@@ -20,7 +20,7 @@ has report => (
 sub _build_report {
   my $self = shift;
 	my $schema = $self->db_connection->schema;
-	$schema->storage->debug(1);	
+	# $schema->storage->debug(1);	
 	my $gene = $schema->resultset('Gene')->search({
 		'assigned_id' => 'VGNC:' . $self->id,
     'gene_status.status' => { -not_in => ['Pending', 'Suspended']  }

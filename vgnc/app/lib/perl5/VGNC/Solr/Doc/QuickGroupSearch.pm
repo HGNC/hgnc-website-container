@@ -4,6 +4,7 @@ use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
 use HGNC::Exception::IncompleteParameters;
 use namespace::autoclean;
+use experimental 'switch';
 
 has display => (
   isa => 'Maybe[ArrayRef]',

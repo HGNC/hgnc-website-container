@@ -12,11 +12,7 @@ Thumbs.db
 # My ignore files #
 ###################
 vgnc/dev
-hgnc
+/hgnc
 daemon.pid
 vgnc/node_modules
 vgnc/app/js/angularjs/config/app.templates.js
-
-# Do not ignore #
-#################
-!vgnc/app/lib/perl5/HGNC

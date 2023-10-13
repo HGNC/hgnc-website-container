@@ -21,7 +21,7 @@ class FooterCtrl {
       .getHosts()
       .then(hosts => {
         this.biomartHost = hosts.biomart;
-        this.vgncHost = hosts.vgnc;
+        this.hgncHost = hosts.hgnc;
         this.restHost = hosts.rest;
       })
       .catch(error => console.log(error));

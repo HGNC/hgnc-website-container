@@ -4,7 +4,7 @@ $VGNC::Servable::Config = {
   'solr' => {
     'host'      => $ENV{SOLR_HOST},
     'port'      => $ENV{SOLR_PORT},
-    'db_suffix' => ''
+    'db_prefix' => 'vgnc_'
   },
   'db' => {
     'host'   => $ENV{DB_HOST},

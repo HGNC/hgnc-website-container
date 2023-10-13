@@ -2,6 +2,7 @@ package HGNC::DB::Accessor::Gene::CustomDownload;
 
 use Modern::Perl '2010';
 use Moose;
+use experimental 'switch';
 use namespace::autoclean;
 
 has attrs => (

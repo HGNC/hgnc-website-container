@@ -2,6 +2,7 @@ package HGNC::Solr::Doc::Search;
 
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose;
+use experimental 'switch';
 use HGNC::Exception::IncompleteParameters;
 use namespace::autoclean;
 
