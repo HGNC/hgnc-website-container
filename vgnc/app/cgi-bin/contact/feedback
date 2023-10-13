@@ -1,0 +1,39 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use Apache2::Const -compile => qw(HTTP_BAD_REQUEST OK DONE);
+use VGNC::CaptchaForm::Feedback;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $recaptcha = $req->param('gRecaptchaResponse') || '';
+my $name = $req->param('name') ? $req->param('name') : 'unknown';
+my $email = $req->param('email') || '';
+my $consent = $req->param('consent') || 'None';
+my $newsletter = $req->param('newsletter') eq 'true' ? 'yes' : 'no';
+my $feedback = $req->param('message');
+my $is_test = $req->param('test');
+
+my $form = VGNC::CaptchaForm::Feedback->new(
+  recaptcha => $recaptcha,
+  name => $name,
+  email => $email,
+  newsletter => $newsletter,
+  consent => $consent,
+  feedback => $feedback,
+  is_test => $is_test
+);
+
+if($form->errors){
+  my $errors = join "\n", @{$form->errors};
+  $r->status(400);
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, $errors);
+}
+else {
+  $r->content_type('text/plain');
+  $r->print('OK');
+}
+
+1;

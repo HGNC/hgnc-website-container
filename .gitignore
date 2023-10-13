@@ -1,3 +1,22 @@
-html
-dev
-.github/*
+# OS generated files #
+######################
+.DS_Store
+._.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode
+# My ignore files #
+###################
+vgnc/dev
+hgnc
+daemon.pid
+vgnc/node_modules
+vgnc/app/js/angularjs/config/app.templates.js
+
+# Do not ignore #
+#################
+!vgnc/app/lib/perl5/HGNC

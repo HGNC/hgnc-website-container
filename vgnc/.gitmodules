@@ -1,0 +1,4 @@
+[submodule "dist"]
+	path = dist
+	url = https://github.com/HGNC/genenames_jekyll.git
+	branch = cloud-live-vgnc

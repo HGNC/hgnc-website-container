@@ -1,0 +1,158 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Moose;
+use Apache2::RequestUtil;
+use Apache2::Request;
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use utf8;
+use open qw(:std :utf8);
+use JSON;
+use HTTP::Date;
+
+use VGNC::DB::Accessor::GeneGroup::Genes::AllGenes;
+use Google::Analytics::EventTracking;
+
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $format = $req->param('format') || 'text';
+my @attr2common_name = (
+  {
+    text_label => 'Taxon ID',
+    db_label   => 'taxonID',
+    json_label => 'taxonID'
+  },
+  {
+    text_label => 'VGNC ID',
+    db_label   => 'vgncID',
+    json_label   => 'vgncID'
+  },
+  {
+    text_label => 'Approved symbol',
+    db_label   => 'approvedSymbol',
+    json_label   => 'approvedSymbol'
+  },
+  {
+    text_label => 'Approved name',
+    db_label   => 'approvedName',
+    json_label   => 'approvedName'
+  },
+  {
+    text_label => 'Status',
+    db_label   => 'status',
+    json_label   => 'status'
+  },
+  {
+    text_label => 'Locus type',
+    db_label   => 'locusType',
+    json_label   => 'locusType'
+  },
+  {
+    text_label => 'Previous symbols',
+    db_label   => 'previousSymbols',
+    json_label   => 'previousSymbols'
+  },
+  {
+    text_label => 'Alias symbols',
+    db_label   => 'synonyms',
+    json_label   => 'aliases'
+  },
+  {
+    text_label => 'Chromosome',
+    db_label   => 'chromosome',
+    json_label   => 'chromosome'
+  },
+  {
+    text_label => 'NCBI Gene ID',
+    db_label   => 'ncbiGeneID',
+    json_label   => 'ncbiGeneID'
+  },
+  {
+    text_label => 'Ensembl gene ID',
+    db_label   => 'ensemblGeneID',
+    json_label   => 'ensemblGeneID'
+  },
+  {
+    text_label => 'Group ID',
+    db_label   => 'groupID',
+    json_label   => 'groupID'
+  },
+  {
+    text_label => 'Group name',
+    db_label   => 'groupName',
+    json_label   => 'groupName'
+  }
+);
+
+my $genes = VGNC::DB::Accessor::GeneGroup::Genes::AllGenes->new->genes;
+
+if ($format eq 'json'){
+  my @for_json;
+  while(my $gene_obj = shift @$genes){
+    my %record;
+    foreach my $attr (@attr2common_name){
+      if($gene_obj->{$attr->{db_label}}){
+        if($attr->{db_label} eq 'groupID' || $attr->{db_label} eq 'ncbiGeneID'){
+          $record{$attr->{json_label}} = int($gene_obj->{$attr->{db_label}});
+        }
+        else {
+          $record{$attr->{json_label}} = $gene_obj->{$attr->{db_label}} if $gene_obj->{$attr->{db_label}};
+        }
+        
+      }
+    }
+    push @for_json, \%record;
+  }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-135138594-1',
+    proxy => 'http://www-proxy.ebi.ac.uk:3128',
+    page_name => 'Download All Groups',
+    page_url => '/cgi-bin/genegroup/download-all',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download All Groups - JSON'
+  });
+  $ga->report;
+  my $json = JSON->new;
+  $r->content_type('application/json; charset=UTF-8');
+  $r->err_headers_out->add('Pragma' => 'no-cache');
+  $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
+  $r->err_headers_out->add('Access-control-allow-origin' => '*');
+  $r->print($json->encode(\@for_json));
+}
+else{
+  my @header;
+  foreach my $attr (@attr2common_name){
+    push @header, $attr->{text_label};
+  }
+  my $data = join "\t", @header;
+  $data .= "\n";
+  while(my $gene_obj = shift @$genes){
+    my @data_row;
+    foreach my $attr (@attr2common_name){
+      my $d = $gene_obj->{$attr->{db_label}} || '';
+      if (ref($d) eq 'ARRAY'){
+        $d = join ', ', @$d;
+      }
+      push @data_row, $d;
+    }
+    $data .= join "\t", @data_row;
+    $data .= "\n";
+  }
+  my $ga = Google::Analytics::EventTracking->new({
+    tid => 'UA-135138594-1',
+    proxy => 'http://www-proxy.ebi.ac.uk:3128',
+    page_name => 'Download All Groups',
+    page_url => '/cgi-bin/genegroup/download-all',
+    event_category => 'Download',
+    event_action => 'Get',
+    event_label => 'Download All Groups - TXT'
+  });
+  $ga->report;
+  $r->content_type('text/plain; charset=UTF-8');
+  $r->err_headers_out->add('Pragma' => 'no-cache');
+  $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
+  $r->err_headers_out->add('Access-control-allow-origin' => '*');
+  $r->print($data);
+}

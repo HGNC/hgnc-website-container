@@ -1,0 +1,9 @@
+<span class="settings-header">Filter by species </span>
+    <ul class="list-unstyled group-facets">
+      <li ng-repeat="sp in $ctrl.facets.displaySpecies track by sp.name">
+		    <a ng-click="$ctrl.add({key: 'species', value: sp.name})" ng-class="{'first-group': $first}" class="link">
+          <span ng-bind="sp.name"></span>
+          <span class="facet-count" ng-bind="sp.count"></span>
+        </a>
+      </li>
+    </ul>

@@ -1,0 +1,17 @@
+.form-group .help-block.error {
+  display: none;
+}
+ 
+.form-group.has-error .help-block.error {
+  display: block;
+}
+
+.recaptcha-error > div > div {
+  border: 1px solid #a94442;
+  border-radius: 4px;
+}
+
+input[type="checkbox"].form-control {
+  width: initial;
+  height: initial;
+}

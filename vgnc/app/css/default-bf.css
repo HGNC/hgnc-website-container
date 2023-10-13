@@ -1,0 +1,39 @@
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "node_modules/@fortawesome/fontawesome-free/css/all.css";
+
+@import "/css/jquery.cookiebar.css";
+@import "/css/genenames.css";
+@import "/css/firefox.css";
+@import "/css/github-syntax-hl.css";
+@import "/css/toc.css";
+@import "/css/responsive-media.css";
+
+#main dd {
+  margin-left: 20px;
+}
+
+@import "/css/vgnc.css";
+
+#main img {
+  width: 100%;
+}
+
+#main .paper-link {
+  font-size: 14px;
+}
+
+#main a[href^="https://"]:after,
+#main a[href^="mailto:"]:after {
+  content: "\f35d";
+  font-style: normal;
+  font-variant-caps: normal;
+  font-variant-ligatures: normal;
+  font-variant-numeric: normal;
+  font-variant-east-asian: normal;
+  font-weight: 900;
+  font-stretch: normal;
+  font-size: 10px;
+  line-height: 1;
+  font-family: "Font Awesome 5 Free";
+  padding-left: 4px;
+}

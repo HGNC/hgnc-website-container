@@ -1,0 +1,26 @@
+<div class="panel panel-primary">
+  <div class="panel-heading">
+    <a
+      role="button"
+      ng-click="ctrl.togglePanel();"
+      class="title"
+      tooltip-placement="top"
+      uib-tooltip="Toggle open/close map"
+    >
+      <i
+        class="far ng-scope fa-caret-square-up"
+        ng-class="{'fa-caret-square-up': ctrl.panelOpen, 'fa-caret-square-down': !ctrl.panelOpen}"
+      ></i>
+      Gene group hierarchy map
+      <a
+        href="/help/genegroup/#hag"
+        class="clickable"
+        ng-click="$event.preventDefault();ctrl.openHelp({event: $event, title: 'Gene group help'})"
+        ><i class="fa fa-question-circle"></i
+      ></a>
+    </a>
+  </div>
+  <div class="panel-body" ng-show="ctrl.panelOpen">
+    <div id="group-hag" data-gg-id="{[{ ctrl.group }]}"></div>
+  </div>
+</div>

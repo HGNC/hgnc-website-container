@@ -1,0 +1,35 @@
+<h2>
+  <a ng-if="ctrl.tableParams" ng-click="ctrl.toggleTable()" class="clickable toggle" href="" tooltip-placement="top" uib-tooltip="Toggle open/close table">
+    <i class="fa" ng-class="ctrl.showTable ? 'fa-caret-square-o-up' : 'fa-caret-square-o-down'" aria-hidden="true"></i>
+  </a>
+  Genes contained within the group:
+  <span ng-bind="ctrl.genes.length"></span>
+  <a ng-if="ctrl.stats" ng-click="ctrl.showStats()"  class="clickable stats" href="" tooltip-placement="top" uib-tooltip="Locus types within the current group"><i class="fa fa-pie-chart" aria-hidden="true"></i></a>
+  <a ng-click="csv.generate($event, 'group-' + ctrl.group + '.csv', ctrl.tableParams)" class="clickable csv" href="" tooltip-placement="top" uib-tooltip="Download table as comma delimited file"><i class="fa fa-download" aria-hidden="true" ng-show="ctrl.showTable"></i></a>
+</h2>
+<table ng-table="ctrl.tableParams" class="table table-bordered table-condensed" export-csv='csv' ng-show="ctrl.showTable">
+  <tr ng-repeat="row in $data" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+    <td title="'Species'" data-th="Species">
+      <img class="group-species" ng-src="{{row.img}}" ></img>
+      <p class="below-image">{[{row.species}]}</p>
+    </td>
+    <td title="'VGNC ID (gene)'" data-th="VGNC ID (gene)">
+      <a class="indent" ng-href="/data/gene-symbol-report/#!/vgnc_id/{[{row.vgncID}]}">
+     	 {[{row.vgncID}]}
+      </a>
+    </td>
+    <td title="'Approved symbol'" data-th="Approved symbol">
+      <a class="indent" ng-href="/data/gene-symbol-report/#!/vgnc_id/{[{row.vgncID}]}">
+        <span ng-bind="row.approvedSymbol" ng-class="{'sorted-by-value': row.highlight}"></span>
+      </a>
+    </td>
+    <td title="'Approved name'" data-th="Approved name">
+      <div class="indent" ng-bind="row.approvedName"></div>
+    </td>
+    <td title="'Previous symbols'" data-th="Previous symbols"><div class="indent" ng-if="row.previousSymbols"><span ng-repeat="sym in row.previousSymbols"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
+    <td title="'Aliases'" data-th="Aliases"><div class="indent" ng-if="row.synonyms"><span ng-repeat="sym in row.synonyms"><span ng-bind="sym.symbol" ng-class="{'sorted-by-value': sym.highlight}"></span><span ng-if="! $last">,<br/></span></span></div></td>
+    <td title="'Chromosome'" data-th="Chromosome">
+      <span class="indent" ng-bind="row.chromosome" ng-if="row.chromosome"></span>
+    </td>
+  </tr>
+</table>

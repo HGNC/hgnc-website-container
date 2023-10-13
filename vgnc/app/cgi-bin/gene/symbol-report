@@ -1,0 +1,43 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use bytes;
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST);
+use VGNC::DB::Accessor::Gene::ReportById;
+use VGNC::DB::Accessor::Gene::ReportBySymbol;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+$id =~ s/^VGNC:// if $id;  
+my $symbol = $req->param('symbol');
+my $report;
+my $error;
+if($id && $id =~ m/^\d+$/){
+  $report = VGNC::DB::Accessor::Gene::ReportById->new(id => $id)->report;
+}
+elsif($symbol){
+  $report = VGNC::DB::Accessor::Gene::ReportBySymbol->new(symbol => $symbol)->report;
+}
+else {
+  $error = 1;
+  $r->status(400);
+  $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, "Neither correctly formatted 'id' nor a 'symbol' parameter was provided");
+}
+
+unless ($error){
+  if($report){
+    my $json = JSON->new;
+    $json = $json->convert_blessed(1);
+    my $json_text = $json->encode($report);
+    $r->content_type('application/json; charset=UTF-8');
+    $r->print($json_text);
+  }
+  else{
+    $r->status(204);
+    $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  }
+}

@@ -1,0 +1,89 @@
+<div class="search-result" ng-repeat="doc in $ctrl.documents" ng-switch on="doc.type">
+	<div ng-switch-when="gene">
+  	<div class="res-image">
+			<img class="res-species" ng-src={[{doc.image}]} />
+		</div>
+		<div class="res-content">       
+  		<a ng-href="{[{ doc.url }]}">
+    		<span class="title"><strong ng-bind="doc.gene_symbol"></strong>: <span ng-bind="doc.gene_name"></span></span>
+				<div class="search-info">
+					<div class="type">
+	        	<span class="label label-gene" ng-bind="doc.display[0].value"></span>
+					</div>
+					<div class="hgnc-id">
+						<span ng-bind="doc.display[1].label" class="key"></span>
+						<span ng-bind="doc.display[1].value" class="value"></span>
+					</div>
+					<div class="locus-type">
+						<span ng-bind="doc.display[2].label" class="key"></span>
+						<span ng-bind="doc.display[2].value" class="value"></span>
+					</div>
+					<div class="species">
+						<span ng-bind="doc.display[3].label" class="key"></span>
+						<span ng-bind="doc.display[3].value" class="value"></span>
+					</div>
+				</div>
+				<div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
+					<span class="key">Matches</span>
+					<table class="match_table">
+						<tr ng-repeat="(field, highlights) in doc.display[doc.display.length-1].value">
+							<th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+							<td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+						</tr>
+					</table>
+				</div>
+			</a>
+		</div>
+	</div>
+	<div ng-switch-when="group">
+  	<div class="res-image">
+			<img class="res-species" src="/img/other/family.png" />
+		</div>
+		<div class="res-content"> 
+			<a ng-href="{[{ doc.url }]}">
+				<span class="title"><strong ng-bind="doc.title"></strong></span>
+				<div class="search-info">
+					<div class="type">
+						<span class="label label-group" ng-bind="doc.display[0].value"></span>
+					</div>
+					<div class="hgnc-group-id">
+						<span ng-bind="doc.display[1].label" class="key"></span>
+						<span ng-bind="doc.display[1].value" class="value"></span>
+					</div>
+					<div class="root" ng-if="doc.display[2].label === 'Root symbol'">
+						<span ng-bind="doc.display[2].label" class="key"></span>
+						<span ng-bind="doc.display[2].value" class="value"></span>
+					</div>
+				</div>
+				<div class="search-matches" ng-if="doc.display[doc.display.length-1].label === 'Matches'">
+					<span class="key">Matches</span>
+					<table class="match_table">
+						<tr ng-repeat="(field, highlights) in doc.display[doc.display.length-1].value">
+							<th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+							<td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+						</tr>
+					</table>
+				</div>
+			</a>
+		</div>
+	</div>
+		<a ng-href="{[{ doc.url }]}" ng-switch-default>
+    	<span class="title"><strong ng-bind="doc.title"></strong></span>
+    	<dl>
+      	<dt ng-repeat-start="i in doc.display" ng-class="{'matches-label':$last, 'type-key': i.label === 'Page type'}" ng-bind="i.label"></dt>
+      	<dd ng-repeat-end ng-class="{'matches-container':$last, 'penultimate-value': $index == 1}">
+        	<span ng-if="i.label != 'Matches'" 
+          	ng-bind="i.value"
+          	ng-class="{'label': i.label == 'Page type', 'label-group': i.value == 'Group', 'label-default': i.value == 'Other'}">
+        	</span>
+        	<table class="match_table" ng-if="i.label == 'Matches'">
+          	<tr ng-repeat="(field, highlights) in i.value">
+            	<th class="match_thead" rowspan="{[{ highlights.length }]}" class="match_key" ng-bind="field"></th>
+            	<td class="match_td" ng-repeat="highlight in highlights" ng-bind-html="highlight | toTrustedHTML"></td>
+          	</tr>
+        	</table>
+      	</dd>
+    	</dl>
+		</a>
+	</div>
+</div>

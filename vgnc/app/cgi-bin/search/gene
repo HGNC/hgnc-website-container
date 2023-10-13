@@ -1,0 +1,40 @@
+#!/usr/bin/env perl
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use JSON qw( decode_json encode_json );
+use VGNC::REST::Accessor::Solr::SearchGene;
+
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $query = $req->param('query') || '';
+$query =~ s/"/%22/g;
+my $start = $req->param('start') || 0;
+my $rows = $req->param('rows') || 10;
+my $filters;
+if($req->param('filter')){
+  $filters = [];
+  my @filters = $req->param('filter');
+  foreach my $filter (@filters){
+    $filter =~ s/"/%22/g;
+    my ($facet_key, $facet_value) = split m/:/, $filter;
+    push @$filters, {
+      key   => $facet_key,
+      value => $facet_value
+    };
+  }
+}
+
+my $search = VGNC::REST::Accessor::Solr::SearchGene->new(
+  query       => $query,
+  start       => $start,
+  rows        => $rows,
+  filters     => $filters
+);
+
+my $json = JSON->new;
+$json = $json->convert_blessed(1);
+my $json_text = $json->encode($search);
+$r->content_type('application/json; charset=UTF-8');
+$r->print($json_text);

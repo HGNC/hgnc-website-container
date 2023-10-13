@@ -1,0 +1,39 @@
+#!/usr/bin/env perl
+
+use Apache2::RequestUtil;
+use Apache2::Request;
+use HTTP::Date;
+use utf8;
+use open qw(:std :utf8);
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST HTTP_INTERNAL_SERVER_ERROR);
+use JSON qw( decode_json encode_json );
+use VGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups;
+
+my $r = Apache2::RequestUtil->request;
+my $req = Apache2::Request->new($r);
+my $id = $req->param('id');
+eval {
+  my $accessor = VGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups->new(id => $id);
+  if($accessor->genes){
+    my $json = JSON->new;
+    my $json_text = $json->encode($accessor->genes);
+    $r->content_type('application/json; charset=UTF-8');
+    $r->print($json_text);
+  }
+  else{
+    $r->status(204);
+    $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+    return Apache2::Const::DONE;
+  }
+};
+if($@){
+  if($@ =~ m/^Attribute \(id\) does not pass the type constraint/){
+    $r->status(400);
+    $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, 'Parameter "id" is either not defined or is not an int!');
+    return Apache2::Const::DONE;
+  }
+  else {
+    $r->status(500);
+    return Apache2::Const::DONE;
+  }
+}

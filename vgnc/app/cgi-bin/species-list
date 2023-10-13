@@ -1,0 +1,26 @@
+#!/usr/bin/env perl
+
+use Modern::Perl '2010';
+use Apache2::RequestUtil;
+use Apache2::Request;
+use utf8;
+use JSON qw( decode_json encode_json );
+use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
+use bytes;
+use VGNC::DB::Accessor::Species::SpeciesList;
+
+
+my $r   = Apache2::RequestUtil->request;
+my $list = VGNC::DB::Accessor::Species::SpeciesList->new;
+
+if ($list->species) { 
+  $r->content_type('application/json; charset=UTF-8');
+  my $json = JSON->new;
+  my $json_text = $json->encode($list->species);
+  $r->print($json_text);
+}
+else { 
+  $r->status(204);
+  $r->custom_response(Apache2::Const::HTTP_NO_CONTENT, 'No results found');
+  return Apache2::Const::DONE;
+}  

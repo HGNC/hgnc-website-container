@@ -1,0 +1,112 @@
+package VGNC::DB::Accessor::Homologs::VgncHomologsByVgncId;
+
+use Modern::Perl '2010';
+use Moose;
+use VGNC::DB::Accessor::Result::Homolog::Vgnc;
+use namespace::autoclean;
+
+has homologs => (
+  is => 'ro',
+  isa => 'Maybe[ArrayRef[VGNC::DB::Accessor::Result::Homolog::Vgnc]]',
+);
+
+has vgnc_id => (
+  is => 'ro',
+  isa => 'Str',
+  required => 1,
+);
+
+with 'VGNC::DB::Accessor';
+
+sub BUILD {
+	my $self = shift;
+	my $schema = $self->db_connection->schema;
+	my (@homologs, $hgnc);
+	
+	my $gene = $schema->resultset('Gene')->search({
+  	assigned_id => $self->vgnc_id,
+	},{ 
+		prefetch => [ 'gene_ortholog']
+	})->first;
+  
+	my @hgnc =('hgnc_gene', 'hgnc_ortholog'); 
+	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => { "-in" => \@hgnc} }, {prefetch => 'external_db'});
+	if (scalar @hgnc_xrefs > 0){ 
+	  $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $hgnc_xrefs[0]->xref })->single;
+	}
+	
+  if (!$hgnc){
+    if ( $gene->gene_ortholog ) {
+		  $hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
+    }
+    else {
+		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
+	  } 
+  }
+
+	my @genes; 
+	if ($hgnc ) { 
+ 	  my $hgnc_id = $hgnc->hgnc_id;
+    my @genes1 = $schema->resultset('Gene')->search({
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
+      assigned_symbol => $gene->assigned_symbol,
+      assigned_id => { '!=' => $gene->assigned_id }
+    },{
+      prefetch => ['gene_status', { 'gene_species' => 'species'}]
+    })->all;
+    
+    my @genes2 = $schema->resultset('Gene')->search({
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
+      'gene_ortholog.db_id_a' => $hgnc_id,
+       assigned_symbol=> { '!=' => $gene->assigned_symbol }
+    },{
+      prefetch => [ 
+      'gene_status',
+      'gene_ortholog',
+      { 'gene_species' => 'species'}
+      ]
+    })->all;
+    
+    my @genes3 = $schema->resultset('Gene')->search({
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
+      'xref.xref' => $hgnc_id,
+      'external_db.db_name' => 'hgnc_ortholog',
+      assigned_symbol=> { '!=' => $gene->assigned_symbol }
+    },{
+      prefetch => [
+        'gene_status',
+        {'xrefs' => { 'xref' => 'external_db'}},
+        { 'gene_species' => 'species'}
+      ]
+    })->all;
+        
+    @genes = (@genes1, @genes2, @genes3);    
+	} else {
+		@genes = $schema->resultset('Gene')->search({
+			assigned_id => { '!=' => $gene->assigned_id },
+			'assigned_symbol' => $gene->assigned_symbol,
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']} 
+		},{
+       prefetch => ['gene_status']
+    });
+	}
+
+  foreach my $gene (@genes){
+    my $sp = $gene->gene_species->species;
+		my $latin_species = $sp->ensembl_species_name;
+		$latin_species =~s/_/ /g;	
+ 	 	my $species = $sp->display_name;
+    my $species_latin =   "(" . ucfirst $latin_species . ")";
+    push @homologs, VGNC::DB::Accessor::Result::Homolog::Vgnc->new(
+      vgnc_id => $gene->assigned_id,
+      hgnc_id => $self->vgnc_id,
+      symbol  => $gene->assigned_symbol,
+      species => $species,
+      speciesLatin => $species_latin
+    );
+  }
+	
+  $self->{homologs} = \@homologs if scalar @homologs;
+}
+
+__PACKAGE__->meta->make_immutable;

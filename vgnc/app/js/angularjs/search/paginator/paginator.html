@@ -1,0 +1,25 @@
+<span class="result_count">
+  Items: <span ng-bind="$ctrl.pageData.start_row"></span> to <span ng-bind="$ctrl.pageData.rows_in_page"></span> of <span ng-bind="$ctrl.pageData.num_found"></span>
+</span>
+<span ng-if="$ctrl.pageData.total_pages != 1" class="paginator">
+  <a ng-if="$ctrl.pageData.previous_page" class="paginate_button btn-default btn" ng-href="{[{ $ctrl.pageData.url }]}?query={[{ $ctrl.pageData.query }]}{[{ $ctrl.pageData.filter }]}&start=0&rows={[{ $ctrl.pageData.rows }]}">
+    <i class="fa fa-caret-left fa-lg"></i><i class="fa fa-caret-left fa-lg"></i>
+    First
+  </a>
+  <a ng-if="$ctrl.pageData.previous_page" class="paginate_button btn-default btn" ng-href="{[{ $ctrl.pageData.url }]}?query={[{ $ctrl.pageData.query }]}{[{ $ctrl.pageData.filter }]}&start={[{ $ctrl.pageData.start_row - 1 - $ctrl.pageData.rows }]}&rows={[{ $ctrl.pageData.rows }]}">
+    <i class="fa fa-caret-left fa-lg"></i>
+    Prev
+  </a>
+  Page
+  <input class="pagenum" type="text" size="3" ng-model="$ctrl.pageData.page" ng-keypress="$ctrl.skipToPage($event)"/>
+  of
+  <b ng-bind="$ctrl.pageData.total_pages"></b>
+  <a ng-if="$ctrl.pageData.page !== $ctrl.pageData.total_pages" class="paginate_button btn-default btn" ng-href="{[{ $ctrl.pageData.url }]}?query={[{ $ctrl.pageData.query }]}{[{ $ctrl.pageData.filter }]}&start={[{ $ctrl.pageData.rows_in_page }]}&rows={[{ $ctrl.pageData.rows }]}">
+    Next
+    <i class="fa fa-caret-right fa-lg"></i>
+  </a>
+  <a ng-if="$ctrl.pageData.page !== $ctrl.pageData.total_pages" class="paginate_button btn-default btn" ng-href="{[{ $ctrl.pageData.url }]}?query={[{ $ctrl.pageData.query }]}{[{ $ctrl.pageData.filter }]}&start={[{ ($ctrl.pageData.total_pages - 1) * $ctrl.pageData.rows }]}&rows={[{ $ctrl.pageData.rows }]}">
+    Last
+    <i class="fa fa-caret-right fa-lg"></i><i class="fa fa-caret-right fa-lg"></i>
+  </a>
+</span>

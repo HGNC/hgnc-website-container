@@ -1,0 +1,33 @@
+i<div id="main" class="container" ng-cloak>
+  <h1 class="title">Gene group index</h1>
+  <p>
+    We strongly encourage naming families and groups of genes related by sequence and/or function using a "root" symbol. This is an efficient and informative way to name related genes, and already works well for a number of established gene families and groups. The gene groups index below is ordered alphabetically according to group name, with root symbol shown in a separate column. The index can be filtered by either group name or root symbol by typing in the box at the top of either column. Where applicable the group pages include a curated display of hierarchical relationships between groups and allow users to browse easily through each hierarchy. Many group pages contain a description of the group, often sourced from Wikipedia or UniProt, and where they share a particular protein domain we show a graphical display of the domain structure sourced from Pfam via UniProt ID. Each gene group page has a download link at the bottom of the page that generates a text file with all gene symbols and extra data fields such as “Approved Name” and “VGNC ID”.
+  </p>
+  <p>
+    Proposals for new gene nomenclature schemes should be sent to: <a href="mailto:vgnc@genenames.org">vgnc@genenames.org</a>.
+  </p>
+  <p style="font-weight:bold">
+    Please note these data are being manually curated and hence may not be complete.
+  <p>
+  <div class="alert alert-danger" role="alert" ng-if="vm.message" ng-bind="vm.message"></div>
+  <div class="panel panel-primary" ng-cloak>
+    <div class="panel-heading">Gene groups <span class='pull-right'>Total: {[{vm.tableParams.total()}]}</span></div>
+    <div class="panel-body">
+      <table ng-table="vm.tableParams" class="table" show-filter="true">
+        <tr ng-repeat="row in $data | orderBy : groupName" vstore="outerOdd=$odd" ng-class="{stripe: $odd}">
+          
+          <td title="'Group'" data-th="Group" filter="{ groupName: 'genegroup/filters/group.html' }">
+            <a ng-href="/data/genegroup/#!/group/{[{row.groupID}]}">{[{ row.groupName }]}</a>
+          </td>
+          <!-- filter="{ advisors: 'text'}" sortable="'advisors'" -->
+          <td title="'Root symbol'" data-th="Root symbol" filter="{ rootSymbol: 'genegroup/filters/root-symbol.html'}" ng-bind="row.rootSymbol"></td>
+        </tr>
+        
+      </table>
+    </div>
+  </div>
+   
+  <div id="spinner-container" ng-show="vm.spin">
+    <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+@import "/css/genenames.css";
+
+.navbar-genenames {
+	background-color: #41924b;
+}
+
+.navbar-genenames .navbar-nav>li {
+  border-left: 1px solid #7ab281;
+}
+
+.navbar-genenames .navbar-form .search button {
+  color: #41924b;
+}
+
+.navbar-genenames .navbar-form .styled-select select {
+	color: #41924b;
+  background: transparent url(/img/icon/vgnc-select-arrow.svg) 95% 50% no-repeat;
+  background-size: 8px;
+}
+
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:hover,
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:focus {
+  background-color: #41924b;
+}
+
+.navbar-genenames .navbar-nav>li>a {
+  border-left: 1px solid #2d6634;
+}
+
+.navbar-genenames .navbar-nav>li>a:hover,
+.navbar-genenames .navbar-nav>li.open>a,
+.navbar-genenames .navbar-nav>li.open>a:focus,
+.navbar-genenames .navbar-nav>li.open>a:hover,
+.navbar-genenames .navbar-nav>li>a:focus
+ {
+  border-bottom: 2px solid #7ab281;
+	background-color: #2d6634;
+}
+
+.navbar-genenames .navbar-nav>li.request>a:hover {
+  border-bottom: 2px solid #2d6634;
+}
+
+header {
+  border-bottom: 1px solid #2d6634;
+}
+
+header > .navbar {
+  border-bottom: 1px solid #2d6634;
+}
+
+.page h1 {
+  color: #41924b;
+}
+
+.page h2 {
+  color: #41924b;
+}
+
+.panel-primary {
+  border-color: #41924b;
+}
+
+.panel-primary > .panel-heading {
+  background-color: #41924b;
+  border-color: #41924b;
+}
+
+figure {
+  border: 1px solid #41924b;
+}
+
+.search-bar .query-group {
+  border: 1px solid #ccc;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+@media (min-width: 992px) {
+  .footer-logo-block {
+    width: 100%;
+    text-align: center;
+  }
+  .footerlogoshref img {
+    margin-right: 48px;
+  }
+  
+  .footerlogoshref.wt img {
+    margin-right: 48px;
+  }
+
+  .footerlogoshref.hgnc img {
+    margin-right: 10px;
+  }
+}

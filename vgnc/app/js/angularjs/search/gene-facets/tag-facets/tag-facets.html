@@ -1,0 +1,15 @@
+<div ng-if="$ctrl.facets.tag_set.length >= 1">
+  <span class="settings-header">Filter by symbol report tag</span>
+  <ul class="list-unstyled tag-facets">
+    <li ng-repeat="tag in $ctrl.facets.tag_set">
+      <a
+        ng-click="$ctrl.add({key: 'symbol_report_tag', value: tag.name})"
+        ng-class="{'first-group': $first}"
+        class="link"
+      >
+        <span ng-bind="tag.name"></span>
+        <span class="facet-count" ng-bind="tag.count"></span>
+      </a>
+    </li>
+  </ul>
+</div>
