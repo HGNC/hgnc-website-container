@@ -76,8 +76,7 @@ apt-get install -y libpng-dev
 npm install -g gulp-cli gulp
 npm install -g karma-cli
 
-## Install perl modules
-apt-get install -y libthrowable-perl
+## Install perl modules for testing
 apt-get install -y libtest-www-mechanize-perl
 apt-get install -y libdbd-mock-perl
 apt-get install -y libtest-mockobject-perl
