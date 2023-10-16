@@ -31,6 +31,16 @@ apt-get install -y libemail-valid-perl
 apt-get install -y libencoding-fixlatin-perl
 apt-get install -y libfurl-perl
 apt-get install -y libapache-dbi-perl
+apt-get install -y libthrowable-perl
+## VGNC
+apt-get install -y libwww-perl
+apt-get install -y liblwp-protocol-https-perl
+apt-get install -y libmailtools-perl
+apt-get install -y libparams-validationcompiler-perl
+apt-get install -y libdbix-class-perl
+apt-get install -y libdatetime-format-builder-perl
+apt-get install -y libdbix-class-timestamp-perl
+
 cpanm install Number::Convert::Roman
 cpanm install Time::HiRes
 cpanm -n Module::Spy
@@ -51,4 +61,7 @@ echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/vgnc
 rm -rf .git
 cd /var/www
-rm -rf .git .gitignore .gitmodules
+
+find . -name ".git*" -type f -exec rm -rf {} \;
+rm -f README.md
+rm -f  build.sh
