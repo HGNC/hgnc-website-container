@@ -14,6 +14,9 @@
     {% include gtag-body-noscript.html %} {% include ie-warning.html %}
     <div class="page symbol-report">
       {% include bootstrap-masthead.html %}
+      <div id="spinner-container" ng-show="vm.spin">
+        <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+      </div>
       <div id="main" class="container">
         <h1 class="title">Feedback</h1>
         <p>
@@ -42,7 +45,7 @@
           >
         </p> -->
         <hr />
-        <form name="feedbackForm" class="form feedback-form" novalidate>
+        <form target="_blank" name="feedbackForm" class="form feedback-form" novalidate>
           <div class="form-group">
             <label for="name-field" class="control-label">Name</label>
             <input
@@ -80,7 +83,7 @@
           <div class="form-group">
             <div class="checkbox">
               <label>
-                <input type="checkbox" ng-model="vm.newsletter" /> Receive
+                <input name="Newsletter" type="checkbox" ng-model="vm.newsletter" /> Receive
                 newsletter
               </label>
             </div>
@@ -88,7 +91,7 @@
           <div class="form-group">
             <div class="checkbox">
               <label>
-                <input type="checkbox" ng-model="vm.changes" /> Receive
+                <input name="Symbol_changes" type="checkbox" ng-model="vm.changes" /> Receive
                 symbol changes notification email
               </label>
             </div>
