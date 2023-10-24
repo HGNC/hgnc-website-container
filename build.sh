@@ -15,6 +15,11 @@ apt-get install -y libapreq2-dev
 apt-get install -y xvfb
 apt-get install -y curl git tree
 
+# Email
+apt-get install -y libsasl2-modules
+apt-get install -y postfix
+apt-get install -y mailutils
+
 # Add perl base modules
 curl -L https://cpanmin.us | perl - App::cpanminus
 apt-get install -y libmodern-perl-perl
@@ -45,8 +50,12 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 
-# build hgnc
 
+# Set up postfix
+hostname --fqdn > /etc/mailname
+mv /var/www/main.cf /etc/postfix/main.cf
+
+# build hgnc
 echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
 echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/hgnc
