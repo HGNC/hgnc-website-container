@@ -14,6 +14,10 @@ start() {
     fi
     PID=$$
     echo $PID > daemon.pid
+    echo "Starting postfix"
+    postfix start
+    /etc/init.d/postfix reload
+    echo "Postfix is running"
     echo "Starting daemon with pid $PID"
     apache2ctl start
     echo "Apache started"
@@ -22,6 +26,7 @@ start() {
 
 stop() {
     apache2ctl stop
+    postfix stop
     kill $(cat daemon.pid)
 }
 
