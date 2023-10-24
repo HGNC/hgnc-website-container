@@ -32,4 +32,6 @@ COPY ./run.sh /tmp/run.sh
 RUN chmod +x /tmp/run.sh
 RUN /tmp/build.sh
 RUN rm /tmp/build.sh
+COPY main.cf /etc/postfix/main.cf
+RUN hostname --fqdn > /etc/mailname
 ENTRYPOINT [ "/tmp/run.sh", "start" ]

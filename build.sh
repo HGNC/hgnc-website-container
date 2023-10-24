@@ -15,6 +15,11 @@ apt-get install -y libapreq2-dev
 apt-get install -y xvfb
 apt-get install -y curl git tree
 
+# Email
+apt-get install -y libsasl2-modules
+apt-get install -y postfix
+apt-get install -y mailutils
+
 # Add perl base modules
 curl -L https://cpanmin.us | perl - App::cpanminus
 apt-get install -y libmodern-perl-perl
