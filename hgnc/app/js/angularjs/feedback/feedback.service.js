@@ -1,24 +1,20 @@
 export default class Feedback {
   
-  constructor($q, $httpParamSerializerJQLike, $http, $exceptionHandler){
+  constructor($q, $http){
     'ngInject';
 
     this._$q = $q;
-    this._$httpParamSerializerJQLike = $httpParamSerializerJQLike
     this._$http = $http;
-    this._$exceptionHandler = $exceptionHandler;
   }
 
   submit(params){
-    const url = '/cgi-bin/contact/feedback';
+    const url = 'https://formsubmit.co/ajax/b4b439ca8818831518d5df0a9ec7d49d';
     
     return this._$http({
       url: url,
       method: 'POST',
-      data: this._$httpParamSerializerJQLike(params),
-      headers : {
-       'Content-Type': 'application/x-www-form-urlencoded'
-      },
+      dataType: 'json',
+      data: params,
     }).then((res) => res.data).catch((err) => this._$q.reject(err));
   }
 }
