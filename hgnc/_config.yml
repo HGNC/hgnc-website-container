@@ -7,7 +7,7 @@ name: ext_jekyll
 description: HGNC external site
 author:
   name: Kristian Gray
-  email: kris@ebi.ac.uk
+  email: kag56@cam.ac.uk
 
 # Grunt handles images and assets.
 exclude: ['img', 'css', 'js', 'fonts', 'cgi-bin', 'cpan', 'lib', 'partial',
