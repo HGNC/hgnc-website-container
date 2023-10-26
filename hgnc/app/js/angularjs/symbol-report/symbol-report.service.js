@@ -15,8 +15,13 @@ export default class SymbolReport {
     }
     const url = `/cgi-bin/gene/symbol-report?${param}`;
     return this._$http.get(url)
-      .then((response) => response)
-      .catch((error) => this._$q.reject(error));
+      .then((response) => {
+        return response;
+      })
+      .catch((error) => {
+        console.error("service error", error);
+        return this._$q.reject(error);
+      });
   }
 
   getParam() {

@@ -461,4 +461,46 @@ div.app-name p {
   color: #c00;
 }
 
+.error-container {
+  position: relative;
+  text-align: center;
+  color: white;
+  margin-top: 10px;
+}
+
+.error-message {
+position: absolute;
+top: 13%;
+left: 61%;
+transform: translate(-8%, 7%);
+font-size: 0.7em;
+font-weight: bold;
+}
+
+.error-message a {
+color: #fab800;
+}
+
+@media (min-width: 500px) {
+.error-message {
+  font-size: 1em;
+}
+}
+
+@media (min-width: 768px) {
+.error-message {
+  top: 55%;
+  left: 62%;
+  transform: translate(-5%, 10%);
+}
+}
+
+@media (min-width: 1024px) {
+.error-message {
+  top: 54%;
+  left: 62%;
+  transform: translate(-5%, 10%);
+  font-size: 1.5em;
+}
+}
 /* reduce space - STOP */

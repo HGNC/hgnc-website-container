@@ -16,6 +16,7 @@ export default class SReportCtrl {
     this.listOpen = {
       "MANE Select": 1
     };
+    this.notFound = false;
     this.$onInit = () => this.setReport();
 
     (function ($) {
@@ -55,9 +56,14 @@ export default class SReportCtrl {
     if (this.response) {
       this.spin = false;
       this.data = this.response.data;
-      if (!this.data) {
-        throw "No results found!";
+      
+      if (this.response.status === 204) {
+        this.notFound = true;
+        return;
       }
+      // if (!this.data) {
+      //   throw "No results found!";
+      // }
       this.headTitle =
         this.data.symbol +
         " gene symbol report | HUGO Gene Nomenclature Committee";
