@@ -22,6 +22,7 @@ apt-get install -y mailutils
 
 # Add perl base modules
 curl -L https://cpanmin.us | perl - App::cpanminus
+apt-get install -y libapache2-reload-perl
 apt-get install -y libmodern-perl-perl
 apt-get install -y libapache2-request-perl
 apt-get install -y libtest-lwp-useragent-perl
@@ -62,3 +63,5 @@ cd /var/www/hgnc
 rm -rf .git
 cd /var/www
 rm -rf .git .gitignore .gitmodules
+
+chmod g+w /var/run/apache2/socks
