@@ -1,6 +1,6 @@
 #!/usr/bin/env perl
 
-use lib qw(/var/www/hgnc-live/lib/perl5);
+use lib qw(/var/www/hgnc/dev/lib/perl5);
 
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
