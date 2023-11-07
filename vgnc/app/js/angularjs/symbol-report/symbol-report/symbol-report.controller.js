@@ -14,6 +14,7 @@ export default class SReportCtrl {
     this.hgncID = 0;
     this.errorMessage = undefined;
     this.listOpen = {};
+    this.notFound = false;
     this.$onInit = () => this.setReport();
 
     (function ($) {
@@ -54,8 +55,9 @@ export default class SReportCtrl {
       this.spin = false;
       this.data = this.response.data;
 
-      if (!this.data) {
-        throw "No results found!";
+      if (this.response.status === 204) {
+        this.notFound = true;
+        return;
       }
       this.headTitle =
         this.data.symbol +

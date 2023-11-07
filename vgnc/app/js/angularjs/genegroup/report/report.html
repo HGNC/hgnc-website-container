@@ -257,12 +257,11 @@
     </div>
   </div>
 
-  <div
-    class="gg-report alert alert-danger"
-    role="alert"
-    ng-if="! vm.group.groupID"
-  >
-    Gene group not found!
+  <div class="error-container" ng-show="vm.notFound">
+    <img src="/img/errors/not-found.png" alt="Not found" style="height: auto; width:100%">
+    <div class="error-message">
+      <p>Our G-nome assistant hasn't been able to find this group report. Please check the URL or use our <a href="/tools/search/">search</a> to find what you are looking for.</p>
+    </div>
   </div>
 
   <div id="spinner-container" ng-show="vm.spin">

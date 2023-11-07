@@ -5,6 +5,7 @@ class ReportCtrl {
     this._$window = $window;
     this._$exceptionHandler = $exceptionHandler;
     this._HelpModal = HelpModal;
+    this.notFound = false;
     this.$onInit = () => this.setGroup();
   }
 
@@ -24,6 +25,7 @@ class ReportCtrl {
             `Unknown error. status = ${this.response.status}`
           );
         } else {
+          this.notFound = true;
           this.groupMessage = "Group not found";
         }
       } else {
