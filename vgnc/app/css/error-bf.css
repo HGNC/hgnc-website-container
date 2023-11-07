@@ -9,6 +9,8 @@
 @import "/css/toc.css";
 @import "/css/responsive-media.css";
 
+@import "/css/vgnc.css";
+
 em.fa.fa-star {
   color: #fab700;
 }
