@@ -8,8 +8,6 @@
 @import "/css/github-syntax-hl.css";
 @import "/css/toc.css";
 @import "/css/responsive-media.css";
-@import "/css/pretty-xml.css";
-@import "/css/pretty-json.css";
 
 em.fa.fa-star {
   color: #fab700;
