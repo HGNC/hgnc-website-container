@@ -23,7 +23,7 @@ window.addEventListener("load", function(){
     },
     "content": {
       "href": "/about/privacy/",
-      "tcsURL": "https://www.ebi.ac.uk/about/terms-of-use"
+      "tcsURL": "/about/license/"
     },
     "palette": {
       "popup": {
