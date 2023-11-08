@@ -74,7 +74,7 @@ sub BUILD {
     my $subject = sprintf 'VGNC feedback from %s', $self->email;
     #warn "sending email";
     HGNC::Mailer->new(
-      to      => 'nome@ebi.ac.uk',
+      to      => 'hgnc@genenames.org',
       from    => $self->email,
       subject => $subject,
       message => $message
