@@ -12,21 +12,25 @@ export default  class FeedbackCtrl {
     this.consent    = false;
     this.newsletter = false;
     this.captchaError = false;
+    this.spin = false;
   }
 
   send(){
     this._$scope.$broadcast('show-errors-check-validity');
     if (this._$scope.feedbackForm.$valid && this._$scope.gRecaptchaResponse) {
       let consent = this.consent ? '10-Mar-2021' : 'None';
+      this.spin = true;
       this._Feedback.submit({
         name:               this.name,
         email:              this.email,
         message:            this.message,
         newsletter:         this.newsletter,
         consent:            consent,
+        _subject:           'VGNC Feedback',
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
+        this.spin = false;
         if (! this.data){
           this.failModal('Unknown error. No status returned');
         } else {
@@ -34,6 +38,7 @@ export default  class FeedbackCtrl {
           this.resetForm();
         }
       }).catch((error) => {
+        this.spin = false;
         this._$exceptionHandler(error);
         console.log(error);
         this.failModal(`${error.statusText}: ${error.data}`);

@@ -10,6 +10,9 @@
     {% include gtag-body-noscript.html %} {% include ie-warning.html %}
     <div class="page symbol-report">
       {% include bootstrap-masthead.html %}
+      <div id="spinner-container" ng-show="vm.spin">
+        <span us-spinner="{radius:30, width:8, length: 16, color:'#FFF'}"></span>
+      </div>
       <div id="main" class="container">
         <h1 class="title">Feedback</h1>
 				 <p>The VGNC always welcome users' feedback to help us improve the services we provide. If you have any comments or suggestions please let us know using the form below. If you choose to leave the name field blank your comments will be regarded as being anonymous. Please state clearly if you would like to receive a reply, and if so include a valid email address.</p>

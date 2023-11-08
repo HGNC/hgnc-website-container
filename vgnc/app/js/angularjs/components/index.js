@@ -1,8 +1,8 @@
 import angular from 'angular';
 import 'angular-ui-bootstrap';
+import 'angular-spinner';
 
-
-const requires = ['ui.bootstrap'];
+const requires = ['ui.bootstrap', 'angularSpinner'];
 let compMod = angular.module('vgnc.components', requires);
 
 import SearchBar from './search-bar/search-bar.component';
