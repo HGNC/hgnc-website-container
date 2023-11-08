@@ -1,7 +1,7 @@
 ---
 layout: privacy
 title: Privacy notice
-description: HUGO Gene Nomenclature Committee (HGNC) privacy notice explaining what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
+description: HUGO Gene Nomenclature Committee (HGNC) privacy notice explaining what personal data is collected by the specific service you are requesting, for what purposes, how it is processed, and how we keep it secure.
 date: 2018-05-23
 mod_date: Wednesday, October 25, 2023
 author: Kristian Gray
@@ -9,7 +9,7 @@ editor: Kristian Gray
 published: true
 ---
 
-This Privacy notice explains what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
+This Privacy notice explains what personal data is collected by the specific service you are requesting, for what purposes, how it is processed, and how we keep it secure.
 
 ## Who controls your personal data and how to contact us?
 
@@ -28,7 +28,7 @@ CB2 0PT
 
 ## What is our lawful basis for processing your personal data?
 
-Processing your personal data is necessary for our legitimate interest of allowing the day-to-day management, operation and functioning of EMBL.
+Processing your personal data is necessary for our legitimate interest of allowing the day-to-day management, operation and functioning of the HGNC.
 
 ## What personal data do we collect? How do we use this personal data?
 
@@ -79,7 +79,7 @@ You have the right to:
 2. Request at reasonable intervals and without excessive delay or expense, information about the personal data processed about you. Under your request we will inform you in writing about, for example, the origin of the personal data or the preservation period.
 3. Request information to understand data processing activities when the results of these activities are applied to you.
 4. Object at any time to the processing of your personal data unless we can demonstrate that we have legitimate reasons to process your personal data.
-5. Request free of charge and without excessive delay rectification or erasure of your personal data if we have not been processing it respecting the EMBL Internal Policy for Data Protection.
+5. Request free of charge and without excessive delay rectification or erasure of your personal data if we have not been processing it respecting the Internal Policy for Data Protection.
 
 It must be clarified that rights 4 and 5 are only available whenever the processing of your personal data is not necessary to:
 

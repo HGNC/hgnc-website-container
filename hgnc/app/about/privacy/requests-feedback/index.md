@@ -10,7 +10,7 @@ editor: Kristian Gray
 published: true
 ---
 
-This Privacy notice explains what personal data is collected by the specific EMBL-EBI service you are requesting, for what purposes, how it is processed, and how we keep it secure.
+This Privacy notice explains what personal data is collected by the specific service you are requesting, for what purposes, how it is processed, and how we keep it secure.
 
 ## Who controls your personal data and how to contact us?
 
@@ -63,7 +63,7 @@ You have the right to:
 - Request at reasonable intervals and without excessive delay or expense, information about the personal data processed about you. Under your request we will inform you in writing about, for example, the origin of the personal data or the preservation period.
 - Request information to understand data processing activities when the results of these activities are applied to you.
 - Object at any time to the processing of your personal data unless we can demonstrate that we have legitimate reasons to process your personal data.
-- Request free of charge and without excessive delay rectification or erasure of your personal data if we have not been processing it respecting the EMBL Internal Policy for Data Protection.
+- Request free of charge and without excessive delay rectification or erasure of your personal data if we have not been processing it respecting the Internal Policy for Data Protection.
 
 It must be clarified that rights 4 and 5 are only available whenever the processing of your personal data is not necessary to:
 - Comply with a legal obligation.
