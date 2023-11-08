@@ -71,7 +71,7 @@ We will anonymise our web logs by removing the recorded IP address after 30 days
 
 We will retain relevant security logs for 90 days.
 
-## 7. Your rights regarding your personal data
+## Your rights regarding your personal data
 
 You have the right to:
 
