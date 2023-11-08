@@ -50,6 +50,7 @@ class RequestSymbolCtrl {
         protSeq:     this.protSeq,
         comments:    this.comments,
         consent:     consent,
+        _subject:    'HGNC Gene Symbol Request',
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;

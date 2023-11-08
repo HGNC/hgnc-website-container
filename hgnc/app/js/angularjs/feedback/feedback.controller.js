@@ -28,6 +28,7 @@ export default  class FeedbackCtrl {
         newsletter:         this.newsletter,
         changes:            this.changes,
         consent:            consent,
+        _subject:           'HGNC Feedback',
         gRecaptchaResponse: this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
