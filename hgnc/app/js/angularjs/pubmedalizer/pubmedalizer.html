@@ -27,8 +27,11 @@
     <span ng-bind="refObj.pmid"></span>
     <a href="https://europepmc.org/abstract/MED/{{refObj.pmidInt}}" external-to-tab>Europe PMC</a>,
       <a href="https://www.ncbi.nlm.nih.gov/pubmed/{{refObj.pmidInt}}" external-to-tab>Pubmed</a>
-      <a href="" role="button" ng-click="$ctrl.toggleView(refObj)"><i class="fa" 
-        ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}"
-        style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
+      <span ng-if="refObj.showLess">
+        <a href="" role="button" ng-click="$ctrl.toggleView(refObj)" data-toggle="tooltip" uib-tooltip="Toggle to reveal more data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}" style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
+      </span>
+      <span ng-if="!refObj.showLess">
+        <a href="" role="button" ng-click="$ctrl.toggleView(refObj)" data-toggle="tooltip" uib-tooltip="Toggle to reveal less data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}" style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
+      </span>
   </div>
 </div>
