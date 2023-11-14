@@ -28,15 +28,12 @@
           <div class="tr" ng-repeat="speciesRes in $ctrl.homologData[$index]">
             <div class="th">
               <div ng-if="$first">
-                <a
-                  ng-click="$ctrl.toggleList(speciesRes.species);"
-                  ng-if="! $last"
-                  class="clickable"
-                  ><i
-                    class="fa"
-                    ng-class="{'fa-plus-square': ! $ctrl.listOpen[speciesRes.species], 'fa-minus-square': $ctrl.listOpen[speciesRes.species]}"
-                  ></i
-                ></a>
+                <span ng-if="! $ctrl.listOpen[extRes.type]">
+                  <a ng-click="$ctrl.toggleList(speciesRes.species);" ng-if="! $last" class="clickable" data-toggle="tooltip" uib-tooltip="Toggle to reveal more data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+                </span>
+                <span ng-if="$ctrl.listOpen[extRes.type]">
+                  <a ng-click="$ctrl.toggleList(speciesRes.species);" ng-if="! $last" class="clickable" data-toggle="tooltip" uib-tooltip="Toggle to reveal less data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+                </span>
                 {{ speciesRes.species }}
               </div>
             </div>
@@ -62,15 +59,12 @@
           >
             <div class="th">
               <div ng-if="$first">
-                <a
-                  ng-click="$ctrl.toggleList(speciesRes.species);"
-                  ng-if="! $last"
-                  class="clickable"
-                  ><i
-                    class="fa"
-                    ng-class="{'fa-plus-square': ! $ctrl.listOpen[speciesRes.species], 'fa-minus-square': $ctrl.listOpen[speciesRes.species]}"
-                  ></i
-                ></a>
+                <span ng-if="! $ctrl.listOpen[extRes.type]">
+                  <a ng-click="$ctrl.toggleList(speciesRes.species);" ng-if="! $last" class="clickable" data-toggle="tooltip" uib-tooltip="Toggle to reveal more data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+                </span>
+                <span ng-if="$ctrl.listOpen[extRes.type]">
+                  <a ng-click="$ctrl.toggleList(speciesRes.species);" ng-if="! $last" class="clickable" data-toggle="tooltip" uib-tooltip="Toggle to reveal less data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': ! $ctrl.listOpen[extRes.type], 'fa-minus-square': $ctrl.listOpen[extRes.type]}"></i></a>
+                </span>
                 {{ speciesRes.species }}
               </div>
             </div>
