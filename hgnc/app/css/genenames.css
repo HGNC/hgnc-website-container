@@ -854,7 +854,7 @@ span.social-media-block {
 .last-logo-group {
   display: block;
   margin: auto;
-  width: 182px;
+  width: 122px;
 }
 
 @media (min-width: 425px){
@@ -896,7 +896,7 @@ span.social-media-block {
     margin-left: 38px;
   }
   .last-logo-group {
-    width: 300px;
+    width: 225px;
   }
 }
 
