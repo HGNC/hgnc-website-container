@@ -49,7 +49,7 @@ published: true
     To cite data within the database use the following format:
 </p>
 <p>
-    HGNC Database, HUGO Gene Nomenclature Committee (HGNC), European Molecular Biology Laboratory, European Bioinformatics Institute (EMBL-EBI), Wellcome Genome Campus, Hinxton, Cambridge CB10 1SD, United Kingdom <a href="/">www.genenames.org</a>.
+    HGNC Database, HUGO Gene Nomenclature Committee (HGNC), Cambridge Blood Donor Centre, Long Road, Cambridge CB2 0PT, United Kingdom <a href="/">www.genenames.org</a>.
 </p>
 <p>
     Please include the month and year you retrieved the data cited.
