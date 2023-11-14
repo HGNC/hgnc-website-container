@@ -14,7 +14,8 @@ export default class SReportCtrl {
     this.hgncID = 0;
     this.errorMessage = undefined;
     this.listOpen = {
-      "MANE Select": 1
+      "MANE Select": 1,
+      "CCDS": 1,
     };
     this.notFound = false;
     this.$onInit = () => this.setReport();
