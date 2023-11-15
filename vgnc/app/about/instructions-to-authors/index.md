@@ -18,11 +18,11 @@ For vertebrate genes, please use symbols approved by the relevant species specif
 
 
 <strong>Vertebrate Gene Nomenclature Committee (VGNC)</strong><br/>
-European Bioinformatics Institute (EMBL-EBI),<br/>
-Wellcome Genome Campus,<br/>
-Hinxton,<br/>
+Cambridge Blood Donor Centre,<br/>
+Long Road,<br/>
+Cambridge,<br/>
 Cambridgeshire<br/>
-CB10 1SD,<br/>
+CB2 0PT,<br/>
 United Kingdom<br/><br/>
 e-mail: [vgnc@genenames.org][3].
 
