@@ -38,6 +38,7 @@ apt-get install -y libfurl-perl
 apt-get install -y libapache-dbi-perl
 cpanm install Number::Convert::Roman
 cpanm install Time::HiRes
+cpanm Mozilla::CA
 cpanm -n Module::Spy
 cpanm -n Test::Class::Moose
 cpanm -n Test::Class::Moose::Role::AutoUse
