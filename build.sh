@@ -41,11 +41,12 @@ apt-get install -y libdbix-class-perl
 apt-get install -y libdatetime-format-builder-perl
 apt-get install -y libdbix-class-timestamp-perl
 
-cpanm install Number::Convert::Roman
-cpanm install Time::HiRes
+cpanm Number::Convert::Roman
+cpanm Time::HiRes
 cpanm -n Module::Spy
 cpanm -n Test::Class::Moose
 cpanm -n Test::Class::Moose::Role::AutoUse
+cpanm Mozilla::CA
 
 # Add apache2 modules
 a2enmod ssl
