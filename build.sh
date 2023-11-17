@@ -43,6 +43,7 @@ cpanm install Time::HiRes
 cpanm -n Module::Spy
 cpanm -n Test::Class::Moose
 cpanm -n Test::Class::Moose::Role::AutoUse
+cpanm Mozilla::CA
 
 # Add apache2 modules
 a2enmod ssl
