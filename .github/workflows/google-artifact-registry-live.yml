@@ -34,3 +34,4 @@ jobs:
         name: build and push to live
         run: |
           gcloud auth configure-docker europe-west2-docker.pkg.dev
+          docker build -t europe-west2-docker.pkg.dev/$GCP_ID/hgnc-docker-registry/hgnc-website-container:$DATETIME .
