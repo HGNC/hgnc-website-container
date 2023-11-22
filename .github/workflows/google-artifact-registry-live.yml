@@ -32,4 +32,5 @@ jobs:
         uses: 'google-github-actions/setup-gcloud@v1'
       - id: build-and-push-live
         name: build and push to live
-        gcloud auth configure-docker europe-west2-docker.pkg.dev
+        run: |
+          gcloud auth configure-docker europe-west2-docker.pkg.dev
