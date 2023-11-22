@@ -16,7 +16,7 @@ jobs:
         run: echo "DATETIME=$(date +'%Y-%m-%dT%H.%M.%S')" >> "$GITHUB_ENV"
       - id: project_id
         name: Project_ID
-        run: echo "GCP_ID=${{ secrets.GOOGLE_HGNC_PROJECT }}" >> "$GITHUB_ENV"
+        run: echo "GCP_ID=${{ secrets.GOOGLE_PROJECT_LIVE }}" >> "$GITHUB_ENV"
       - id: checkout
         name: checkout
         uses: actions/checkout@v3
