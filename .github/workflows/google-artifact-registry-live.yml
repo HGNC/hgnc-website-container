@@ -26,7 +26,7 @@ jobs:
       - id: 'auth-live'
         uses: 'google-github-actions/auth@v1'
         with:
-          workload_identity_provider: 'projects/1019254490062/locations/global/workloadIdentityPools/github-2-artifact-reg/providers/github-actions'
+          workload_identity_provider: 'projects/1019254490062/locations/global/workloadIdentityPools/github/providers/github-providers'
           service_account: 'sa-prod-artifact-registry@prj-ext-prod-hgnc-cloud-ls.iam.gserviceaccount.com'
       - name: 'Set up Cloud SDK - live'
         uses: 'google-github-actions/setup-gcloud@v1'
