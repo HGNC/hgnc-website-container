@@ -33,6 +33,7 @@ jobs:
       - id: build-and-push-live
         name: build and push to live
         run: |
+          gcloud auth list
           gcloud auth configure-docker europe-west2-docker.pkg.dev
           docker build -t europe-west2-docker.pkg.dev/prj-ext-prod-hgnc-cloud-ls/hgnc-docker-registry/hgnc-website-container:$DATETIME .
           docker push europe-west2-docker.pkg.dev/prj-ext-prod-hgnc-cloud-ls/hgnc-docker-registry/hgnc-website-container:$DATETIME
