@@ -5,7 +5,7 @@ use Apache2::RequestUtil;
 use Apache2::Request;
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT HTTP_BAD_REQUEST OK DONE);
 use utf8;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw(encode_json);
 use HGNC::Report::HCOP::ValidateInput;
 use HGNC::DB::Accessor::HCOP::ReportByHuman;
 use HGNC::DB::Accessor::HCOP::ReciprocalReport;
@@ -65,11 +65,9 @@ elsif(! defined $report->report ){
   return Apache2::Const::DONE;
 }
 else {
-  my $json = JSON->new;
-  $json = $json->convert_blessed(1);
   $r->status(200);
   $r->content_type('application/json; charset=UTF-8');
-  my $json_text = $json->encode($report->report);
+  my $json_text = encode_json $report->report;
   $r->print($json_text);
   return Apache2::Const::DONE;
 }

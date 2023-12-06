@@ -3,7 +3,6 @@ package HGNC::DB::Accessor::Gene::ReportBySymbol;
 use Modern::Perl '2010';
 use Moose;
 use Encoding::FixLatin qw(fix_latin);
-use JSON qw( decode_json encode_json );
 use HGNC::Report::Gene;
 use namespace::autoclean;
 

@@ -42,6 +42,7 @@ cpanm Mozilla::CA
 cpanm -n Module::Spy
 cpanm -n Test::Class::Moose
 cpanm -n Test::Class::Moose::Role::AutoUse
+cpanm -n JSON::Tiny
 
 # Add apache2 modules
 a2enmod ssl

@@ -2,13 +2,12 @@
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw(encode_json);
 
 use HGNC::DB::Accessor::Stats::DBLastUpdated;
 
 my $r = Apache2::RequestUtil->request;
 my $for_json->{date} = HGNC::DB::Accessor::Stats::DBLastUpdated->new->date;
-my $json = JSON->new;
-my $json_text = $json->encode($for_json);
+my $json_text = encode_json $for_json;
 $r->content_type('application/json; charset=UTF-8');
 $r->print($json_text);

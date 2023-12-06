@@ -3,7 +3,6 @@
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
-use JSON qw( decode_json encode_json );
 use bytes;
 use HGNC::DB::Accessor::Gene::CustomDownload;
 use Google::Analytics::EventTracking;

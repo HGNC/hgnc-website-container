@@ -2,7 +2,7 @@
 
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
-use JSON qw( encode_json );
+use JSON::Tiny qw(encode_json);
 
 my $r = Apache2::RequestUtil->request;
 
