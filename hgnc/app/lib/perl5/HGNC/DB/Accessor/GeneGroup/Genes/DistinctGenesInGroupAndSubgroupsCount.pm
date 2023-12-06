@@ -3,7 +3,6 @@ package HGNC::DB::Accessor::GeneGroup::Genes::DistinctGenesInGroupAndSubgroupsCo
 use Modern::Perl '2010';
 use Moose;
 use Encoding::FixLatin qw(fix_latin);
-use JSON qw( decode_json encode_json );
 use namespace::autoclean;
 
 has id => (

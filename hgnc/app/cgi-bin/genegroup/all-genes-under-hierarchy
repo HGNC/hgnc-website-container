@@ -6,7 +6,7 @@ use HTTP::Date;
 use utf8;
 use open qw(:std :utf8);
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST HTTP_INTERNAL_SERVER_ERROR);
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw(encode_json);
 use HGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups;
 
 my $r = Apache2::RequestUtil->request;
@@ -15,8 +15,7 @@ my $id = $req->param('id');
 eval {
   my $accessor = HGNC::DB::Accessor::GeneGroup::Genes::GenesInSubgroups->new(id => $id);
   if($accessor->genes){
-    my $json = JSON->new;
-    my $json_text = $json->encode($accessor->genes);
+    my $json_text = encode_json $accessor->genes;
     $r->content_type('application/json; charset=UTF-8');
     $r->print($json_text);
   }

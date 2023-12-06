@@ -79,7 +79,6 @@ sub BUILD {
                           $self->consent,
                           $self->feedback;
     my $subject = sprintf 'HGNC feedback from %s', $self->email;
-    warn "sending email";
     HGNC::Mailer->new(
       to      => 'nome@ebi.ac.uk',
       from    => $self->email,

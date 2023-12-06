@@ -2,7 +2,7 @@
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw(encode_json);
 use HGNC::REST::Accessor::Solr::Suggest;
 
 my $r = Apache2::RequestUtil->request;
@@ -14,9 +14,7 @@ $query =~ s/"/%22/g;
 my $search = HGNC::REST::Accessor::Solr::Suggest->new(
   query => $query
 )->result;
-my $json = JSON->new;
-$json = $json->convert_blessed(1);
-my $json_text = $json->encode($search);
+my $json_text = encode_json $search;
 $r->content_type('application/json; charset=UTF-8');
 eval{
   $r->print($json_text);
