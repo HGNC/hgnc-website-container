@@ -3,7 +3,7 @@ package HGNC::CaptchaForm;
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use LWP::UserAgent;
 use Carp qw(croak);
-use JSON;
+use JSON::Tiny qw(decode_json);
 use Moose::Role;
 
 has errors => (
@@ -53,7 +53,7 @@ sub _test_recaptcha {
     my $response = $ua->post($url, [ secret => $secret_key, response => $recap_response ]);
     croak "Error: ", $response->status_line unless $response->is_success;
     my $content = $response->content;
-    my $google_recap = JSON->new->utf8->decode($content);
+    my $google_recap = decode_json $content;
     unless($google_recap->{success}){
       $self->_add_error('Recaptcha', 'Invalid recaptcha response');
     }

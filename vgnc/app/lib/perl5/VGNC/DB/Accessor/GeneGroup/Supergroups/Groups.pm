@@ -3,7 +3,6 @@ package VGNC::DB::Accessor::GeneGroup::Supergroups::Groups;
 use Modern::Perl '2010';
 use Moose;
 use Encoding::FixLatin qw(fix_latin);
-use JSON qw( decode_json encode_json );
 use Sort::Naturally;
 use namespace::autoclean;
 
@@ -31,7 +30,7 @@ sub _build_supergroups {
 	}
 
   if(scalar @sups){
-    my @sups = sort { ncmp($a->{groupName}, $b->{groupName})} @sups;
+    my @sups = sort { ncmp($a->{groupName}, $b->{groupName}) } @sups;
     return \@sups;
   }
   return undef;

@@ -3,7 +3,7 @@
 use Modern::Perl '2010';
 use Apache2::RequestUtil;
 use Apache2::Request;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw( encode_json );
 use bytes;
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST);
 use VGNC::DB::Accessor::Gene::ReportById;
@@ -30,9 +30,7 @@ else {
 
 unless ($error){
   if($report){
-    my $json = JSON->new;
-    $json = $json->convert_blessed(1);
-    my $json_text = $json->encode($report);
+    my $json_text = encode_json $report;
     $r->content_type('application/json; charset=UTF-8');
     $r->print($json_text);
   }

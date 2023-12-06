@@ -6,7 +6,7 @@ use Apache2::Request;
 use utf8;
 use open qw(:std :utf8);
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw( encode_json );
 use bytes;
 use VGNC::DB::Accessor::GeneGroup::Advisors::Index;
 
@@ -15,8 +15,7 @@ my $index = VGNC::DB::Accessor::GeneGroup::Advisors::Index->new;
 
   
 if($index->all_genegroup_advisors){
-  my $json = JSON->new;
-  my $json_text = $json->encode($index->all_genegroup_advisors);
+  my $json_text = encode_json $index->all_genegroup_advisors;
   $r->content_type('application/json; charset=UTF-8');
   $r->print($json_text);
 }

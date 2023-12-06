@@ -3,7 +3,7 @@ package HGNC::REST::Accessor::PfamDomains;
 use Modern::Perl '2010';
 use Moose;
 use LWP::UserAgent;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw( decode_json );
 use namespace::autoclean;
 
 has up_acc => (
@@ -45,7 +45,7 @@ sub _build_domains {
     }
     else{
       eval{
-        decode_json($response->content);
+        decode_json $response->content;
       };
       if($@){
         $self->_error('No JSON found');

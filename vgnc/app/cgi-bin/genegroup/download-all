@@ -7,7 +7,7 @@ use Apache2::Request;
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE);
 use utf8;
 use open qw(:std :utf8);
-use JSON;
+use JSON::Tiny qw( encode_json );
 use HTTP::Date;
 
 use VGNC::DB::Accessor::GeneGroup::Genes::AllGenes;
@@ -113,12 +113,11 @@ if ($format eq 'json'){
     event_label => 'Download All Groups - JSON'
   });
   $ga->report;
-  my $json = JSON->new;
   $r->content_type('application/json; charset=UTF-8');
   $r->err_headers_out->add('Pragma' => 'no-cache');
   $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));
   $r->err_headers_out->add('Access-control-allow-origin' => '*');
-  $r->print($json->encode(\@for_json));
+  $r->print(encode_json(\@for_json));
 }
 else{
   my @header;

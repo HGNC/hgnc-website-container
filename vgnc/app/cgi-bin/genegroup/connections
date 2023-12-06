@@ -8,7 +8,7 @@ use utf8;
 use open qw(:std :utf8);
 use Apache2::Const -compile => qw(HTTP_NO_CONTENT OK DONE HTTP_BAD_REQUEST);
 #use CGI;
-use JSON;
+use JSON::Tiny qw( encode_json );
 use VGNC::DB::Accessor::GeneGroup::GroupConnections;
 
 my $r = Apache2::RequestUtil->request;
@@ -19,8 +19,7 @@ eval {
     id => $id
   );
   if(my $result = $group_connections->connections){
-    my $json = JSON->new->allow_nonref;
-    my $json_text = $json->encode($result);
+    my $json_text = encode_json $result;
     $r->content_type('application/json; charset=UTF-8');
     $r->err_headers_out->add('Pragma' => 'no-cache');
     $r->err_headers_out->add('Expires' => HTTP::Date::time2str(time));

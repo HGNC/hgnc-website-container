@@ -3,7 +3,7 @@ package VGNC::REST::Accessor::Solr;
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use Moose::Role;
 use LWP::UserAgent;
-use JSON qw( decode_json encode_json );
+use JSON::Tiny qw( decode_json );
 use namespace::autoclean;
 
 requires '_build_url', '_build_solr_url';
@@ -229,13 +229,12 @@ sub _build_solr_result {
   my $url = $self->solr_url;
   $url =~ s/[ ]/%20/g;
   my $response = $self->_user_agent->get($url);
-  my $json = JSON->new;
   my $result;
   if ($response->is_success) {
     eval{
       my $solr =  $response->content;
       $solr =~ tr/[\x01-\x7f]//cd;
-      $result = $json->decode( $solr );
+      $result = decode_json $solr;
     };
     if($@){
       die "Could not get " . $url;
