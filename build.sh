@@ -14,6 +14,7 @@ apt-get install -y libapache2-mod-perl2-dev
 apt-get install -y libapreq2-dev
 apt-get install -y xvfb
 apt-get install -y curl git tree
+apt-get install -y gettext-base
 
 # Email
 apt-get install -y libsasl2-modules
@@ -52,6 +53,7 @@ a2enmod rewrite
 a2enmod perl
 a2enmod cgid
 a2enmod headers
+a2enmod status
 
 
 # Set up postfix
@@ -59,6 +61,7 @@ hostname --fqdn > /etc/mailname
 mv /var/www/main.cf /etc/postfix/main.cf
 
 # build hgnc
+# envsubst < /var/www/conf.d/live_templ.conf > /var/www/conf.d/live.conf
 echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
 echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/hgnc
