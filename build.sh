@@ -54,6 +54,9 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 a2enmod status
+a2dismod mpm_event
+a2enmod mpm_prefork
+
 
 
 # Set up postfix
