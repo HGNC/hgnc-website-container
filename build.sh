@@ -50,6 +50,10 @@ a2enmod rewrite
 a2enmod perl
 a2enmod cgid
 a2enmod headers
+a2enmod status
+a2enmod mpm_prefork
+a2dismod mpm_event
+
 
 git config --global user.email "kag56@cam.ac.uk"
 
@@ -74,11 +78,11 @@ npm install -g karma-cli
 
 ## Install perl modules
 apt-get install -y libthrowable-perl
-apt-get install -y libtest-www-mechanize-perl
-apt-get install -y libdbd-mock-perl
-apt-get install -y libtest-mockobject-perl
-apt-get install -y libtest-exception-perl
-apt-get install -y libtest-mockmodule-perl
+# apt-get install -y libtest-www-mechanize-perl
+# apt-get install -y libdbd-mock-perl
+# apt-get install -y libtest-mockobject-perl
+# apt-get install -y libtest-exception-perl
+# apt-get install -y libtest-mockmodule-perl
 
 # git submodule update --init --recursive
 # cd /var/www/hgnc
