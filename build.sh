@@ -14,6 +14,7 @@ apt-get install -y libapache2-mod-perl2-dev
 apt-get install -y libapreq2-dev
 apt-get install -y xvfb
 apt-get install -y curl git tree
+apt-get install -y gettext-base
 
 # Add perl base modules
 curl -L https://cpanmin.us | perl - App::cpanminus
@@ -55,6 +56,9 @@ a2enmod rewrite
 a2enmod perl
 a2enmod cgid
 a2enmod headers
+a2enmod status
+a2dismod mpm_event
+a2enmod mpm_prefork
 
 # build vgnc
 
