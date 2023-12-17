@@ -57,12 +57,9 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 a2enmod status
-a2dismod mpm_event
-a2enmod mpm_prefork
+a2disconf serve-cgi-bin
 
 # build vgnc
-
-echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
 echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/vgnc
 rm -rf .git
