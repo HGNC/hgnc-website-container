@@ -54,9 +54,9 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 a2enmod status
-a2dismod mpm_event
-a2enmod mpm_prefork
-
+# a2dismod mpm_event
+# a2enmod mpm_prefork
+a2disconf serve-cgi-bin
 
 
 # Set up postfix
@@ -64,8 +64,6 @@ hostname --fqdn > /etc/mailname
 mv /var/www/main.cf /etc/postfix/main.cf
 
 # build hgnc
-# envsubst < /var/www/conf.d/live_templ.conf > /var/www/conf.d/live.conf
-echo "Include /var/www/conf.d/live.conf" >> /etc/apache2/apache2.conf
 echo ". /etc/environment" >> /etc/apache2/envvars
 cd /var/www/hgnc
 rm -rf .git
@@ -73,3 +71,5 @@ cd /var/www
 rm -rf .git .gitignore .gitmodules
 
 chmod g+w /var/run/apache2/socks
+rm -f README.md
+rm -f  build.sh
