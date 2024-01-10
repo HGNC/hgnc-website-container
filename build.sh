@@ -51,8 +51,8 @@ a2enmod perl
 a2enmod cgid
 a2enmod headers
 a2enmod status
-a2enmod mpm_prefork
 a2dismod mpm_event
+a2enmod mpm_prefork
 
 
 git config --global user.email "kag56@cam.ac.uk"
