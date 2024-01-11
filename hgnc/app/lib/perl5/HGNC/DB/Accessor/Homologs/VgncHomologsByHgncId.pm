@@ -3,6 +3,7 @@ package HGNC::DB::Accessor::Homologs::VgncHomologsByHgncId;
 use Modern::Perl '2010';
 use Moose;
 use HGNC::DB::Accessor::Result::Homolog::Vgnc;
+use HGNC::Servable::Config;
 use namespace::autoclean;
 
 has homologs => (
@@ -19,9 +20,11 @@ has hgnc_id => (
 with 'HGNC::DB::Accessor';
 
 sub _build_sql {
-  return q{
+  my $config = $HGNC::Servable::Config;
+  my $vgnc_db = sprintf 'vgnc_public%s', $config->{vgnc}->{db_suffix};
+  return qq{
     select g.assigned_id, g.assigned_symbol, REPLACE(s.ensembl_species_name, '_', ' ') as species
-    from vgnc_public.genefam_orthologs o, vgnc_public.genefam g, vgnc_public.species s
+    from `${vgnc_db}`.genefam_orthologs o, `${vgnc_db}`.genefam g, `${vgnc_db}`.species s
     where o.db_id_a = ?
     and o.genefam_id_b = g.genefam_id
     and g.taxon_id = s.taxon_id

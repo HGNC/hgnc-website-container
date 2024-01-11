@@ -36,9 +36,10 @@ sub _build_url {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/hgnc/suggest?suggest.q=%s',
+    '%s:%d/solr/hgnc%s/suggest?suggest.q=%s',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
+    $self->server_config->{solr}->{db_suffix},
     $self->query
   );
   return $search_url;
