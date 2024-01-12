@@ -33,12 +33,13 @@ sub ping_schema {
 
 sub connect {
   my ( $self, $dbname ) = @_;
+  my $true_db_name = sprintf '%s%s', $dbname, $self->server_config->{db}->{db_suffix};
   if ( $self->_has_schema ) {
     if (!$self->schema->ping_schema ){
       $self->_set_schema($dbname);
       return $self;
     }    
-    elsif ( defined $self->connected_to && $self->connected_to eq $dbname){
+    elsif ( defined $self->connected_to && $self->connected_to eq $true_db_name){
       return $self;
     } else {
       $self->schema->storage->dbh->disconnect() or confess 'Cannot disconnect';
@@ -70,14 +71,15 @@ sub connect {
 
 sub _set_schema {
   my ( $self, $dbname) = @_;
-  my $dsn = sprintf 'DBI:mysql:database=%s;host=%s;port=%s', $dbname, $self->server_config->{db}->{host}, $self->server_config->{db}->{port};
+  my $true_db_name = sprintf '%s%s', $dbname, $self->server_config->{db}->{db_suffix};
+  my $dsn = sprintf 'DBI:mysql:database=%s;host=%s;port=%s', $true_db_name, $self->server_config->{db}->{host}, $self->server_config->{db}->{port};
   my $schema = $self->server_config->{db}->{schema_type}->connect(
 		$dsn, 
 		$self->server_config->{db}->{user}, 
 		$self->server_config->{db}->{passwd}
 	) or confess 'Database connection not made';
   $self->{schema} = $schema;
-  $self->{connected_to} = $dbname;
+  $self->{connected_to} = $true_db_name;
 }
 
 sub DEMOLISH {

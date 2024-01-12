@@ -283,10 +283,11 @@ sub _facet_set {
 sub _build_solr_url {
   my $self = shift;
   my $search_url = sprintf(
-    '%s:%d/solr/%sall/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=species&facet.field=symbol_status&facet.mincount=1&start=%d&rows=%d',
+    '%s:%d/solr/%sall%s/quick_search?q=%s&defType=edismax&tie=0.2&wt=json&hl=true&hl.simple.pre=<span+class="highlight">&hl.simple.post=</span>&facet=true&facet.field=document_type&facet.field=locus_group&facet.field=locus_type&facet.field=species&facet.field=symbol_status&facet.mincount=1&start=%d&rows=%d',
     $self->server_config->{solr}->{host},
     $self->server_config->{solr}->{port},
     $self->server_config->{solr}->{db_prefix},
+    $self->server_config->{solr}->{db_suffix},
     $self->query,
     $self->start,
     $self->rows
