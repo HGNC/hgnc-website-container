@@ -770,10 +770,15 @@ span.copyright {
   width: 300px;
   padding-top: 10px;
 }
-.middle-logo-group {
+.second-logo-group {
   display: block;
   margin: auto;
   width: 175px;
+}
+.third-logo-group {
+  display: block;
+  margin: auto;
+  width: 236px;
 }
 .last-logo-group {
   display: block;
@@ -784,7 +789,7 @@ span.copyright {
 @media (min-width: 324px){
   .gcbr,
   .ebi-logo,
-  .middle-logo-group {
+  .second-logo-group {
     display: inline;
     margin-left: 0;
     margin-right: 0;
@@ -797,12 +802,30 @@ span.copyright {
     width: 508px;
     margin-bottom: 10px;
   }
+  .third-logo-group {
+    display: inline;
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+  }
+  /* .last-logo-group {
+    display: inline;
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+  } */
+}
 
+@media (min-width: 750px){
   .last-logo-group {
     display: inline;
     margin-left: 0;
     margin-right: 0;
     width: auto;
+  }
+
+  .footer-logo-block {
+    width: 694px;
   }
 }
 
@@ -813,7 +836,7 @@ span.copyright {
 
   .footerlogoshref img,
   .footerlogoshref.nhgri img {
-    margin-left: 44px;
+    margin-left: 15px;
   }
 
 }
