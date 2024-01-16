@@ -80,8 +80,8 @@
         </div>
       </td>
       <td title="'Aliases'" data-th="Aliases">
-        <div class="indent" ng-if="row.synonyms">
-          <span ng-repeat="sym in row.synonyms"
+        <div class="indent" ng-if="row.synonymSymbols">
+          <span ng-repeat="sym in row.synonymSymbols"
             ><span
               ng-bind="sym.symbol"
               ng-class="{'sorted-by-value': sym.highlight}"
