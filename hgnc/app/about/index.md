@@ -31,4 +31,4 @@ All enquiries are handled confidentially and unpublished information is never di
 No restrictions are imposed on access to, or use of, the data provided by the HGNC, which are provided to enhance knowledge and encourage progress in the scientific community. The HGNC provides these data in good faith, but make no warranty, express or implied, nor assume any legal liability or responsibility for any purpose for which they are used.</p>
 
 <p><strong>Guidelines on use of data in publications (copyright and licensing)</strong><br />
-It is a condition of our funding from NIH that the nomenclature and information we provide is freely available to all. Anyone may use the HGNC data, but we request that they reference the <em>"HUGO Gene Nomenclature Committee at the European Bioinformatics Institute"</em> and the website URL where possible.</p>
+It is a condition of our funding from NIH that the nomenclature and information we provide is freely available to all. Anyone may use the HGNC data, but we request that they reference the <em>"HUGO Gene Nomenclature Committee at the University of Cambridge"</em> and the website URL where possible.</p>
