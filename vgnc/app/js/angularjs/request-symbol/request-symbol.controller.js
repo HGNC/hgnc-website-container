@@ -38,25 +38,25 @@ class RequestSymbolCtrl {
       let consent = this.consent ? '10-Mar-2021' : 'None';
       this.spin = true;
       this._RequestSymbol.submit({
-        groupName:  this.groupName,
-        firstName:   this.firstName,
-        email:       this.email,
-        affiliation: this.affiliation,
-        pubStatus:   this.pubStatus,
-        pubInfo:     this.pubInfo,
-        symbol:      this.symbol,
-        geneName:    this.geneName,
-        species:     this.species,
-        chrm:        this.chrm,
-        alias:       this.alias,
-        extGeneID:   this.extGeneID,
-        seqAccID:    this.seqAccID,
-        dnaSeq:      this.dnaSeq,
-        protSeq:     this.protSeq,
-        comments:    this.comments,
-        consent:     consent,
-        _subject:    'VGNC Gene Symbol Request',
-        gRecaptchaResponse: this._$scope.gRecaptchaResponse
+        groupName:              this.groupName,
+        firstName:              this.firstName,
+        email:                  this.email,
+        affiliation:            this.affiliation,
+        pubStatus:              this.pubStatus,
+        pubInfo:                this.pubInfo,
+        symbol:                 this.symbol,
+        geneName:               this.geneName,
+        species:                this.species,
+        chrm:                   this.chrm,
+        alias:                  this.alias,
+        extGeneID:              this.extGeneID,
+        seqAccID:               this.seqAccID,
+        dnaSeq:                 this.dnaSeq,
+        protSeq:                this.protSeq,
+        comments:               this.comments,
+        consent:                consent,
+        _subject:               'VGNC Gene Symbol Request',
+        'g-recaptcha-response': this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
         this.spin = false;

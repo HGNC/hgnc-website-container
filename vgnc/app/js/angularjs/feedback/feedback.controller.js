@@ -21,13 +21,13 @@ export default  class FeedbackCtrl {
       let consent = this.consent ? '10-Mar-2021' : 'None';
       this.spin = true;
       this._Feedback.submit({
-        name:               this.name,
-        email:              this.email,
-        message:            this.message,
-        newsletter:         this.newsletter,
-        consent:            consent,
-        _subject:           'VGNC Feedback',
-        gRecaptchaResponse: this._$scope.gRecaptchaResponse
+        name:                   this.name,
+        email:                  this.email,
+        message:                this.message,
+        newsletter:             this.newsletter,
+        consent:                consent,
+        _subject:               'VGNC Feedback',
+        'g-recaptcha-response': this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
         this.spin = false;
