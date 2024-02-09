@@ -8,7 +8,7 @@ export default class RequestSymbol {
   }
 
   submit(params){
-    const url = 'https://formsubmit.co/ajax/hgnc@genenames.org';
+    const url = 'https://submit-form.com/62wYp9Vz6';
     
     return this._$http({
       url: url,

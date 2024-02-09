@@ -8,8 +8,7 @@ export default class Feedback {
   }
 
   submit(params){
-    const url = 'https://formsubmit.co/ajax/hgnc@genenames.org';
-    
+    const url = 'https://submit-form.com/pAOZtt1yR';
     return this._$http({
       url: url,
       method: 'POST',

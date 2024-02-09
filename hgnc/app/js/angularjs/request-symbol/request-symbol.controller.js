@@ -51,7 +51,7 @@ class RequestSymbolCtrl {
         comments:    this.comments,
         consent:     consent,
         _subject:    'HGNC Gene Symbol Request',
-        gRecaptchaResponse: this._$scope.gRecaptchaResponse
+        "g-recaptcha-response": this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
         this.spin = false;
