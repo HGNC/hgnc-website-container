@@ -29,7 +29,7 @@ export default  class FeedbackCtrl {
         changes:            this.changes,
         consent:            consent,
         _subject:           'HGNC Feedback',
-        gRecaptchaResponse: this._$scope.gRecaptchaResponse
+        "g-recaptcha-response": this._$scope.gRecaptchaResponse
       }).then((data) => {
         this.data = data;
         this.spin = false;
