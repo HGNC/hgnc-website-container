@@ -21,7 +21,14 @@ if($id && $id =~ m/^\d+$/){
   $report = HGNC::DB::Accessor::Gene::ReportById->new(id => $id)->report;
 }
 elsif($symbol){
-  $report = HGNC::DB::Accessor::Gene::ReportBySymbol->new(symbol => $symbol)->report;
+  if($symbol =~ m/^HGNC:/){
+    $error = 1;
+    $r->status(400);
+    $r->custom_response(Apache2::Const::HTTP_BAD_REQUEST, "The 'symbol' parameter should not be prefixed with 'HGNC:'");
+  }
+  else {
+    $report = HGNC::DB::Accessor::Gene::ReportBySymbol->new(symbol => $symbol)->report;
+  }
 }
 else {
   $error = 1;
