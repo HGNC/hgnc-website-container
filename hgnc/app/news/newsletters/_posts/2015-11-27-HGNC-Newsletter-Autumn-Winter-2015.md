@@ -54,7 +54,7 @@ Bruford E, Lane L, Harrow J. **Devising a consensus framework for validation of 
 [4]: https://github.com/HGNC/pfam-dom-draw
 [5]: https://github.com/HGNC/europe-pmcentralizer
 [6]: http://www.genenames.org/genefamilies/a-z
-[7]: ftp://ftp.ebi.ac.uk/pub/databases/genenames/
+[7]: https://app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2F
 [8]: http://flybase.org/
 [9]: http://www.genenames.org/cgi-bin/genefamilies/set/468
 [10]: http://flybase.org/reports/FBgg0000100.html

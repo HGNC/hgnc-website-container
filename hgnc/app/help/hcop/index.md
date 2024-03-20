@@ -341,7 +341,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org
 [12]: https://zfin.org/
-[13]: //ftp.ebi.ac.uk/pub/databases/genenames/hcop/
+[13]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhcop%2F
 [14]: /tools/hcop
 [15]: https://www.ncbi.nlm.nih.gov/pubmed/16284797?dopt=Abstract
 [16]: /files/PMID16284797.pdf
@@ -361,8 +361,8 @@ Images used in HCOP are either used with permission from the image owner, or are
 [30]: /contact/feedback/
 [31]: https://www.ncbi.nlm.nih.gov/books/NBK3841/#EntrezGene.General_Gene_Information
 [32]: https://www.pombase.org/
-[33]: https://www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true
-[34]: https://www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true
+[33]: //www.genenames.org/tools/hcop/#!/?q=BRCA2&qtype=symbol&qtax_id=9606&ttax_id=9598&ttax_id=9544&submit=true
+[34]: //www.genenames.org/tools/hcop/#!/?q=ENSPTRG00000005766&qtype=ensembl&qtax_id=9598&ttax_id=9606&submit=true
 [35]: https://wormbase.org
 [36]: https://pubmed.ncbi.nlm.nih.gov/33959747/
 [37]: https://doi.org/10.1093/bib/bbab155
