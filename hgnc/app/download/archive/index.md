@@ -284,12 +284,12 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
 * [Quarterly tab separated archived files][8]
 * [Quarterly JSON format archived files][9]
 
-[1]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/
-[2]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt
-[3]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json
-[4]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt
-[5]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.json
-[6]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/
-[7]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/
-[8]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/
-[9]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/
+[1]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2Farchive%2F
+[2]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt
+[3]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/hgnc_complete_set.json
+[4]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/withdrawn.txt
+[5]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/withdrawn.json
+[6]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2Farchive%2Fmonthly%2Ftsv%2F
+[7]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2Farchive%2Fmonthly%2Fjson%2F
+[8]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2Farchive%2Fquarterly%2Ftsv%2F
+[9]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2Farchive%2Fquarterly%2Fjson%2F

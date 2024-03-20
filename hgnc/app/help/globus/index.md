@@ -16,44 +16,44 @@ If you or your organisation already have an existing identity on Globus please d
 ## Set up and use Globus Connect Personal.
 
 * [Follow these instructions](https://globus.org/globus-connect-personal "Globus Connect Personal Help") to download Globus Connect Personal and set up an endpoint and collection on your own Mac, Linux, or Windows system.
-* Navigate to the File Manager page and request a transfer between your new collection and EMBL-EBI Public endpoint. Here is a link to the [HGNC path](https://app.globus.org/file-manager?origin_id=6f70c1b4-b824-11e9-98d7-0a63aa6b37da&origin_path=%2Fgridftp%2Fpub%2Fdatabases%2Fgenenames%2Fhgnc%2F) within the File manager.
+* Navigate to the File Manager page and request a transfer between your new collection and EMBL-EBI Public endpoint. Here is a link to the [HGNC path](https://app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2F) within the File manager.
 * Navigate to the Activity page and review your transfers.
 
 You don't need administrative privileges on your system to install Globus Connect Personal. Transfers to and from your system won't fail if you shut your system down or disconnect from the network. Instead, transfers will be suspended and they'll automatically resume when your system comes back online. Once you have this setup, skip to the [Request a file transfer](#tocAnchor-1-5) section.
 
 ## Log in with an existing identity
 
-Visit [www.globus.org](www.globus.org "Globus home") and click "Login" at the top of the page. On the Globus login page, choose an organisation you’re already registered with, such as your school or your employer. (Try typing a few letters of your organisation’s name to narrow the list.) When you find it, click "Continue". If you can’t find your organisation in the list, you can use Google, ORCID, or Globus ID, all three of which allow you to create new accounts if you don’t already have one.
+Visit [www.globus.org](https://www.globus.org "Globus home") and click "Login" at the top of the page. On the Globus login page, choose an organisation you’re already registered with, such as your school or your employer. (Try typing a few letters of your organisation’s name to narrow the list.) When you find it, click "Continue". If you can’t find your organisation in the list, you can use Google, ORCID, or Globus ID, all three of which allow you to create new accounts if you don’t already have one.
 
-![Typical Globus login](https://docs.globus.org/how-to/images/gs-login-1.png)
-￼
+![Typical Globus login](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/login-1.png)
+
 You’ll be redirected to your organisation’s login page. Use your credentials for that organisation to login. (The example below shows the University of Michigan’s login page.)
 
-![Organisational login screen shot](https://docs.globus.org/how-to/images/gs-login-2.png)
-￼
+![Organisational login screen shot](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/login-2.png)
+
 Some organisations will ask for your permission to release your account information to Globus.
 
-Once you’ve logged in with your organisation, Globus will ask if you’d like to link to an existing account. If this is your first time logging in to Globus, click "Continue". If you’ve already used another account with Globus, you can choose [Link to an existing account](https://docs.globus.org/how-to/link-to-existing/).
+Once you’ve logged in with your organisation, Globus will ask if you’d like to link to an existing account. If this is your first time logging in to Globus, click "Continue". If you’ve already used another account with Globus, you can choose [Link to an existing account](https://docs.globus.org/guides/tutorials/manage-identities/link-to-existing/).
 
-![Successful organisational login](https://docs.globus.org/how-to/images/gs-login-4.png)
-￼
+![Successful organisational login](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/login-4.png)
+
 You may be prompted to provide additional information, such as your organisation and whether or not Globus will be used for commercial purposes. Complete the form and click "Continue".
 
-![Complete your sign up screenshot](https://docs.globus.org/how-to/images/gs-login-5.png)
-￼
+![Complete your sign up screenshot](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/login-5.png)
+
 Finally, you need to give Globus permission to use your identity to access information and perform actions (like file transfers) on your behalf.
 
-![Globus permissions](https://docs.globus.org/how-to/images/gs-login-6.png)￼
+![Globus permissions](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/login-6.png)￼
 
 ## The File Manager
 
 After you’ve signed up and logged in to Globus, you’ll begin at the File Manager.
 
-![File manager - opening screen](https://docs.globus.org/how-to/images/gs-filemgr-1.png)
+![File manager - opening screen](hhttps://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/filemgr-1.png)
 
 The first time you use the File Manager, all fields will be blank.
 ￼
-![File manager - type in the collection box](https://docs.globus.org/how-to/images/gs-filemgr-2.png)
+![File manager - type in the collection box](https://docs.globus.org/guides/tutorials/manage-files/images/transfer-files/filemgr-2.png)
 
 ## Access a collection
 
