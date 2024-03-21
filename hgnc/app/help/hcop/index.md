@@ -341,7 +341,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org
 [12]: https://zfin.org/
-[13]: //app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=%2Fpub%2Fdatabases%2Fgenenames%2Fhcop%2F
+[13]: //ftp.ebi.ac.uk/pub/databases/genenames/hcop/
 [14]: /tools/hcop
 [15]: https://www.ncbi.nlm.nih.gov/pubmed/16284797?dopt=Abstract
 [16]: /files/PMID16284797.pdf
