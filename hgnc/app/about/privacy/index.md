@@ -18,7 +18,7 @@ The data controller's contact details are:
 <pre>
 Dr Elspeth Bruford, HGNC Principal Investigator
 Email: hgnc@genenames.org
-HGNC, Cambridge Blood Donor Centre,
+HGNC, Department of Haematology,
 Long Road,
 Cambridge,
 Cambridgeshire,
