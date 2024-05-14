@@ -177,14 +177,14 @@ class HCOPFormCtrl {
         filter: false,
         disabled: true
       },
-      {
-        name: "HomoloGene",
-        icon: "/img/external-resource/favicon/homologene_favicon.png",
-        logo: "/img/external-resource/logo/homologene_logo.png",
-        value: "homologene",
-        filter: false,
-        disabled: true
-      },
+      // {
+      //   name: "HomoloGene",
+      //   icon: "/img/external-resource/favicon/homologene_favicon.png",
+      //   logo: "/img/external-resource/logo/homologene_logo.png",
+      //   value: "homologene",
+      //   filter: false,
+      //   disabled: true
+      // },
       {
         name: "Inparanoid",
         icon: "/img/external-resource/favicon/inparanoid_favicon.png",
@@ -249,14 +249,14 @@ class HCOPFormCtrl {
         filter: false,
         disabled: true
       },
-      {
-        name: "Treefam",
-        icon: "/img/external-resource/favicon/treefam_favicon.png",
-        logo: "/img/external-resource/logo/treefam_logo.png",
-        value: "treefam",
-        filter: false,
-        disabled: true
-      },
+      // {
+      //   name: "Treefam",
+      //   icon: "/img/external-resource/favicon/treefam_favicon.png",
+      //   logo: "/img/external-resource/logo/treefam_logo.png",
+      //   value: "treefam",
+      //   filter: false,
+      //   disabled: true
+      // },
       {
         name: "ZFIN",
         icon: "/img/external-resource/favicon/zfin_favicon.png",
@@ -400,25 +400,25 @@ class HCOPFormCtrl {
     };
 
     this.speciesResRules = {
-      9598: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Chimp
-      9544: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Macaque
-      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Mouse
-      10116: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Rat
-      9615: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Dog
-      9685: [0, 1, 4, 5, 6, 8, 9], //Cat
-      9796: [1, 4, 5, 6, 8, 9, 12], //Horse
-      9913: [0, 1, 3, 4, 5, 6, 8, 9, 11, 12], //Cattle
-      9823: [0, 1, 4, 5, 6, 8, 9, 12], //Pig
-      13616: [0, 1, 4, 5, 6, 8, 9, 11, 12], //Opossum
-      9258: [0, 1, 4, 5, 6, 8, 9, 11, 12], //Platypus
-      9031: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Chicken
-      28377: [0, 1, 4, 5, 6, 7, 8, 9, 12], //Anole lizard
-      8364: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12], //Xenopus
-      7955: [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13], //Zebrafish
-      6239: [0, 1, 3, 4, 5, 6, 7, 9, 11, 12], //Nematode
-      7227: [0, 1, 3, 4, 5, 6, 7, 9, 11, 12], //Fruitfly
-      4932: [0, 1, 3, 4, 5, 6, 7, 9, 11, 12], //Yeast
-      284812: [0, 1, 3, 4, 5, 6, 7, 9, 10, 11] //S.Pombe
+      9598: [0, 1, 3, 4, 5, 7, 8, 10], //Chimp
+      9544: [0, 1, 3, 4, 5, 7, 8, 10], //Macaque
+      10090: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], //Mouse
+      10116: [0, 1, 3, 4, 5, 7, 8, 10], //Rat
+      9615: [0, 1, 3, 4, 5, 6, 7, 8, 10], //Dog
+      9913: [0, 1, 3, 4, 5, 7, 8, 10], //Cattle
+      9031: [0, 1, 3, 4, 5, 6, 7, 8, 10], //Chicken
+      8364: [0, 1, 3, 4, 5, 6, 7, 8, 10], //Xenopus
+      7955: [0, 1, 3, 4, 5, 6, 7, 8, 10, 11], //Zebrafish
+      6239: [0, 1, 3, 4, 5, 6, 8, 10], //Nematode
+      7227: [0, 1, 3, 4, 5, 6, 8, 10], //Fruitfly
+      4932: [0, 1, 3, 4, 5, 6, 8, 10], //Yeast
+      284812: [0, 1, 3, 4, 5, 6, 8, 9, 10], //S.Pombe
+      9685: [0, 1, 3, 4, 5, 7, 8], //Cat
+      9823: [0, 1, 3, 4, 5, 7, 8,], //Pig
+      13616: [0, 1, 3, 4, 5, 7, 8, 10], //Opossum
+      9258: [0, 1, 3, 4, 5, 7, 8, 10], //Platypus
+      28377: [0, 1, 3, 4, 5, 6, 7, 8,], //Anole lizard
+      9796: [1, 3, 4, 5, 7, 8,], //Horse
     };
 
     this.queryTaxID = this.querySpecies[0];
@@ -518,7 +518,7 @@ class HCOPFormCtrl {
   submitReportQueue(params) {
     const ctrl = this;
     ctrl.reportQueue.enqueue(
-      function(params) {
+      function (params) {
         let thisDataSet = this.dataset;
         let thisComplete = this.complete;
         return ctrl._HCOPService
@@ -568,7 +568,7 @@ class HCOPFormCtrl {
         const ctrl = this;
         const query = this.queries[i];
         this.nameQueue.enqueue(
-          function(params) {
+          function (params) {
             return ctrl._HCOPService
               .getMatchingNames(params)
               .then(data => {
@@ -607,7 +607,7 @@ class HCOPFormCtrl {
             const ctrl = this;
             const query = this.queries[i];
             this.symbolQueue.enqueue(
-              function(params) {
+              function (params) {
                 return ctrl._HCOPService
                   .getMatchingSymbols(params)
                   .then(data => {
