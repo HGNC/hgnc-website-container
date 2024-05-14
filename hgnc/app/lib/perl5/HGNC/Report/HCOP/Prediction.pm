@@ -269,14 +269,14 @@ sub _create_evidence {
   my $target_suffix = $query_suffix eq 'a' ? 'b' : 'a';
   my %support_links = (
     ensembl => 'https://www.ensembl.org/%s/multicontigview?s1=%s;g1=%s;gene=%s',
-    homologene => 'https://www.ncbi.nlm.nih.gov/homologene/%s',
-    oma     => 'http://omabrowser.org/cgi-bin/gateway.pl?f=DisplayGroup&p1=%s',
+    # homologene => 'https://www.ncbi.nlm.nih.gov/homologene/%s',
+    oma     => 'https://omabrowser.org/oma/vps/%s/',
     orthodb => 'https://www.orthodb.org/?query=%s',
     panther => 'http://www.pantherdb.org/genes/gene.do?acc=%s',
     zfin => 'http://zfin.org/%s',
     inparanoid =>
 'http://inparanoid8.sbc.su.se/cgi-bin/gene_search.cgi?id=%s&idtype=proteinid&all_or_selection=selection&specieslist=%s&scorelimit=0.05&.submit=Submit+Query&.cgifields=specieslist&.cgifields=idtype&.cgifields=all_or_selection',
-    treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
+    # treefam => 'http://www.treefam.org/family/%s#tabview=tab1',
     hgnc    => '/data/gene-symbol-report/#!/hgnc_id/%s',
     orthomcl => 'https://orthomcl.org/orthomcl/app/record/group/%s',
     phylomedb => 'http://phylomedb.org/phylome_514?id=3&seqid=%s&phyid=514',
