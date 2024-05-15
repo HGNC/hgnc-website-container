@@ -53,7 +53,6 @@ else {
   );
 }
 
-
 if($report->error){
   $r->status(400);
   my $warning = sprintf '<span><strong>%s</strong>: %s</span>', $report->error->{error}, $report->error->{message};
