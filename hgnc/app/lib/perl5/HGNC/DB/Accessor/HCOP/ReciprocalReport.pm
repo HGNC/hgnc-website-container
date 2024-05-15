@@ -65,7 +65,6 @@ sub _build_report {
       }
       $index++;
     }
-    
     my $report = HGNC::Report::HCOP->new(
       db_results => \@data,
       suffix     => 'b'

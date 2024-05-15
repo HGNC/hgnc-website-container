@@ -145,7 +145,7 @@ around BUILDARGS => sub {
     9598   => 'Chimp',
     9606   => 'Human',
     9615   => 'Dog',
-    96151   => 'Dog',
+    96151  => 'Dog',
     9685   => 'Cat',
     9796   => 'Horse',
     9823   => 'Pig',
@@ -158,17 +158,19 @@ around BUILDARGS => sub {
   );
   my %obj_values = (
     db_results         => $params{db_results},
-    species_name       => $tax_id_2_species{ $first_row->{"taxon_$suffix"} },
+    species_name       => $tax_id_2_species{
+      $first_row->{"taxon_$suffix"}
+    },
     tax_id             => $first_row->{"taxon_$suffix"},
     mod_id             => $first_row->{"db_id_$suffix"},
     ensembl_id         => $first_row->{"ensembl_$suffix"},
     ncbi_gene_id       => $first_row->{"entrez_$suffix"},
-    gene_symbol        => $first_row->{"symbol_$suffix"},
-    gene_symbol_source => $first_row->{"symbol_source_$suffix"},
-    gene_name          => $first_row->{"name_$suffix"},
-    gene_name_source   => $first_row->{"source_name_$suffix"},
-    locus_type         => $first_row->{"locus_type_$suffix"},
-    locus_type_source  => $first_row->{"locus_source_$suffix"},
+    gene_symbol        => $first_row->{"symbol_$suffix"} || 'NOVEL GENE',
+    gene_symbol_source => $first_row->{"symbol_source_$suffix"} || 'NA',
+    gene_name          => $first_row->{"name_$suffix"} || 'NOVEL GENE',
+    gene_name_source   => $first_row->{"source_name_$suffix"} || 'NA',
+    locus_type         => $first_row->{"locus_type_$suffix"} || 'NOT KNOWN',
+    locus_type_source  => $first_row->{"locus_source_$suffix"} || 'NA',
     class              => $first_row->{"class_$suffix"},
     chrom_location     => $first_row->{"chr_$suffix"},
     predictions        => HGNC::Report::HCOP::Predictions->new(
