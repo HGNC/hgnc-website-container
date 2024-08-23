@@ -113,7 +113,7 @@ div#cookie-bar {
   background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ecd894', endColorstr='#fab700', GradientType=0);
   border: 1px solid #ccc;
   border-radius: 4px 4px 4px 4px;
   margin-bottom: 5px;
@@ -144,12 +144,12 @@ div#cookie-bar {
   background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ecd894', endColorstr='#fab700', GradientType=0);
   border: none;
   border-radius: 0;
 }
 
-.jumbotron > .container {
+.jumbotron>.container {
   padding-top: 15px;
   padding-bottom: 25px;
 }
@@ -189,6 +189,7 @@ div#cookie-bar {
 .home .stats-link h2 {
   color: #003366;
 }
+
 .home .stats-link .table th.center-text,
 .home .stats-link .table td.center-text {
   text-align: center;
@@ -237,7 +238,7 @@ div#cookie-bar {
   color: #cf9e56;
 }
 
-.home .services-block > div {
+.home .services-block>div {
   background-color: #c2d0de;
   color: #3e6386;
   display: inline-block;
@@ -261,7 +262,7 @@ div.page {
   box-sizing: border-box;
 }
 
-.jumbotron > .container {
+.jumbotron>.container {
   height: 100%;
   position: relative;
 }
@@ -275,11 +276,12 @@ div.page {
   position: absolute;
   top: 50%;
   box-sizing: border-box;
-  -ms-transform: translate(-10px, -50%); /* IE 9 */
+  -ms-transform: translate(-10px, -50%);
+  /* IE 9 */
   transform: translate(-10px, -50%);
 }
 
-.page > .container {
+.page>.container {
   background-color: #fff;
 }
 
@@ -302,6 +304,20 @@ div.page {
   top: 50px;
   right: 0;
   left: 0;
+}
+
+.jumbotron .game-notice {
+  margin-top: 5px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.jumbotron .game-notice span {
+  color: #fff;
+}
+
+.jumbotron .game-notice a {
+  color: #FFC21B;
 }
 
 .jumbotron .survey-container {
@@ -333,6 +349,7 @@ div.page {
     font-size: 24px;
     display: block;
   }
+
   .jumbotron .search-bar .styled-select {
     border: none;
     border-radius: 0;
@@ -372,8 +389,8 @@ div.page {
     height: 52px;
   }
 
-  .input-group-btn:last-child > .btn,
-  .input-group-btn:last-child > .btn-group {
+  .input-group-btn:last-child>.btn,
+  .input-group-btn:last-child>.btn-group {
     margin-left: 0;
   }
 
@@ -409,7 +426,7 @@ div.page {
     font-size: 16px;
   }
 
-  .jumbotron div.search-bar div.input-group > input.form-control {
+  .jumbotron div.search-bar div.input-group>input.form-control {
     border-radius: 0;
     width: 100%;
     height: 53px;
@@ -423,14 +440,18 @@ div.page {
     transition: none;
   }
 
-  .jumbotron div.search-bar .input-group > div.input-group-btn {
+  .jumbotron div.search-bar .input-group>div.input-group-btn {
     width: 52px;
   }
 
-  .jumbotron div.search-bar .input-group > div.input-group-btn > button.btn {
+  .jumbotron div.search-bar .input-group>div.input-group-btn>button.btn {
     height: 53px;
     width: 52px;
     font-size: 16px;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 1.8rem;
   }
 
   .input-group-addon.help {
@@ -450,9 +471,9 @@ div.page {
 
   .jumbotron header .message-banner {
     top: 38px;
-  }  
+  }
 
-  .jumbotron > .container {
+  .jumbotron>.container {
     padding-top: 25px;
     padding-bottom: 25px;
   }
@@ -468,6 +489,10 @@ div.page {
 
   .jumbotron .tag-line {
     font-size: 28px;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 2rem;
   }
 
   .home .services-block {
@@ -488,6 +513,7 @@ div.page {
 }
 
 @media (min-width: 992px) {
+
   .jumbotron div.search-bar,
   .jumbotron div.updated {
     width: 800px;
@@ -504,6 +530,10 @@ div.page {
 
   .jumbotron .tag-line {
     font-size: 32px;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 2.4rem;
   }
 }
 
@@ -530,7 +560,8 @@ div.page {
     position: absolute;
     top: 50%;
     box-sizing: border-box;
-    -ms-transform: translateY(-100%); /* IE 9 */
+    -ms-transform: translateY(-100%);
+    /* IE 9 */
     transform: translateY(-100%);
   }
 }
@@ -550,10 +581,12 @@ div.page {
 }
 
 @media (max-height: 400px) {
-  .gc-death-shroud, .gc-window {
-    padding-top:initial;
+
+  .gc-death-shroud,
+  .gc-window {
+    padding-top: initial;
   }
-  
+
   .jumbotron .hgnc-logo-block {
     width: 200px;
   }
@@ -575,7 +608,7 @@ div.page {
   }
 
   .jumbotron .search-bar .search button.btn {
-    height:30px
+    height: 30px
   }
 
   .search .btn .glyphicon {
@@ -602,9 +635,13 @@ div.page {
     text-align: center;
   }
 
+  .jumbotron .game-notice {
+    margin-top: 0;
+  }
+
 }
 
-@media (max-width: 570px){
+@media (max-width: 570px) {
   .jumbotron .survey-container {
     width: 320px;
   }
@@ -615,7 +652,7 @@ div.page {
   }
 }
 
-@media (max-width: 320px){
+@media (max-width: 320px) {
   .jumbotron .survey-container p {
     font-size: 10px;
     text-align: center;
@@ -623,6 +660,10 @@ div.page {
 
   .jumbotron .survey-container {
     width: 200px;
+  }
+
+  .jumbotron .game-notice {
+    font-size: 1.0rem;
   }
 }
 
@@ -642,17 +683,17 @@ div.page {
 }
 
 .jumbotron .search-bar .styled-select select {
-	background: transparent url(/img/icon/vgnc-select-arrow.svg) 95% 50% no-repeat;
-	background-size: 10px;
-	color: #41924b;
+  background: transparent url(/img/icon/vgnc-select-arrow.svg) 95% 50% no-repeat;
+  background-size: 10px;
+  color: #41924b;
 }
 
 .jumbotron .search-bar .styled-select select {
-	color: #41924b;
+  color: #41924b;
 }
 
 .jumbotron .search-bar .search button.btn {
-	color: #41924b;
+  color: #41924b;
 }
 
 .home header {
@@ -660,7 +701,7 @@ div.page {
 }
 
 .home .stats-link {
-	color: #41924b;
+  color: #41924b;
 }
 
 .home .stats-link h2 {
@@ -668,11 +709,11 @@ div.page {
 }
 
 .jumbotron .tag-line {
-	font-size: 26px;
+  font-size: 26px;
 }
 
 div.grantinfo p {
-	font-size: 13px;
+  font-size: 13px;
 }
 
 a.tag {

@@ -6,15 +6,11 @@
 @font-face {
   font-family: "EBI-Conceptual";
   src: url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.eot");
-  src: url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.svg#EBI-Conceptual")
-      format("svg"),
-    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.svg#EBI-Conceptual") format("svg"),
+    url("/fonts/ebi/EBI-Conceptual/fonts/EBI-Conceptual.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -23,15 +19,11 @@
 @font-face {
   font-family: "EBI-Functional";
   src: url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.eot");
-  src: url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.svg#EBI-Functional")
-      format("svg"),
-    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.svg#EBI-Functional") format("svg"),
+    url("/fonts/ebi/EBI-Functional/fonts/EBI-Functional.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -40,15 +32,11 @@
 @font-face {
   font-family: "EBI-Generic";
   src: url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.eot");
-  src: url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.svg#EBI-Generic")
-      format("svg"),
-    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.svg#EBI-Generic") format("svg"),
+    url("/fonts/ebi/EBI-Generic/fonts/EBI-Generic.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -57,15 +45,11 @@
 @font-face {
   font-family: "EBI-Species";
   src: url("/fonts/ebi/EBI-Species/fonts/EBI-Species.eot");
-  src: url("/fonts/ebi/EBI-Species/fonts/EBI-Species.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-Species/fonts/EBI-Species.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.svg#EBI-Species")
-      format("svg"),
-    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.svg#EBI-Species") format("svg"),
+    url("/fonts/ebi/EBI-Species/fonts/EBI-Species.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -74,15 +58,11 @@
 @font-face {
   font-family: "EBI-SocialMedia";
   src: url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.eot");
-  src: url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.svg#EBI-SocialMedia")
-      format("svg"),
-    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.svg#EBI-SocialMedia") format("svg"),
+    url("/fonts/ebi/EBI-SocialMedia/fonts/EBI-SocialMedia.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -91,15 +71,11 @@
 @font-face {
   font-family: "EBI-FileFormats";
   src: url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.eot");
-  src: url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.svg#EBI-Functional")
-      format("svg"),
-    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.svg#EBI-Functional") format("svg"),
+    url("/fonts/ebi/EBI-FileFormats/fonts/EBI-FileFormats.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -108,15 +84,11 @@
 @font-face {
   font-family: "EBI-Chemistry";
   src: url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.eot");
-  src: url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.eot?#iefix")
-      format("embedded-opentype"),
-    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.woff")
-      format("woff"),
+  src: url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.woff") format("woff"),
     local("☺"),
-    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.svg#EBI-Chemistry")
-      format("svg"),
-    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.ttf")
-      format("truetype");
+    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.svg#EBI-Chemistry") format("svg"),
+    url("/fonts/ebi/EBI-Chemistry/fonts/EBI-Chemistry.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -252,7 +224,7 @@ div#cookie-bar {
   background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ecd894', endColorstr='#fab700', GradientType=0);
   border-color: #ccc;
   border-left: none;
   padding: 4px 10px 4px 10px;
@@ -284,7 +256,7 @@ div#cookie-bar {
   background: -moz-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: -webkit-linear-gradient(top, #ecd894 0%, #fab700 100%);
   background: linear-gradient(to bottom, #ecd894 0%, #fab700 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ecd894', endColorstr='#fab700',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ecd894', endColorstr='#fab700', GradientType=0);
   border: 1px solid #ccc;
   border-radius: 4px 0 0 4px;
 }
@@ -312,16 +284,13 @@ div#cookie-bar {
   font-weight: bold;
   cursor: pointer;
 }
+
 .navbar-genenames .navbar-form .styled-select,
 .navbar-genenames .navbar-form .styled-select select {
   width: 120px;
 }
 
-.navbar-genenames
-  .navbar-collapse.collapse.in
-  .navbar-form
-  .styled-select
-  select {
+.navbar-genenames .navbar-collapse.collapse.in .navbar-form .styled-select select {
   width: 275px;
 }
 
@@ -346,42 +315,44 @@ div#cookie-bar {
 .navbar-genenames .navbar-nav {
   width: 100%;
 }
-.navbar-genenames .navbar-nav > li {
+
+.navbar-genenames .navbar-nav>li {
   border-left: 1px solid #001a33;
 }
 
-.navbar-genenames .navbar-nav > li > a {
+.navbar-genenames .navbar-nav>li>a {
   border-left: 1px solid #194775;
   padding: 8px;
   color: #fff;
 }
 
-.navbar-genenames .navbar-nav > li > a:hover,
-.navbar-genenames .navbar-nav > li.open > a,
-.navbar-genenames .navbar-nav > li.open > a:focus,
-.navbar-genenames .navbar-nav > li.open > a:hover,
-.navbar-genenames .navbar-nav > li > a:focus {
+.navbar-genenames .navbar-nav>li>a:hover,
+.navbar-genenames .navbar-nav>li.open>a,
+.navbar-genenames .navbar-nav>li.open>a:focus,
+.navbar-genenames .navbar-nav>li.open>a:hover,
+.navbar-genenames .navbar-nav>li>a:focus {
   border-bottom: 2px solid #337ab7;
   padding-top: 6px;
   background-color: #001a33;
   color: #fff;
 }
 
-.navbar-genenames .navbar-nav > li.request {
+.navbar-genenames .navbar-nav>li.request {
   float: none;
   display: block;
   overflow: hidden;
   border-left: 0;
 }
-.navbar-genenames .navbar-nav > li.request > a {
+
+.navbar-genenames .navbar-nav>li.request>a {
   /*color: #fab700;*/
   color: #ffc21b;
   border-left: 0;
   float: right;
 }
 
-.navbar-genenames .navbar-collapse.collapse.in .navbar-nav > li.request,
-.navbar-genenames .navbar-collapse.collapse.in .navbar-nav > li.request > a {
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav>li.request,
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav>li.request>a {
   float: left;
   border-left-color: #fab700;
   border-left-style: none;
@@ -389,7 +360,7 @@ div#cookie-bar {
   width: 100%;
 }
 
-.navbar-genenames .navbar-nav > li.request > a:hover {
+.navbar-genenames .navbar-nav>li.request>a:hover {
   border-bottom: 2px solid #fab700;
   padding-top: 6px;
 }
@@ -399,43 +370,18 @@ div#cookie-bar {
   font-weight: bold;
 }
 
-.navbar-genenames
-  .navbar-collapse.collapse
-  .navbar-nav
-  .dropdown-menu
-  > li
-  > a:hover,
-.navbar-genenames
-  .navbar-collapse.collapse
-  .navbar-nav
-  .dropdown-menu
-  > li
-  > a:focus {
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:hover,
+.navbar-genenames .navbar-collapse.collapse .navbar-nav .dropdown-menu>li>a:focus {
   background-color: #003366;
   color: #fff;
 }
 
-.navbar-genenames
-  .navbar-collapse.collapse.in
-  .navbar-nav
-  .dropdown-menu
-  > li
-  > a {
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a {
   color: #fff;
 }
 
-.navbar-genenames
-  .navbar-collapse.collapse.in
-  .navbar-nav
-  .dropdown-menu
-  > li
-  > a:hover,
-.navbar-genenames
-  .navbar-collapse.collapse.in
-  .navbar-nav
-  .dropdown-menu
-  > li
-  > a:focus {
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a:hover,
+.navbar-genenames .navbar-collapse.collapse.in .navbar-nav .dropdown-menu>li>a:focus {
   color: #333;
   background-color: #fff;
 }
@@ -462,7 +408,8 @@ header .warning-banner {
 }
 
 header .message-banner {
-  background-color: #fab800;
+  /* background-color: #fab800; */
+  background-color: #FFC21C;
   color: #fff;
   text-align: center;
 }
@@ -471,7 +418,7 @@ header.nl-header {
   border-bottom: none;
 }
 
-header > .navbar {
+header>.navbar {
   border-bottom: 1px solid #001a33;
   margin-bottom: 0;
 }
@@ -525,6 +472,7 @@ header > .navbar {
 .x-ng-cloak {
   display: none !important;
 }
+
 /*csslint unqualified-attributes: true*/
 
 a.external::after {
@@ -536,7 +484,7 @@ a.external::after {
   border-color: #003366;
 }
 
-.panel-primary > .panel-heading {
+.panel-primary>.panel-heading {
   background-color: #003366;
   border-color: #003366;
 }
@@ -545,7 +493,7 @@ a.external::after {
   border-color: #dee0e2;
 }
 
-.panel-default > .panel-heading {
+.panel-default>.panel-heading {
   color: #3d3d3d;
   font-size: 16px;
   font-weight: bold;
@@ -557,12 +505,12 @@ a.external::after {
   color: #3d3d3d !important;
 }
 
-.panel-primary > .panel-heading a {
+.panel-primary>.panel-heading a {
   color: #fab800 !important;
 }
 
-.panel-primary > .panel-heading a:hover,
-.panel-primary > .panel-heading a:focus {
+.panel-primary>.panel-heading a:hover,
+.panel-primary>.panel-heading a:focus {
   color: #ffd258 !important;
 }
 
@@ -591,6 +539,7 @@ a.external::after {
 .bracket::before {
   content: "(";
 }
+
 .bracket::after {
   content: ")";
 }
@@ -634,20 +583,20 @@ table .stripe {
   border-color: #003366;
 }
 
-.panel-primary > .panel-heading {
+.panel-primary>.panel-heading {
   background-color: #003366;
   border-color: #003366;
 }
 
-.table > thead {
+.table>thead {
   background-color: #dee0e2;
 }
 
-.table > tfoot {
+.table>tfoot {
   background-color: #dee0e2;
 }
 
-.panel > .table-responsive > .table {
+.panel>.table-responsive>.table {
   margin-bottom: 20px;
 }
 
@@ -681,6 +630,7 @@ footer .footer-bottom {
 .grantinfo p {
   text-align: center;
 }
+
 .social-media {
   font-size: 20px;
   margin-right: 5px;
@@ -701,11 +651,13 @@ a.footerlogoshref:hover {
   margin-bottom: 10px;
   margin-top: 10px;
 }
+
 .copyright-block,
 .footer-logo-block {
   display: block;
   margin: 0 auto 0 auto;
 }
+
 .footer-logo-block {
   width: 290px;
   margin-bottom: 10px;
@@ -715,6 +667,7 @@ footer .footer-brand {
   width: 82px;
   margin-bottom: 10px;
 }
+
 footer .home-link:hover,
 footer .home-link:focus {
   text-decoration: none;
@@ -770,23 +723,27 @@ span.copyright {
   width: 300px;
   padding-top: 10px;
 }
+
 .second-logo-group {
   display: block;
   margin: auto;
   width: 175px;
 }
+
 .third-logo-group {
   display: block;
   margin: auto;
   width: 236px;
 }
+
 .last-logo-group {
   display: block;
   margin: auto;
   width: 174px
 }
 
-@media (min-width: 324px){
+@media (min-width: 324px) {
+
   .gcbr,
   .ebi-logo,
   .second-logo-group {
@@ -797,17 +754,19 @@ span.copyright {
   }
 }
 
-@media (min-width: 540px){
+@media (min-width: 540px) {
   .footer-logo-block {
     width: 508px;
     margin-bottom: 10px;
   }
+
   .third-logo-group {
     display: inline;
     margin-left: 0;
     margin-right: 0;
     width: auto;
   }
+
   /* .last-logo-group {
     display: inline;
     margin-left: 0;
@@ -816,7 +775,7 @@ span.copyright {
   } */
 }
 
-@media (min-width: 750px){
+@media (min-width: 750px) {
   .last-logo-group {
     display: inline;
     margin-left: 0;
@@ -829,7 +788,7 @@ span.copyright {
   }
 }
 
-@media (min-width: 768px){
+@media (min-width: 768px) {
   .footer-logo-block {
     width: 720px;
   }
