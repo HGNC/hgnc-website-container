@@ -1,5 +1,5 @@
 # hgnc-website-container
-Contains the live HGNC website
+Contains the live HGNC website.
 
 To use this repo you will need to clone. DO NOT DEVELOP ON THIS BRANCH AS IT IS THE LIVE SITE.
 To develop the site please use the dev branch.
