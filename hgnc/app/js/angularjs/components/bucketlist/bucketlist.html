@@ -1,0 +1,10 @@
+<div us-spinner ng-style="vm.spinnerContainerStyle" spinner-on="vm.loading" ng-show="vm.loading"></div>
+
+<div class="row">
+    <span class="col-xs-10 col-md-6"><strong>File</strong></span>
+    <span class="col-xs-2 col-md-6"><strong>Size</strong></span>
+</div>
+<div id="archive-{{archive.id}}" class="archive-file row" ng-repeat="archive in vm.data">
+    <span class="col-xs-10 col-md-6"><a ng-href="https://storage.googleapis.com/{{vm.bucket}}{{archive.path}}" ><strong ng-bind="archive.file"></strong></a></span>
+    <span class="col-xs-2 col-md-6" ng-bind="archive.size"></span>
+</div>

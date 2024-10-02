@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-controller="DownloadFilesCtrl as vm">
+  <head>
+    {% include gtag-head-script.html %} {% include meta-tags.html %}
+    <title>
+      Statistics &amp; download files | HUGO Gene Nomenclature Committee
+    </title>
+    <meta
+      name="Description"
+      content="The HUGO Gene Nomenclature Committee (HGNC) Data Archive page provides access to all of our past data files, including gene symbols, names, aliases, and more."
+    />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      media="all"
+      href="/css/data-archive-bf.css"
+    />
+  </head>
+  <body>
+    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+    <div class="page">
+        {% include bootstrap-masthead.html %}
+
+        <div id="main" class="container">
+            <h1 class="title">Data Archive</h1>
+        </div>
+
+        <hgnc-footer></hgnc-footer>
+    </div>
+    <!-- /#page-inner, /#page -->
+    <script type="text/javascript" src="/js/data-archive-bf.js"></script>
+  </body>
+</html>
