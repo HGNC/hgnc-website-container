@@ -1,95 +1,18 @@
 ---
 layout:     default
 no_toc:     false
-title:      HGNC complete set archive
+title:      HGNC data archive help
 date:       2021-06-10
-mod_date:   Thursday, June 10, 2021
+mod_date:   Wednesday, Oct 02, 2024
 author:     Kristian Gray
 editor:     Kristian Gray
 published:  true
 ---
-## Archive directory structure
+
 The HGNC now archive the complete HGNC dataset file (both tab separated and
-JSON formats) each month and each quarter. You may find these files in the
-[archive][1] section of our FTP site. Within this area of the FTP site we
-provide an archive of past complete HGNC datasets and withdrawn files.
+JSON formats) for each month and each quarter and store them in our Google Cloud Storage Bucket.
 
-<figure>
-  <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
-archive/
-├── monthly/
-│   ├── json/
-│   │   ├── hgnc_complete_set_2020-07-01.json
-│   │   ├── hgnc_complete_set_2020-08-01.json
-│   │   ├── hgnc_complete_set_2020-09-01.json
-│   │   ├── hgnc_complete_set_2020-10-01.json
-│   │   ├── hgnc_complete_set_2020-11-01.json
-│   │   ├── hgnc_complete_set_2021-01-01.json
-│   │   ├── hgnc_complete_set_2021-02-01.json
-│   │   ├── hgnc_complete_set_2021-03-01.json
-│   │   ├── hgnc_complete_set_2021-04-01.json
-│   │   ├── hgnc_complete_set_2021-05-01.json
-│   │   ├── hgnc_complete_set_2021-06-01.json
-│   │   ├── withdrawn_2020-09-01.json
-│   │   ├── withdrawn_2020-10-01.json
-│   │   ├── withdrawn_2020-11-01.json
-│   │   ├── withdrawn_2021-01-01.json
-│   │   ├── withdrawn_2021-02-01.json
-│   │   ├── withdrawn_2021-03-01.json
-│   │   ├── withdrawn_2021-04-01.json
-│   │   ├── withdrawn_2021-05-01.json
-│   │   └── withdrawn_2021-06-01.json
-│   └── tsv/
-│       ├── hgnc_complete_set_2020-07-01.txt
-│       ├── hgnc_complete_set_2020-08-01.txt
-│       ├── hgnc_complete_set_2020-09-01.txt
-│       ├── hgnc_complete_set_2020-10-01.txt
-│       ├── hgnc_complete_set_2020-11-01.txt
-│       ├── hgnc_complete_set_2021-01-01.txt
-│       ├── hgnc_complete_set_2021-02-01.txt
-│       ├── hgnc_complete_set_2021-03-01.txt
-│       ├── hgnc_complete_set_2021-04-01.txt
-│       ├── hgnc_complete_set_2021-05-01.txt
-│       ├── hgnc_complete_set_2021-06-01.txt
-│       ├── withdrawn_2020-09-01.txt
-│       ├── withdrawn_2020-10-01.txt
-│       ├── withdrawn_2020-11-01.txt
-│       ├── withdrawn_2021-01-01.txt
-│       ├── withdrawn_2021-02-01.txt
-│       ├── withdrawn_2021-03-01.txt
-│       ├── withdrawn_2021-04-01.txt
-│       ├── withdrawn_2021-05-01.txt
-│       └── withdrawn_2021-06-01.txt
-└── quarterly/
-    ├── json/
-    │   ├── hgnc_complete_set_2020-07-01.json
-    │   ├── hgnc_complete_set_2020-10-01.json
-    │   ├── hgnc_complete_set_2021-01-01.json
-    │   ├── hgnc_complete_set_2021-04-01.json
-    │   ├── withdrawn_2020-10-01.json
-    │   ├── withdrawn_2021-01-01.json
-    │   └── withdrawn_2021-04-01.json
-    └── tsv/
-        ├── hgnc_complete_set_2020-07-01.txt
-        ├── hgnc_complete_set_2020-10-01.txt
-        ├── hgnc_complete_set_2021-01-01.txt
-        ├── hgnc_complete_set_2021-04-01.txt
-        ├── withdrawn_2020-10-01.txt
-        ├── withdrawn_2021-01-01.txt
-        └── withdrawn_2021-04-01.txt
-  </pre>
-  <figcaption class="text-center">Figure 1: A snapshot of the directory structure from 2021-06-07.</figcaption>
-</figure>
-
-
-The root directory for the archive contains two directories, [monthly][2] and
-[quarterly][3] and both contain two more directories for the file format of
-json and tsv where json refers to the JavaScript Object Notation format and tsv
-refers to text files that are separated using a tab (Tab Separated Variables).
-Under the file format named directories, you will then find the archived files
-in the file format you have chosen (see fig. 1).
-
-## Archive files
+## File fields/columns information
 
 The monthly files are produced on the 1st of every month while the quarterly
 files are produced on the 1st of Jan, Apr, Jul & Oct. If a monthly file is over
@@ -100,10 +23,7 @@ please use the quarterly files.
 There are essentially two types of data file (excluding the file format type)
 of hgnc_complete_set and withdraw. The hgnc_complete_set is a set of all
 approved gene symbol reports found on the GRCh38 reference and the alternative
-reference loci (see fig. 2 for a list of columns/headings). The withdrawn file
-contains all gene symbol reports that are no longer approved. Either the
-symbol has been withdrawn or merged/split into another report (see fig. 3 for
-a list of columns/headings).
+reference loci (see fig. 1 for a list of columns/headings). 
 
 <figure>
 <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -256,9 +176,12 @@ mane_select              = NCBI and Ensembl transcript IDs/acessions
                            represents the biology of the gene. The IDs are
                            delimited by |.
 </pre>
-<figcaption class="text-center">Figure 2: Columns/headings within the hgnc_complete_set files.</figcaption>
+<figcaption class="text-center">Figure 1: Columns/headings within the hgnc_complete_set files.</figcaption>
 </figure>
 
+The withdrawn file contains all gene symbol reports that are no longer approved. Either the
+symbol has been withdrawn or merged/split into another report (see fig. 2 for
+a list of columns/headings).
 
 <figure>
 <pre class="center-block" style="background: rgba(238,238,238,0.92); color: #000;">
@@ -271,25 +194,28 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
                         their will be more than one replacement and they will be
                         comma separated.
 </pre>
-<figcaption class="text-center">Figure 3: Columns/headings within the withdrawn files.</figcaption>
+<figcaption class="text-center">Figure 2: Columns/headings within the withdrawn files.</figcaption>
 </figure>
 
-## Quick links to HGNC full set files.
-* [Current tab separated hgnc_complete_set file][2]
-* [Current JSON format hgnc_complete_set file][3]
-* [Current tab separated withdrawn file][4]
-* [Current JSON format withdrawn file][5]
-* [Monthly tab separated archived files][6]
-* [Monthly JSON format archived files][7]
-* [Quarterly tab separated archived files][8]
-* [Quarterly JSON format archived files][9]
+## Archive files location
+* Monthly files:
+  * [Tab separated files][1]
+  * [JSON files][2]
+* Quarterly files:
+  * [Tab separated files][3]
+  * [JSON files][4]
 
-[1]: //ftp.ebi.ac.uk%/pub/databases/genenames/hgnc/archive/
-[2]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt
-[3]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/hgnc_complete_set.json
-[4]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/tsv/withdrawn.txt
-[5]: //g-a8b222.dd271.03c0.data.globus.org/pub/databases/genenames/hgnc/json/withdrawn.json
-[6]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/
-[7]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/
-[8]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/
-[9]: //ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/
+## Quick links to current HGNC current release files.
+* [Current tab separated hgnc_complete_set file][5]
+* [Current JSON format hgnc_complete_set file][6]
+* [Current tab separated withdrawn file][7]
+* [Current JSON format withdrawn file][8]
+
+[1]: /download/archive/monthly/tsv/
+[2]: /download/archive/monthly/json/
+[3]: /download/archive/quarterly/tsv/
+[4]: /download/archive/quarterly/json/
+[5]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+[6]: //storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json
+[7]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt
+[8]: //storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json

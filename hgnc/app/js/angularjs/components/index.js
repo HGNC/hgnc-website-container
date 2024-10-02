@@ -59,4 +59,10 @@ compMod.component("displayXmlCode", DisplayXMLCode);
 import DisplayJSON from "./display-json/display-json.component";
 compMod.component("displayJson", DisplayJSON);
 
+import GetBucketList from "./bucketlist/bucketlist.service";
+compMod.service("GetBucketList", GetBucketList);
+
+import BucketList from "./bucketlist/bucketlist.component";
+compMod.component("bucketList", BucketList);
+
 export default compMod;
