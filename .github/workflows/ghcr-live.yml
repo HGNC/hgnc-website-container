@@ -2,23 +2,18 @@ name: Docker Image CI
 
 on:
   push:
-    branches: [ "hgnc-live" ]
-  
-
+    branches: ["hgnc-live"]
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-    - name: Get repo
-      uses: actions/checkout@v3
-      with:
+      - name: Get repo
+        uses: actions/checkout@v3
+        with:
           submodules: recursive
           token: ${{ secrets.GH_PAT }}
-    - name: Build and release the Docker image
-      run: |
+      - name: Build and release the Docker image
+        run: |
           export CR_PAT=${{ secrets.GHCR_PAT }}
           echo $CR_PAT | docker login ghcr.io -u KrisGray --password-stdin
           docker build . --tag ghcr.io/hgnc/hgnc-website-container:live
