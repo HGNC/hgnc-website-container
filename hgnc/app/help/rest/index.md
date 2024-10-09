@@ -3,7 +3,7 @@ layout: default
 title: REST web-service help
 description: The HUGO Gene Nomenclature Committee (HGNC) REST web-service is a convenient and quick way of searching and fetching data from our database within a script/program. Users may request results as either XML or JSON making our data easier to parse.
 date: 2016-06-14
-mod_date: Wednesday, July 29, 2020
+mod_date: Wednesday, October 9, 2024
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -31,14 +31,14 @@ published: true
 <p>The <strong>fetch</strong> request is the main request to retrieve particular records for the server that will return back all the fields as seen in the "storedFields" section of the <strong>info</strong> response. The <strong>fetch</strong> method requires the user to add the queriable field (as seen in the "searchableFields" section of the <strong>info</strong>) and the query term to the url. As seen below:</p>
 <p><a href="/rest/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a></p>
 <p><strong>Fetch</strong> will not accept wildcards or multiple queries and will only accept a <code>field/term</code>. This does not mean that only one record will be returned however as it is allowed to ask for all records with an approved symbol (ie <a href="/rest/fetch/status/Approved" title="https://rest.genenames.org/fetch/status/Approved">https://rest.genenames.org/fetch/status/Approved</a>). Please note that this query will take a longer time to respond and will return a large amount of data (ie 38000 records). If the term contains spaces then the term will have to be quoted with double quotes like "A-kinase anchor protein, 350kDa". The quotes and spaces must be URL encoded so the " needs to be %22 and spaces need to be replaced to %20 which would create a URL like the following:</p>
-<p><a href="/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22">https://rest.genenames.org/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22</a></p>
+<p><a href="/rest/fetch/symbol/BRAF">https://rest.genenames.org/fetch/symbol/BRAF</a></p>
 <p>Below are examples of a JSON and an XML response:</p>
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">JSON output</span>
-  <display-json data-json-src="'/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-json>
+  <display-json data-json-src="'/rest/fetch/symbol/BRAF'"></display-json>
 </div>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;"><span style="color: #000; font-weight: bold;">XML output</span>
-  <display-xml-code data-xml-src="'/rest/fetch/alias_name/%22A-kinase%20anchor%20protein,%20350kDa%22'"></display-xml-code>
+  <display-xml-code data-xml-src="'/rest/fetch/symbol/BRAF'"></display-xml-code>
 </div>
 
 <h3>"<code>search</code>" request</h3>
@@ -495,7 +495,7 @@ published: true
 <a href="/vgnc">VGNC (vertebrate.genenames.org)</a>
 data with the REST API using the same request types mentioned above in the
 <a href="/help/rest/#!/#tocAnchor-1-1-1">info request</a>,
-<a href="/help/rest/#!/#tocAnchor-1-1-2">fetch request</a> %amp;
+<a href="/help/rest/#!/#tocAnchor-1-1-2">fetch request</a> &amp;
 <a href="/help/rest/#!/#tocAnchor-1-1-3">search request</a> sections. Just
 prefix the request type with <code>vgnc/</code> and you will be
 searching and retrieving records within the VGNC sister site</p>
@@ -540,7 +540,7 @@ about fetch please see the HGNC <a href="/help/rest/#!/#tocAnchor-1-1-2">fetch
 request</a> section above.</p>
 
 <p>Below are examples of fetch results for
-<a href="/rest/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a>
+<a href="/vgnc/rest/fetch/symbol/ZNF3">https://rest.genenames.org/fetch/symbol/ZNF3</a>
 when using the Accept header for XML and JSON (see <a href="/help/rest/#!/#tocAnchor-1-11">
 Content type</a>).</p>
 
@@ -562,8 +562,8 @@ information about <strong>search</strong> see the HGNC
 <a href="/help/rest/#!/#tocAnchor-1-1-3">search request</a> section above.</p>
 
 <p>Below are examples of a JSON and an XML response for the query
-<a href="/rest/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685">
-https://rest.genenames.org/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685</a></p>
+<a href="/rest/vgnc/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685">
+https://rest.genenames.org/vgnc/search/symbol:RASA*+AND+status:Approved+AND+taxonomy_id:9685</a></p>
 
 <div class="example-code" style="background: rgba(238,238,238,0.92); color: #000;">
   <span style="color: #000; font-weight: bold;">JSON output</span>
