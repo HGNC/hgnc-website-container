@@ -31,17 +31,17 @@ The root path changes from the old FTP server to the new Google Cloud Storage Bu
 | Old locus type TSV    | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/&lt;TYPE&gt;.txt              |
 | New locus type TSV    | &nbsp; storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/&lt;TYPE&gt;.txt   |
 |                       |                                                                                                 |
-| Complete set old JSON | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt                     |
-| Complete set new JSON | &nbsp; storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt          |
+| Complete set old JSON | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.txt                     |
+| Complete set new JSON | &nbsp; storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.txt          |
 |                       |                                                                                                 |
-| Withdrawn old JSON    | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt                             |
-| Withdrawn new JSON    | &nbsp; storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt                  |
+| Withdrawn old JSON    | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.txt                             |
+| Withdrawn new JSON    | &nbsp; storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.txt                  |
 |                       |                                                                                                 |
-| Old locus group JSON  | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_groups/&lt;GROUP&gt;.txt            |
-| New locus group JSON  | &nbsp; storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/&lt;GROUP&gt;.txt |
+| Old locus group JSON  | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_groups/&lt;GROUP&gt;.txt            |
+| New locus group JSON  | &nbsp; storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/&lt;GROUP&gt;.txt |
 |                       |                                                                                                 |
-| Old locus type JSON   | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/&lt;TYPE&gt;.txt              |
-| New locus type JSON   | &nbsp; storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/&lt;TYPE&gt;.txt   |
+| Old locus type JSON   | &nbsp; ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/&lt;TYPE&gt;.txt              |
+| New locus type JSON   | &nbsp; storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/&lt;TYPE&gt;.txt   |
 
 ## Gene group data files
 
