@@ -14,9 +14,9 @@ published:  true
 
 [Genetic Science Learning Center][2] - Introduces basic genetics and aims to help people understand how genetics affects their lives and society.
 
-[Genetics: Gateway to the Future][3] - Explains basic genetics and explores such diverse topics as technology, ethics, forensics, careers in genetics, and genetic diseases.  Also has an interactive game, quiz, and discussion forum. 
+[Genetics: The Future of Medicine][3] - Explains basic genetics and discusses the Human Genome Project and its potential in treatment of diseases. 
 
-[Glossaries of Genome/Human Genetics Terms][4] - Lists links to glossaries of genomics and human genetics terms.
+[Genomics Glossary][4] - Lists links to glossaries of genomics and human genetics terms.
 
 [Human Genome Project Information][5] - Lots of information on the Human Genome Project.  Includes its history, the science behind the project and the social issues that it creates.  You can also print off a free chromosome poster.
 
@@ -24,7 +24,7 @@ Return to [Education Resources][6]
 
 [1]: http://www.dnaftb.org/
 [2]: http://learn.genetics.utah.edu/
-[3]: http://library.thinkquest.org/17109/
-[4]: http://www.kumc.edu/gec/glossary.html
+[3]: https://www.genome.gov/Pages/EducationKit/images/nhgri.pdf
+[4]: https://www.genomicseducation.hee.nhs.uk/glossary/
 [5]: http://www.ornl.gov/sci/techresources/Human_Genome/home.shtml
 [6]: /useful/links/education

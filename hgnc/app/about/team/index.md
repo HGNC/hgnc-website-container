@@ -63,18 +63,6 @@ published: true
     </div>
     <div class="col-sm-4 team-member">
         <div>
-            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Tamsin Jones" src="/img/hgnc/team/jones_tamsin.jpg"
-            />
-        </div>
-        <div style="text-align: center;">
-            <strong class="blue">Gene Nomenclature Advisor</strong>
-        </div>
-        <div style="text-align: center;">
-            <strong class="orange">Tamsin Jones</strong>
-        </div>
-    </div>
-    <div class="col-sm-4 team-member">
-        <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/hgnc/team/gray_kristian.jpg"
             />
         </div>
@@ -96,8 +84,7 @@ published: true
             <p>
                 <strong>Principal Investigators:</strong> Sue Povey (1996-2007), Phyllis McAlpine (1988-1996)</p>
             <p>
-                <strong>Nomenclature Advisors:</strong> Liora Vilmovsky, Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha
-                Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
+                <strong>Nomenclature Advisors:</strong>Tamsin Jones, Liora Vilmovsky, Paul Denny, Matt Wright, Susan Gordon, Tam Sneddon, Kate Sneddon, Ruth Lovering, Varsha Khodiyar, Hester Wain, Audrey Duncanson, Joseph Nahmias, Julia White</p>
             <p>
                 <strong>Bioinformatics Support:</strong> Shradha Mukherjee, Bethan Yates, Michael Lush, Fabrice Ducluzeau, Tina Eyre, John Bowker, John Attwood</p>
             <p>

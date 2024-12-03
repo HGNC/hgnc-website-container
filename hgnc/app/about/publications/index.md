@@ -13,7 +13,8 @@ published: true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2023</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2024</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2023">2023</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2022">2022</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2020">2020</a></strong></td>
@@ -25,11 +26,17 @@ published: true
 </tbody>
 </table>
 
-<h2><a id="recent"></a>2023</h2>
+<h2><a id="recent"></a>2024</h2>
+
+<p>Stamatopoulos K, Bruford E, Campo E, Lefranc MP. <strong>Immunogenetics in hematopathology and hematology: why a common language is important</strong>. Leukemia. 2024 Jul;38(7):1474-1476. DOI: <a href="https://doi.org/10.1038/s41375-024-02260-4">10.1038/s41375-024-02260-4</a>. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11216993/">PMC11216993</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38664547/">38664547</a></p>
+
+<h2><a id="2023"></a>2023</h2>
+
+<p>Stefanucci L, Collins J, Sims MC, Barrio-Hernandez I, Sun L, Burren OS, Perfetto L, Bender I, Callahan TJ, Fleming K, Guerrero JA, Hermjakob H, Martin MJ, Stephenson J, Paneerselvam K, Petrovski S, Porras P, Robinson PN, Wang Q, Watkins X, Frontini M, Laskowski RA, Beltrao P, Di Angelantonio E, Gomez K, Laffan M, Ouwehand WH, Mumford AD, Freson K, Carss K, Downes K, Gleadall N, Megy K, Bruford E, Vuckovic D. <strong>The effects of pathogenic and likely pathogenic variants for inherited hemostasis disorders in 140 214 UK Biobank participants</strong>. Blood. 2023 Dec 14;142(24):2055-2068. DOI: <a href="https://doi.org/10.1182/blood.2023020118">10.1182/blood.2023020118</a> PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10733830">PMC10733830</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37647632/">37647632</a></p>
 
 <p>McCarthy FM, Jones TEM, Kwitek AE, Smith CL, Vize PD, Westerfield M & Bruford EA. <strong>The case for standardizing gene nomenclature in vertebrates.</strong> Nature 614, E31–E32 (2023). DOI: <a href="https://doi.org/10.1038/s41586-022-05633-w">10.1038/s41586-022-05633-w</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9931569/">PMC9931569</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36792746/">36792746</a></p>
 
-<p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9825485">PMC9825485</a></p>
+<p>Seal RL, Braschi B, Gray K, Jones TEM, Tweedie S, Haim-Vilmovsky L, Bruford EA. <strong>Genenames.org: the HGNC resources in 2023.</strong> Nucleic Acids Res. 2023 Jan 6;51(D1):D1003-D1009. DOI: <a href="https://doi.org/10.1093/nar/gkac888">10.1093/nar/gkac888</a> PMID: <a href="https://www.ncbi.nlm.nih.gov/pubmed/36243972">36243972</a> PMCID: <a href="http://pubmed.ncbi.nlm.nih.gov/pmc/articles/PMC9825485">PMC9825485</a></p>
 
 <p>Jones TEM, Yates B, Braschi B, Gray K, Tweedie S, Seal RL, Bruford EA. <strong>The VGNC: expanding standardized vertebrate gene nomenclature.</strong> Genome Biol. 2023 May 12;24(1):115. DOI: <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-02957-2">10.1186/s13059-023-02957-2</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10176861/">PMC10176861</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37173739/">37173739</a></p>
 
