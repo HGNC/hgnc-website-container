@@ -173,7 +173,7 @@ published: true
 ### RNA-specific resources
 
 - [Genomic tRNA database](http://gtrnadb.ucsc.edu/) contains tRNA gene predictions made by tRNAscan-SE
-- [lncRNAdb](http://lncrnadb.com/) provides comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs)
+- [lncRNAdb](http://lncrnadb.com/) provides comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs) - Resource no longer available
 - [miRBase](https://www.mirbase.org/) microRNA database
 - [Non-coding RNA Database](http://combio.pl/rrna/)
 - [piRNABank](http://pirnabank.ibab.ac.in/) web resource on classified and clustered piRNAs
