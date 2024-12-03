@@ -168,7 +168,7 @@ published: true
   <dd><a href="http://www.hcdm.org/index.php?option=com_molecule&amp;cdnumber=&lt;SYMBOL&gt;" title="http://www.hcdm.org/index.php?option=com_molecule&amp;cdnumber=<SYMBOL>">http://www.hcdm.org/index.php?option=com_molecule&amp;cdnumber=&lt;SYMBOL&gt;</a></dd>
 
   <dt>lncrnadb</dt>
-  <dd><a href="http://www.lncrnadb.org/">lncRNA Database</a>&nbsp;ID</dd>
+  <dd><a href="http://www.lncrnadb.org/">lncRNA Database</a>&nbsp;ID - Resource is now defunct.</dd>
   <dd><a href="http://www.lncrnadb.org/&lt;ID&gt;" title="http://www.lncrnadb.org/<ID>">http://www.lncrnadb.org/&lt;ID&gt;</a></dd>
 
   <dt>enzyme_id</dt>

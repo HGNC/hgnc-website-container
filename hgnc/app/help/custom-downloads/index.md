@@ -345,7 +345,7 @@ published: true
       <li><a href="http://pirnabank.ibab.ac.in/">piRNABank</a> database of piwi-interacting RNA clusters</li>
       <li><a href="http://homeodb.zoo.ox.ac.uk/">HomeoDB</a> a database of homeobox gene diversity</li>
       <li><a href="http://mamit-trna.u-strasbg.fr/">Mamit-tRNAdb</a> a compilation of mammalian mitochondrial tRNA genes</li>
-      <li><a href="http://lncrnadb.com/">lncRNAdb</a> a database providing comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs).</li>
+      <li><a href="http://lncrnadb.com/">lncRNAdb</a> a database providing comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs). Resource now defunct.</li>
       <li><a href="http://www.bioparadigms.org/slc/intro.htm">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
     </ol>
     <p>Most of these IDs have undergone manual curation, however a few are mapped from regularly updated files kindly provided by the specialist database. When we add new databases these will be appended to the end of this list. This field contains multiple values as a comma delimited list.</p>

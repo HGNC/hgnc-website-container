@@ -158,7 +158,7 @@ mamit-trnadb             = ID to link to the Mamit-tRNA database
 cd                       = Symbol used within the Human Cell Differentiation
                            Molecule database for the gene
 
-lncrnadb                 = lncRNA Database ID
+lncrnadb                 = lncRNA Database ID - Resource now defunct
 
 enzyme_id                = ENZYME EC accession number
 

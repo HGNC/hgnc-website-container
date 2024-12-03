@@ -362,7 +362,7 @@ published: true
  <dd></dd>
  <dd></dd>
  <dt><strong>lncrnadb (string)</strong></dt>
- <dd><a href="http://www.lncrnadb.org">lncRNA Database</a> ID</dd>
+ <dd><a href="http://www.lncrnadb.org">lncRNA Database</a> ID. Resource is now defunct.</dd>
  <dd>http://www.lncrnadb.org/&lt;ID&gt;</dd>
  <dd></dd>
  <dd></dd>
