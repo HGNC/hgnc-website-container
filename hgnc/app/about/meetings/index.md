@@ -16,15 +16,20 @@ published: true
 </ul>
 
 <h2>Members of the HGNC team have attended the following meetings:</h2>
+<h3>2024</h3>
+<ul>
+    <li><a href="https://www.ashg.org/meetings/2024meeting/">ASHG 2024</a> (Denver, USA) 5-9 November</li>
+    <li><a href="https://treebiotech.org/">IUFRO Tree Biotech 2024</a> (Annapolis, USA) 4-8 August 2024</li>
+</ul>
 <h3>2023</h3>
 <ul>
     <li><a href="https://biocuration2023.github.io/">16th Annual International Biocuration Conference</a> (Padua, Italy) 24-26 April 2023</li>
-        <li><a href="https://www.intlpag.org/30/">30th Plant & Animal Genome Conference</a> (San Diego, USA) 3-18 January 2023</li>
+    <li><a href="https://www.intlpag.org/30/">30th Plant & Animal Genome Conference</a> (San Diego, USA) 3-18 January 2023</li>
 </ul>
 <h3>2022</h3>
 <ul>
     <li><a href="https://coursesandconferences.wellcomeconnectingscience.org/event/genome-informatics-20220921/">Genome Informatics 2022</a> (Cambridge, UK) 21–23 September 2022</li>
-    <li><a href="https://www.hugo-hgm2022.org/">25th Human Genome Meeting</a>  (Tel Aviv, Israel) 23-25 May 2022</li></li>
+    <li><a href="https://www.hugo-hgm2022.org/">25th Human Genome Meeting</a>  (Tel Aviv, Israel) 23-25 May 2022</li>
 </ul>
 <h3>2021</h3>
 <ul>
