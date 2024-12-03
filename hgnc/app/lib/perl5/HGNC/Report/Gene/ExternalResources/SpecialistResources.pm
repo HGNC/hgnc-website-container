@@ -203,17 +203,17 @@ sub BUILD {
     )
     ]
     if $other_ids[15];
-
-  push @resources,
-    [
-    HGNC::Report::Gene::ExternalResource->new(
-      id     => $other_ids[16],
-      url    => sprintf( 'http://lncrnadb.com/%s', $other_ids[16] ),
-      source => 'HGNC',
-      type   => 'lncRNAdb'
-    )
-    ]
-    if $other_ids[16];
+  # Resource is not available
+  # push @resources,
+  #   [
+  #   HGNC::Report::Gene::ExternalResource->new(
+  #     id     => $other_ids[16],
+  #     url    => sprintf( 'http://lncrnadb.com/%s', $other_ids[16] ),
+  #     source => 'HGNC',
+  #     type   => 'lncRNAdb'
+  #   )
+  #   ]
+  #   if $other_ids[16];
 
   push @resources,
     [

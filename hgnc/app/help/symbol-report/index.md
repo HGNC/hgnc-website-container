@@ -182,7 +182,7 @@ Each gene with an approved HGNC symbol has its own Symbol Report that contains o
     <li><a href="https://www-snorna.biotoul.fr/">snoRNABase</a> - a comprehensive database of human snoRNAs</li>
     <li><a href="http://www.bioparadigms.org/slc/intro.htm" title="BioParadigms SLC tables">BioParadigms SLC tables</a> provides the latest up-to-date information on the SLC families and their members.</li>
     <li><a href="https://lncipedia.org/">LNCipedia</a> - a comprehensive compendium of human long non-coding RNAs.</li>
-    <li><a href="http://www.lncrnadb.org/">ncRNAdb</a> - a database that provides comprehensive annotations of eukaryotic long non-coding RNAs.</li>
+    <li><a href="http://www.lncrnadb.org/">ncRNAdb</a> - a database that provides comprehensive annotations of eukaryotic long non-coding RNAs. Resource is no longer available.</li>
     <li><a href="http://gtrnadb.ucsc.edu">GtRNAdb</a> - a database that contains tRNA gene predictions made by tRNAscan-SE on complete or nearly complete genomes.</li>
   </ol>
 </div>

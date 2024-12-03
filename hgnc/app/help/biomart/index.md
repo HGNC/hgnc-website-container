@@ -631,7 +631,7 @@ published: true
  <div id="ATTRIB-hgnc_gene__lncrnadb__lncrnadb_symbol_1019">
   <dl>
    <dt><a name="ATTRIB-hgnc_gene__lncrnadb__lncrnadb_symbol_1019"></a>LncRNADB symbol</dt>
-   <dd><a href="http://lncrnadb.com/">lncRNAdb</a>&nbsp;is a&nbsp;<span>database providing comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs).&nbsp;Most of the gene symbols will be the same as HGNC approved gene symbols however for some genes this may not be the case.</span></dd>
+   <dd><a href="http://lncrnadb.com/">lncRNAdb</a>&nbsp;is a&nbsp;<span>database providing comprehensive annotations of eukaryotic long non-coding RNAs (lncRNAs).&nbsp;Most of the gene symbols will be the same as HGNC approved gene symbols however for some genes this may not be the case. Resource is now defunct.</span></dd>
   </dl>
  </div>
  </dd>
