@@ -108,7 +108,7 @@
   height: 100%;
 }
 
-#group-hag #mode-control .fa-arrows-up-down-left-right {
+svg.fa-arrows-up-down-left-right {
   height: 14px;
   width: auto;
 }
