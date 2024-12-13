@@ -26,7 +26,7 @@ const imagemin = require("gulp-imagemin");
 const imageminOptiPng = require("imagemin-optipng");
 const imageminSvgo = require("imagemin-svgo");
 //const imageminMozjpeg = require("imagemin-mozjpeg");
-const imageminJpegtran = require("imagemin-jpegtran"); 
+const imageminJpegtran = require("imagemin-jpegtran");
 
 const strip = require("gulp-strip-comments");
 
@@ -87,7 +87,7 @@ gulp.task("imgCompress", function () {
       imagemin(
         [
           //imagemin.mozjpeg({ quality: 100, progressive: true }),
-          imagemin.jpegtran({quality: 100, progressive: true}),
+          imagemin.jpegtran({ quality: 100, progressive: true }),
           imagemin.optipng({ optimizationLevel: 5 }),
           imagemin.svgo(),
         ],
@@ -237,9 +237,9 @@ gulp.task("browserify", function (cb) {
               }
               log(
                 "Copying file from " +
-                  JSON.stringify(source) +
-                  " to " +
-                  JSON.stringify(target)
+                JSON.stringify(source) +
+                " to " +
+                JSON.stringify(target)
               );
               fs.copySync(source, target);
 
@@ -349,6 +349,7 @@ gulp.task("purgecss", () => {
     .pipe(
       purgecss({
         content: ["dist/**/*.html", "dist/**/*.js"],
+        whitelist: ["fa-arrows-up-down-left-right"]
       })
     )
     .pipe(gulp.dest("dist"));
