@@ -108,10 +108,13 @@
   height: 100%;
 }
 
+/* purgecss start ignore */
 svg.fa-arrows-up-down-left-right {
   height: 14px;
   width: auto;
 }
+
+/* purgecss end ignore */
 
 .genegroup-report .panel-primary.pfam-draw-box .panel-body {
   padding: 0;
