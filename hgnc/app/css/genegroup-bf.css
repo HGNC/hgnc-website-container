@@ -12,12 +12,12 @@
   margin-top: 20px;
 }
 
-.table > thead > tr > th,
-.table > tbody > tr > th,
-.table > tfoot > tr > th,
-.table > thead > tr > td,
-.table > tbody > tr > td,
-.table > tfoot > tr > td {
+.table>thead>tr>th,
+.table>tbody>tr>th,
+.table>tfoot>tr>th,
+.table>thead>tr>td,
+.table>tbody>tr>td,
+.table>tfoot>tr>td {
   border-top: none;
 }
 
@@ -25,7 +25,7 @@
   display: none;
 }
 
-.table tr.ng-table-filters > th {
+.table tr.ng-table-filters>th {
   display: block;
 }
 
@@ -36,6 +36,7 @@
 .table td:last-child {
   padding-bottom: 0.5em;
 }
+
 .table td:before {
   content: attr(data-th) "";
   font-weight: bold;
@@ -63,16 +64,16 @@
   color: #009900;
 }
 
-.table.table-bordered > thead > tr > th,
-.table.table-bordered > tbody > tr > th,
-.table.table-bordered > tfoot > tr > th,
-.table.table-bordered > thead > tr > td,
-.table.table-bordered > tbody > tr > td,
-.table.table-bordered > tfoot > tr > td {
+.table.table-bordered>thead>tr>th,
+.table.table-bordered>tbody>tr>th,
+.table.table-bordered>tfoot>tr>th,
+.table.table-bordered>thead>tr>td,
+.table.table-bordered>tbody>tr>td,
+.table.table-bordered>tfoot>tr>td {
   border: none;
 }
 
-.table.table-bordered > tbody {
+.table.table-bordered>tbody {
   border-top: 1px solid #ddd;
 }
 
@@ -107,21 +108,26 @@
   height: 100%;
 }
 
+#group-hag #mode-control .fa-arrows-up-down-left-right {
+  height: 14px;
+  width: auto;
+}
+
 .genegroup-report .panel-primary.pfam-draw-box .panel-body {
   padding: 0;
   margin: 15px;
 }
 
-.genegroup-report .panel-primary > .panel-heading a {
+.genegroup-report .panel-primary>.panel-heading a {
   color: #fff !important;
 }
 
-.genegroup-report .panel-primary > .panel-heading a:hover,
-.genegroup-report .panel-primary > .panel-heading a:focus {
+.genegroup-report .panel-primary>.panel-heading a:hover,
+.genegroup-report .panel-primary>.panel-heading a:focus {
   color: #fff !important;
 }
 
-.genegroup-report .panel-primary > .panel-heading {
+.genegroup-report .panel-primary>.panel-heading {
   background-color: #003366;
   border-color: #003366;
   font-size: 24px;
@@ -215,7 +221,7 @@
     padding-left: 0;
   }
 
-  .table.table-bordered > thead {
+  .table.table-bordered>thead {
     border-top: none;
   }
 
@@ -225,7 +231,7 @@
     display: table-cell;
   }
 
-  .table tr.ng-table-filters > th {
+  .table tr.ng-table-filters>th {
     display: table-cell;
   }
 }
@@ -238,37 +244,37 @@
 }
 
 .error-message {
-position: absolute;
-top: 13%;
-left: 61%;
-transform: translate(-8%, 7%);
-font-size: 0.7em;
-font-weight: bold;
+  position: absolute;
+  top: 13%;
+  left: 61%;
+  transform: translate(-8%, 7%);
+  font-size: 0.7em;
+  font-weight: bold;
 }
 
 .error-message a {
-color: #fab800;
+  color: #fab800;
 }
 
 @media (min-width: 500px) {
-.error-message {
-  font-size: 1em;
-}
+  .error-message {
+    font-size: 1em;
+  }
 }
 
 @media (min-width: 768px) {
-.error-message {
-  top: 55%;
-  left: 62%;
-  transform: translate(-5%, 10%);
-}
+  .error-message {
+    top: 55%;
+    left: 62%;
+    transform: translate(-5%, 10%);
+  }
 }
 
 @media (min-width: 1024px) {
-.error-message {
-  top: 54%;
-  left: 62%;
-  transform: translate(-5%, 10%);
-  font-size: 1.5em;
-}
+  .error-message {
+    top: 54%;
+    left: 62%;
+    transform: translate(-5%, 10%);
+    font-size: 1.5em;
+  }
 }
