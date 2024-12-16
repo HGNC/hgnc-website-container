@@ -49,12 +49,18 @@ sub _build_genes {
     );
     
     my @locs = $gene->locations;
-    if (scalar @locs > 0){
-      $obj{chromosome} = $locs[0]->location->chr->display_name;
-    } else {
-      $obj{chromosome} = '-';
+    # if (scalar @locs > 0){
+    #   $obj{chromosome} = $locs[0]->location->chr->display_name;
+    # } else {
+    #   $obj{chromosome} = '-';
+    # }
+    foreach my $loc (@locs){
+      if($loc->source eq 'Curated'){
+        $obj{chromosome} = $loc->location->chr->display_name;
+        last;
+      }
     }
-    warn "Chromosome: $obj{chromosome}";
+    $obj{chromosome} = '-' unless $obj{chromosome};
     my @prevs;
     foreach my $prev ($gene->prev_symbols){
       my $prev_data = {
