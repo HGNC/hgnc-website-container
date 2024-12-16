@@ -17,7 +17,7 @@ sub _build_genes {
   my @family_genes = $schema->resultset('GeneHasFamily')->search({
     'me.family_id' => $id,
     'external_db.db_name'  => {'-in' => [qw/ensembl_gene ncbi_gene/] },
-    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]}
+    'gene_status.status' => { '-not_in' => [qw/Pending Suspended/]},
   },{
     prefetch => [
       {'gene' =>[
@@ -47,9 +47,14 @@ sub _build_genes {
       species 				=> $gene->gene_species->species->display_name,
       img 						=> '/img/species/thumbnails/species-' . $gene->taxon_id . '-thumbnail.png'
     );
-
-    $obj{chromosome} = $gene->locations->first->location->chr->display_name if $gene->locations;
-
+    
+    my @locs = $gene->locations;
+    if (scalar @locs > 0){
+      $obj{chromosome} = $locs[0]->location->chr->display_name;
+    } else {
+      $obj{chromosome} = '-';
+    }
+    warn "Chromosome: $obj{chromosome}";
     my @prevs;
     foreach my $prev ($gene->prev_symbols){
       my $prev_data = {

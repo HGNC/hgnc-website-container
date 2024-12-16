@@ -140,9 +140,9 @@ has vgnc_id => (
   is => 'ro',
   isa => 'Str',
 	default => sub {
-			my $self = shift;
-			return $self->db_result->get_column('vgnc_id');
-		}
+		my $self = shift;
+		return $self->db_result->get_column('vgnc_id');
+	}
 );
 
 sub _set_chr {
