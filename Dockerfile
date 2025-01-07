@@ -1,4 +1,4 @@
-FROM ubuntu/apache2
+FROM --platform=linux/amd64 ubuntu/apache2
 LABEL Author="Kristian Gray <kag56@cam.ac.uk>"
 WORKDIR /var/www/
 
