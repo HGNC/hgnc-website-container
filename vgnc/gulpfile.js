@@ -22,10 +22,8 @@ var cachebust = require("gulp-cache-bust");
 // var exec = require("gulp-exec");
 var shell = require("gulp-shell");
 
-const imagemin = require("gulp-imagemin");
-// const imageminOptiPng = require("imagemin-optipng");
-// const imageminSvgo = require("imagemin-svgo");
-// const imageminJpegtran = require("imagemin-jpegtran"); 
+const sharp = require('gulp-sharp-responsive');
+const svgo = require('gulp-svgo');
 
 const strip = require("gulp-strip-comments");
 
@@ -78,21 +76,49 @@ var interceptErrors = function (error) {
   this.emit("end");
 };
 
-gulp.task("imgCompress", function () {
+gulp.task("jpgCompress", function (){
   return gulp
-    .src(["app/img/**/*"], { base: "app/img" })
+    .src(["app/img/**/*.{jpeg,jpg}"], { base: "app/img" })
     .on("error", interceptErrors)
     .pipe(
-      imagemin(
-        [
-          //imagemin.mozjpeg({ quality: 100, progressive: true }),
-          imagemin.jpegtran({quality: 100, progressive: true}),
-          imagemin.optipng({ optimizationLevel: 5 }),
-          imagemin.svgo(),
-        ],
-        { verbose: true }
-      )
+      sharp({
+        formats: [{
+          format: 'jpeg',
+          jpegOptions: {
+            quality: 80,
+            progressive: true,
+          },
+        }],
+      })
     )
+    .pipe(gulp.dest(paths.images.dev));
+});
+
+gulp.task("pngCompress", function (){
+  return gulp
+    .src(["app/img/**/*.png"], { base: "app/img" })
+    .on("error", interceptErrors)
+    .pipe(
+      sharp({
+        formats: [{
+          format: 'png',
+          pngOptions: {
+            quality: 80,
+            progressive: true,
+            compressionLevel: 9,
+            effort: 10,
+          },
+        }],
+      })
+    )
+    .pipe(gulp.dest(paths.images.dev));
+});
+
+gulp.task("svgCompress", function (){
+  return gulp
+    .src(["app/img/**/*.svg"], { base: "app/img" })
+    .on("error", interceptErrors)
+    .pipe(svgo())
     .pipe(gulp.dest(paths.images.dev));
 });
 
@@ -373,7 +399,9 @@ gulp.task(
     "jekyllDev",
     gulp.parallel(
       "copyAdmDist",
-      "imgCompress",
+      "jpgCompress",
+      "pngCompress",
+      "svgCompress",
       gulp.series("views", "browserify")
     ),
     "jsCopyDev",
