@@ -9,7 +9,7 @@ daemon() {
 start() {
     if ! [ -e daemon.pid ]; then
         cd /var/www/hgnc
-        npm install
+        CPPFLAGS=-DPNG_ARM_NEON_OPT=0 npm install
         gulp build-dev
     fi
     PID=$$
