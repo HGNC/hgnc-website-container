@@ -4,31 +4,24 @@
 @import "/css/genenames.css";
 @import "/css/firefox.css";
 
-.table-bordered > tfoot > tr > td,
-.table-bordered > thead > tr > td,
-.table-bordered > tbody > tr > td,
-.table-bordered > tfoot > tr > th,
-.table-bordered > thead > tr > th,
-.table-bordered > tbody > tr > th {
-  border: 1px solid #c0c3c6;
+.table-bordered>tfoot>tr>td,
+.table-bordered>thead>tr>td,
+.table-bordered>tbody>tr>td,
+.table-bordered>tfoot>tr>th,
+.table-bordered>thead>tr>th,
+.table-bordered>tbody>tr>th {
+    border: 1px solid #c0c3c6;
 }
 
 a.img-link:hover,
 a.img-link:focus {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 .no-img-link.top-padded {
-  padding-top: 8px;
-}
-
-#globus-logo {
-  background-color: #304986;
-    padding: 4px;
-    width: 38px;
-    border-radius: 8px;
+    padding-top: 8px;
 }
 
 dd {
-  margin-bottom: 20px;
+    margin-bottom: 20px;
 }
