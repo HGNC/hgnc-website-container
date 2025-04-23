@@ -11,4 +11,5 @@ $r->print(encode_json({
   'biomart' => $ENV{BIOMART_HOST},
   'vgnc' => $ENV{VGNC_HOST},
   'rest' => $ENV{REST_HOST},
+  'pgnc' => $ENV{PGNC_HOST},
 }));

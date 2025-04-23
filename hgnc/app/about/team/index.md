@@ -73,6 +73,18 @@ published: true
             <strong class="orange">Kristian Gray</strong>
         </div>
     </div>
+    <div class="col-sm-4 team-member">
+        <div>
+            <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="James McClay" src="/img/hgnc/team/mcclay_james.jpg"
+            />
+        </div>
+        <div style="text-align: center;">
+            <strong class="blue">Programmer</strong>
+        </div>
+        <div style="text-align: center;">
+            <strong class="orange">James McClay</strong>
+        </div>
+    </div>
 </div>
 <div>&nbsp;</div>
 <div>

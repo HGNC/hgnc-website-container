@@ -147,6 +147,22 @@
               <a href="/news/newsletters" target="_self">Newsletter archive</a>
             </li>
           </ul>
+          <h3 ng-click="vm.twinListIsCollapsed = !vm.twinListIsCollapsed">
+            Satellite projects
+          </h3>
+          <ul id="twin-list" ng-hide="vm.twinListIsCollapsed">
+            <li>
+              <a href="https://vertebrate.genenames.org/" target="_blank"
+                >VGNC (vertebrate)</a
+              >
+            </li>
+            <li>
+              <a href="https://plant.genenames.org/" target="_blank"
+                >PGNC (plant)</a
+              >
+            </li>
+          </ul>
+
           <h3 ng-click="vm.contactListIsCollapsed = !vm.contactListIsCollapsed">
             Contact us
           </h3>

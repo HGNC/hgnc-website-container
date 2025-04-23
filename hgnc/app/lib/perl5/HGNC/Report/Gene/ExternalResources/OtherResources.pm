@@ -59,6 +59,15 @@ sub BUILD {
           )
       } @$values;
       push @resources, \@quickGO;
+      my @panGO = map {
+        HGNC::Report::Gene::ExternalResource->new(
+          id     => sprintf( 'Search via %s', $_ ),
+          url    => "https://functionome.geneontology.org/gene/UniProtKB:$_",
+          source => 'PAN-GO',
+          type   => 'PAN-GO'
+          )
+      } @$values;
+      push @resources, \@panGO;
     }
   }
 
