@@ -82,7 +82,7 @@ sub _set_dbh {
   if($dbname eq 'vgnc_public'){
     $true_db_name = sprintf '%s%s', $dbname, $self->server_config->{vgnc}->{db_suffix};
   }
-  my $dsn = sprintf 'DBI:mysql:database=%s;host=%s;port=%s', $true_db_name, $self->server_config->{db}->{host}, $self->server_config->{db}->{port};
+  my $dsn = sprintf 'DBI:mysql:database=%s;host=%s;port=%s;ssl_mode=DISABLED', $true_db_name, $self->server_config->{db}->{host}, $self->server_config->{db}->{port};
   my $dbh = DBI->connect(
     $dsn, $self->server_config->{db}->{user}, $self->server_config->{db}->{passwd}, { RaiseError => 1, mysql_enable_utf8 => 1}
   ) or confess "Database connection not made: $DBI::errstr";

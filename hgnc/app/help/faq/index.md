@@ -54,6 +54,7 @@ published: true
 <p>
     Please include the month and year you retrieved the data cited.
 </p>
+<p>We are also registered with the Resource Identification Portal (<a href="https://rrid.site/data/record/nlx_144509-1/SCR_017514/resolver" target="_self">RRID:SCR_002827</a>). You can cite this resource using its RRID, for example: <pre>HGNC (RRID:SCR_002827)</pre></p>
 
 <h3>Are there nomenclature committees for other species?</h3>
 <p>

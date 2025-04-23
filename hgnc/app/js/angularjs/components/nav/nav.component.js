@@ -16,6 +16,7 @@ class NavCtrl {
         this.biomartHost = hosts.biomart;
         this.vgncHost = hosts.vgnc;
         this.restHost = hosts.rest;
+        this.pgncHost = hosts.pgnc;
       })
       .catch(error => console.log(error));
   }
