@@ -25,6 +25,7 @@ const sharp = require('gulp-sharp-responsive');
 const svgo = require('gulp-svgo');
 const strip = require("gulp-strip-comments");
 const purgecss = require("gulp-purgecss");
+const realFavicon = require ('@realfavicongenerator/gulp-real-favicon');
 
 function CaughtError(msg) {
   Error.call(this);

@@ -39,8 +39,8 @@ sub _build_sql {
         gd_date_name_change as date_name_changed,
         gd_lsdb_links as lrg_lsdbs,
         gd_other_ids_list as other_ids,
-        `groups`.group_ids as group_ids,
-        `groups`.group_names as group_names,
+        ggroups.group_ids as group_ids,
+        ggroups.group_names as group_names,
         gd_ambiguous as ambiguous,
         gd_pub_acc_ids as curated_insdc,
         gd_ccds_ids as curated_ccds,
@@ -80,7 +80,7 @@ left outer join (
     join family_new on gene_has_family.family_id = family_new.id
     where pub_hgnc.gd_hgnc_id = ?
     GROUP BY pub_hgnc.gd_hgnc_id
-) AS `groups` on pub_hgnc.gd_hgnc_id = `groups`.hgnc_id
+) AS ggroups on pub_hgnc.gd_hgnc_id = ggroups.hgnc_id
 left outer join (
     select pub_hgnc.gd_hgnc_id as hgnc_id,
     GROUP_CONCAT(mane.refseq_nuc_acc SEPARATOR '|') as refseq_nuc_accs,
@@ -108,7 +108,7 @@ where pub_hgnc.gd_hgnc_id = ?
 group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name,
          gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type,
          gd_date2app_or_res, gd_date_mod, gd_date_name_change, gd_lsdb_links,
-         gd_other_ids_list, `groups`.group_ids, `groups`.group_names, gd_ambiguous,
+         gd_other_ids_list, ggroups.group_ids, ggroups.group_names, gd_ambiguous,
          gd_pub_acc_ids, gd_ccds_ids, gd_pubmed_ids, gd_enz_ids, gd_pub_refseq_ids,
          md_refseq_id, gd_pub_eg_id, md_eg_id, md_prot_id, md_mim_id, gd_pub_ensembl_id,
          md_ensembl_id, gd_vega_ids, md_vega_id, md_ucsc_id, gd_mgd_id, md_mgd_id,
