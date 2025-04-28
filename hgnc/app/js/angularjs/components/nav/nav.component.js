@@ -5,6 +5,7 @@ class NavCtrl {
     this.biomartHost = undefined;
     this.vgncHost = undefined;
     this.restHost = undefined;
+    this.pgncHost = undefined;
     this._GetHosts = GetHosts;
     this.getHosts();
   }
