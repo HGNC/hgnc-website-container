@@ -37,4 +37,4 @@ Please view the [Creative Commons FAQ][3] page or contact the [HGNC][4] if you h
 [2]: https://creativecommons.org/share-your-work/public-domain/cc0/
 [3]: https://creativecommons.org/faq/
 [4]: mailto:hgnc@genenames.org?subject=VGNC%20CC%20licensing%20%26%20attribution
-[5]: https://rrid.site/data/record/nlx_144509-1/SCR_017514/resolver 
+[5]: https://scicrunch.org/resolver/SCR_002827
