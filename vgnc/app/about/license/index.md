@@ -27,6 +27,8 @@ Although stating the source is not mandatory, the **VGNC recommends attribution*
 > <footer>Nucleic Acids Research (Database issue)</footer>
 > <p><a href="https://academic.oup.com/nar/article/49/D1/D939/5957168" class="paper-link">NAR</a> | <a href="https://europepmc.org/article/MED/33152070" class="paper-link">EuropePMC</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/33152070/" class="paper-link">PubMed</a></p>
 
+We are also registered with the Resource Identification Portal ([RRID:SCR_017514][5]). You can cite this resource using its RRID, for example: `HGNC (RRID:SCR_017514)`.
+
 ## Questions?
 
 Please view the [Creative Commons FAQ][3] page or contact the [VGNC][4] if you have any questions about the license or attribution.
@@ -35,3 +37,4 @@ Please view the [Creative Commons FAQ][3] page or contact the [VGNC][4] if you h
 [2]: https://creativecommons.org/share-your-work/public-domain/cc0/
 [3]: https://creativecommons.org/faq/
 [4]: mailto:hgnc@genenames.org?subject=VGNC%20CC%20licensing%20%26%20attribution
+[5]: https://scicrunch.org/resolver/SCR_017514

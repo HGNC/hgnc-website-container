@@ -21,3 +21,4 @@ The VGNC initially began with naming chimpanzee and expanded to horse, cattle an
 <p>
 The HGNC guidelines for human gene naming have recently been updated and now also include a section on naming across vertebrates, please see the <a href="/hgnc/about/guidelines/#!#tocAnchor-1-7">naming orthologs across species</a> section. 
 </p>
+<p>We are also registered with the Resource Identification Portal <a href="https://rrid.site/data/record/nlx_144509-1/SCR_017514/resolver">RRID:SCR_002827</a>. You can cite this resource using its RRID, for example: <strong>HGNC (RRID:SCR_002827)</strong>.</p>
