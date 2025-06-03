@@ -32,3 +32,5 @@ No restrictions are imposed on access to, or use of, the data provided by the HG
 
 <p><strong>Guidelines on use of data in publications (copyright and licensing)</strong><br />
 It is a condition of our funding from NIH that the nomenclature and information we provide is freely available to all. Anyone may use the HGNC data, but we request that they reference the <em>"HUGO Gene Nomenclature Committee at the University of Cambridge"</em> and the website URL where possible.</p>
+
+<p>We are also registered with the Resource Identification Portal <a href="https://rrid.site/data/record/nlx_144509-1/SCR_017514/resolver">RRID:SCR_002827</a>. You can cite this resource using its RRID, for example: <strong>HGNC (RRID:SCR_002827)</strong>.</p>
