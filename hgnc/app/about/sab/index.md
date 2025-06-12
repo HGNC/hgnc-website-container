@@ -4,7 +4,7 @@ no_toc: true
 title: Scientific Advisory Board
 description: The Scientific Advisory Board (SAB) members for the HUGO Gene Nomenclature Committee (HGNC)
 date: 2015-06-26
-mod_date: Friday, Jun 23, 2023
+mod_date: Thursday, Jun 12, 2025
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -24,15 +24,15 @@ published: true
 
 <h2>Past Members</h2>
 <ul>
-<li><a href="http://www.ans.iastate.edu/faculty/index.php?id=jreecy">Jim Reecy</a>&nbsp;(2014-2015)&nbsp;<br />Iowa State University, USA</li>
-<li><a href="http://www.ndm.ox.ac.uk/principal-investigators/researcher/mark-mccarthy">Mark McCarthy</a>&nbsp; (2014-2015)<br />Wellcome Trust Centre for Human Genetics, Oxford, UK</li>
+<li><a href="https://www.ans.iastate.edu/people/james-reecy">Jim Reecy</a>&nbsp;(2014-2015)&nbsp;<br />Iowa State University, USA</li>
+<li><a href="https://www.gene.com/scientists/our-scientists/mark-mccarthy">Mark McCarthy</a>&nbsp; (2014-2015)<br />Wellcome Trust Centre for Human Genetics, Oxford, UK</li>
 <li>Kim Pruitt (2014-2016)<br />National Center for Biotechnology Information, Bethesda, USA</li>
-<li><a href="https://metasystems.riken.jp/wiki/Todd_Taylor">Todd Taylor</a> (2014-2018)<br/>RIKEN Centre for Integrative Medical Sciences, Yokohama, Japan</li>
-<li><a href="http://www.sanger.ac.uk/people/directory/zeggini-eleftheria">Eleftheria Zeggini</a> (2016-2018)<br />Wellcome Trust Sanger Institute, Hinxton, UK</li>
+<li><a href="https://scholar.google.co.uk/citations?user=TGgvotcAAAAJ&hl=en">Todd Taylor</a> (2014-2018)<br/>RIKEN Centre for Integrative Medical Sciences, Yokohama, Japan</li>
+<li><a href="https://www.helmholtz-munich.de/en/itg/pi/eleftheria-zeggini">Eleftheria Zeggini</a> (2016-2018)<br />Wellcome Trust Sanger Institute, Hinxton, UK</li>
 <li><a href="https://www.gen.cam.ac.uk/directory/anne-ferguson-smith">Anne Ferguson-Smith</a> (2019)<br />University of Cambridge, UK</li>
 <li><a href="http://www.bioinf.uni-leipzig.de/%7Estudla/">Peter Stadler</a> (2014-2019)<br />University of Leipzig, Germany</li>
-<li><a href="https://www.cuh.nhs.uk/clinical-genetics/meet-clinical-genetics-team/consultants/dr-helen-firth">Helen Firth</a> (2014-2020)<br/>Cambridge University Hospitals Trust, UK</li>
-<li><a href="https://acbs.cals.arizona.edu/people/fiona-mccarthy">Fiona McCarthy</a> (2016-2022)<br />University of Arizona, USA</li>
+<li><a href="https://newn.cam.ac.uk/person/helen-firth">Helen Firth</a> (2014-2020)<br/>Cambridge University Hospitals Trust, UK</li>
+<li><a href="https://profiles.arizona.edu/person/fionamcc">Fiona McCarthy</a> (2016-2022)<br />University of Arizona, USA</li>
 <li><a href="https://www.jax.org/research-and-faculty/faculty/peter-robinson">Peter Robinson</a> (2019-2024)<br />The Jackson Laboratory, USA</li>
 </ul>
 <p>&nbsp;</p>
