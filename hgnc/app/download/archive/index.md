@@ -3,7 +3,7 @@ layout:     default
 no_toc:     false
 title:      HGNC data archive help
 date:       2021-06-10
-mod_date:   Wednesday, Oct 02, 2024
+mod_date:   Wednesday, Jun 25, 2025
 author:     Kristian Gray
 editor:     Kristian Gray
 published:  true
@@ -14,14 +14,14 @@ JSON formats) for each month and each quarter and store them in our Google Cloud
 
 ## File fields/columns information
 
-The monthly files are produced on the 1st of every month while the quarterly
-files are produced on the 1st of Jan, Apr, Jul & Oct. If a monthly file is over
-365 days old, the file will be deleted for us to save disk space however, the
-quarterly files are not deleted currently so for snapshots older than 365 days
-please use the quarterly files.
+The monthly files are produced at the same time as the first update of every month while the
+quarterly files are produced at the same time as the first update of Jan, Apr, Jul & Oct. If
+a monthly file is over 365 days old, the file will be deleted for us to save disk space however,
+the quarterly files are not deleted currently so for snapshots older than 365 days please use
+the quarterly files.
 
 There are essentially two types of data file (excluding the file format type)
-of hgnc_complete_set and withdraw. The hgnc_complete_set is a set of all
+of hgnc_complete_set and withdrawn. The hgnc_complete_set is a set of all
 approved gene symbol reports found on the GRCh38 reference and the alternative
 reference loci (see fig. 1 for a list of columns/headings). 
 

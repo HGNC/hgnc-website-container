@@ -34,7 +34,7 @@ sub _build_sql {
            count(gd_locus_type) as count_type
     from pub_hgnc
     where gd_status = 'Approved'
-    group by gd_locus_type
+    group by gd_locus_type, gd_locus_group
     order by gd_locus_group;
   };
 };

@@ -1,619 +1,382 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js" ng-controller="DownloadFilesCtrl as vm">
-  <head>
-    {% include gtag-head-script.html %} {% include meta-tags.html %}
-    <title>
-      Statistics &amp; download files | HUGO Gene Nomenclature Committee
-    </title>
-    <meta
-      name="Description"
-      content="The HUGO Gene Nomenclature Committee (HGNC) Statistics & downloads page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports within the database. The tables also enables the users to download the data in text (tsv) or JSON format, or link to our custom download application for the chosen dataset."
-    />
-    <link
-      type="text/css"
-      rel="stylesheet"
-      media="all"
-      href="/css/download-files-bf.css"
-    />
-    <link rel="icon" type="image/png" href="/img/hgnc/favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/img/hgnc/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="/img/hgnc/favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/img/hgnc/favicon/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="HGNC" />
-    <link rel="manifest" href="/img/hgnc/favicon/site.webmanifest" />
-  </head>
-  <body>
-    {% include gtag-body-noscript.html %} {% include ie-warning.html %}
-    <div class="page">
-      {% include bootstrap-masthead.html %}
 
-      <div id="main" class="container">
-        <h1 class="title">
-          Statistics &amp; download files
-          <a
-            class="clickable help"
-            title="Help"
-            href="/help/statistics-and-downloads/"
-          >
-            <i class="fa fa-question-circle"></i>
-          </a>
-        </h1>
-        <form name="choose-chr" novalidate>
-          <div class="form-group">
-            <label for="chr-field" class="control-label"
-              >Filter statistics and download files by chromosome</label
-            >
-            <select
-              id="chr-field"
-              class="form-control"
-              ng-model="vm.chr"
-              ng-change="vm.updateStats()"
-            >
-              <option selected="" value="all">All chromosomes</option>
-              <option value="1">Chromosome 1</option>
-              <option value="2">Chromosome 2</option>
-              <option value="3">Chromosome 3</option>
-              <option value="4">Chromosome 4</option>
-              <option value="5">Chromosome 5</option>
-              <option value="6">Chromosome 6</option>
-              <option value="7">Chromosome 7</option>
-              <option value="8">Chromosome 8</option>
-              <option value="9">Chromosome 9</option>
-              <option value="10">Chromosome 10</option>
-              <option value="11">Chromosome 11</option>
-              <option value="12">Chromosome 12</option>
-              <option value="13">Chromosome 13</option>
-              <option value="14">Chromosome 14</option>
-              <option value="15">Chromosome 15</option>
-              <option value="16">Chromosome 16</option>
-              <option value="17">Chromosome 17</option>
-              <option value="18">Chromosome 18</option>
-              <option value="19">Chromosome 19</option>
-              <option value="20">Chromosome 20</option>
-              <option value="21">Chromosome 21</option>
-              <option value="22">Chromosome 22</option>
-              <option value="X">Chromosome X</option>
-              <option value="Y">Chromosome Y</option>
-              <option value="mitochondria">Mitochondrial</option>
-            </select>
-          </div>
-        </form>
+<head>
+  {% include gtag-head-script.html %} {% include meta-tags.html %}
+  <title>
+    Statistics &amp; download files | HUGO Gene Nomenclature Committee
+  </title>
+  <meta name="Description"
+    content="The HUGO Gene Nomenclature Committee (HGNC) Statistics & downloads page contains tables with breakdown statistics by locus group and locus type of the number of approved symbol reports within the database. The tables also enables the users to download the data in text (tsv) or JSON format, or link to our custom download application for the chosen dataset." />
+  <link type="text/css" rel="stylesheet" media="all" href="/css/download-files-bf.css" />
+  <link rel="icon" type="image/png" href="/img/hgnc/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/img/hgnc/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/img/hgnc/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/hgnc/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="HGNC" />
+  <link rel="manifest" href="/img/hgnc/favicon/site.webmanifest" />
+</head>
 
-        <div
-          class="panel panel-primary"
-          ng-if="vm.referenceStats.groups.length"
-          ng-cloak
-        >
-          <div class="panel-heading">
-            Statistics <span ng-bind="vm.statTitle"></span>
-          </div>
-          <div class="table-responsive panel-body">
-            <table class="table table-bordered">
-              <thead>
-                <tr>
-                  <th>Locus Group</th>
-                  <th colspan="2">Total by Locus Group</th>
-                  <th>Locus Type</th>
-                  <th colspan="2">Total by Locus Type</th>
-                </tr>
-              </thead>
-              <tbody
-                ng-repeat="g in vm.referenceStats.groups"
-                ng-if="g.count"
-                ng-class="{'stripe': $odd}"
-              >
-                <tr>
-                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
-                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
-                  <td rowspan="{[{ g.types.length }]}">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/{[{ g.file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/{[{ g.file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ g.custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                  <td rowspan="1" ng-bind="g.types[0].type"></td>
-                  <td rowspan="1" ng-bind="g.types[0].count"></td>
-                  <td rowspan="1">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ g.types[0].file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ g.types[0].file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ g.types[0].custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                </tr>
-                <tr ng-repeat="t in g.types" ng-hide="$first">
-                  <td rowspan="1" ng-bind="t.type"></td>
-                  <td rowspan="1" ng-bind="t.count"></td>
-                  <td rowspan="1">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ t.file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ t.file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ t.custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th colspan="4">Total Approved Symbols</th>
-                  <td rowspan="1">{[{vm.referenceStats.total}]}</td>
-                  <td rowspan="1">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/{[{ vm.nonAltLociFile }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/{[{ vm.nonAltLociFile }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ vm.nonAltLociCustD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+<body>
+  {% include gtag-body-noscript.html %} {% include ie-warning.html %}
+  <div class="page">
+    {% include bootstrap-masthead.html %}
+
+    <div id="main" class="container">
+      <h1 class="title">
+        Statistics &amp; download files
+        <a class="clickable help" title="Help" href="/help/statistics-and-downloads/">
+          <i class="fa fa-question-circle"></i>
+        </a>
+      </h1>
+      <form name="choose-chr" novalidate>
+        <div class="form-group">
+          <label for="chr-field" class="control-label">Filter statistics and download files by chromosome</label>
+          <select id="chr-field" class="form-control" ng-model="vm.chr" ng-change="vm.updateStats()">
+            <option selected="" value="all">All chromosomes</option>
+            <option value="1">Chromosome 1</option>
+            <option value="2">Chromosome 2</option>
+            <option value="3">Chromosome 3</option>
+            <option value="4">Chromosome 4</option>
+            <option value="5">Chromosome 5</option>
+            <option value="6">Chromosome 6</option>
+            <option value="7">Chromosome 7</option>
+            <option value="8">Chromosome 8</option>
+            <option value="9">Chromosome 9</option>
+            <option value="10">Chromosome 10</option>
+            <option value="11">Chromosome 11</option>
+            <option value="12">Chromosome 12</option>
+            <option value="13">Chromosome 13</option>
+            <option value="14">Chromosome 14</option>
+            <option value="15">Chromosome 15</option>
+            <option value="16">Chromosome 16</option>
+            <option value="17">Chromosome 17</option>
+            <option value="18">Chromosome 18</option>
+            <option value="19">Chromosome 19</option>
+            <option value="20">Chromosome 20</option>
+            <option value="21">Chromosome 21</option>
+            <option value="22">Chromosome 22</option>
+            <option value="X">Chromosome X</option>
+            <option value="Y">Chromosome Y</option>
+            <option value="mitochondria">Mitochondrial</option>
+          </select>
         </div>
+      </form>
 
-        <div
-          class="panel panel-primary"
-          ng-if="vm.altLociStats.groups.length"
-          ng-cloak
-        >
-          <div class="panel-heading">
-            Alternative Loci Statistics <span ng-bind="vm.statTitle"></span>
-          </div>
-          <div class="table-responsive panel-body">
-            <table class="table table-bordered">
-              <thead ng-if="vm.altLociStats.groups.length">
-                <tr>
-                  <th>Locus Group</th>
-                  <th colspan="2">Total by Locus Group</th>
-                  <th>Locus Type</th>
-                  <th colspan="2">Total by Locus Type</th>
-                </tr>
-              </thead>
-              <tbody
-                ng-repeat="g in vm.altLociStats.groups"
-                ng-if="g.count"
-                ng-class="{'stripe': $odd}"
-              >
-                <tr>
-                  <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
-                  <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
-                  <td rowspan="{[{ g.types.length }]}">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/{[{ g.file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/{[{ g.file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ g.custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                  <td rowspan="1" ng-bind="g.types[0].type"></td>
-                  <td rowspan="1" ng-bind="g.types[0].count"></td>
-                  <td rowspan="1">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ g.types[0].file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ g.types[0].file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ g.types[0].custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                </tr>
-                <tr ng-repeat="t in g.types" ng-hide="$first">
-                  <td rowspan="1" ng-bind="t.type"></td>
-                  <td rowspan="1" ng-bind="t.count"></td>
-                  <td rowspan="1">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ t.file }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ t.file }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ t.custD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th colspan="4">Total Approved Symbols</th>
-                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
-                    {[{vm.altLociStats.total}]}
-                  </td>
-                  <td rowspan="1" ng-if="vm.altLociStats.groups.length">
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/{[{ vm.altLociFile }]}.txt"
-                      title="Text file in tsv format"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/txt-file.svg"
-                        alt="text file"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="https://storage.googleapis.com/public-download-files/hgnc/json/json/{[{ vm.altLociFile }]}.json"
-                      title="JSON file"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/json-file.svg"
-                        alt="json"
-                        class="file-icon"
-                      />
-                    </a>
-                    <a
-                      href="{[{ vm.altLociCustD }]}"
-                      title="Go to custom downloads application"
-                      class="img-link" target="_blank"
-                    >
-                      <img
-                        src="/img/icon/file/edit-file.svg"
-                        alt="custom"
-                        class="file-icon"
-                      />
-                    </a>
-                  </td>
-                  <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">
-                    {[{vm.altLociStats.total}]}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+      <div class="panel panel-primary" ng-if="vm.referenceStats.groups.length" ng-cloak>
+        <div class="panel-heading">
+          Statistics <span ng-bind="vm.statTitle"></span>
         </div>
-        <p>
-          <strong>Last updated:</strong>
-          <span ng-bind="vm.referenceStats.date"></span>
-        </p>
-        <h2>Semantic web downloads</h2>
-        <dl>
-          <dt>What is a Web Ontology Language (OWL)?</dt>
-          <dd>The W3C Web Ontology Language (OWL) is a Semantic Web language designed to represent rich and complex knowledge about things, groups of things, and relations between things. OWL is a computational logic-based language such that knowledge expressed in OWL can be exploited by computer programs, e.g., to verify the consistency of that knowledge or to make implicit knowledge explicit. OWL documents, known as ontologies, can be published in the World Wide Web and may refer to or be referred from other OWL ontologies.</dd>
-          <dt>Where can I find an OWL file for the HGNC?<dt>
-          <dd>
-            <p>Our friends at <a href="https://scibite.com/">SciBite</a><img src="/img/external-resource/icon/scibite_ico.png"/> have created an OWL file for us. You can find the file at <a href="https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl">https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl</a>.</p>
-            <p>This HGNC OWL file contains all genes in HGNC organised in a shallow hierarchy, classified by their locus type and gene group. The ontology contains approved gene symbol, approved gene name, previous names and symbols and mappings to external databases. Please contact <a href="mailto:help@scibite.com?subject=hgnc.owl%20enquiry">help@scibite.com</a> if you have any questions.</p>
-          </dd>
-          <dt>How do I search/download HGNC data using the semantic web?</dt>
-          <dd>You need to either use the URL of our <a href="https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl">hgnc.owl</a> or download the file, and use the file or URL in a tool such as Stanford University's <a href="https://protege.stanford.edu/">Protégé</a>. To learn how to use Protégé check out their <a href="https://protege.stanford.edu/short-courses.php">short training course</a>.</dd>
-        </dl>
-        <h2>Complete dataset download links</h2>
-        <ul class="dataset-list">
-          <li>
-            Complete HGNC approved dataset
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
-              ><img
-                src="/img/icon/file/txt-file.svg"
-                alt="text"
-                class="file-icon"
-            /></a>
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json"
-              ><img
-                src="/img/icon/file/json-file.svg"
-                alt="json"
-                class="file-icon"
-            /></a>
-          </li>
-          <li>
-            HGNC genes within groups dataset
-            <a href="/cgi-bin/genegroup/download-all"
-              ><img
-                src="/img/icon/file/txt-file.svg"
-                alt="text"
-                class="file-icon"
-            /></a>
-            <a href="/cgi-bin/genegroup/download-all?format=json"
-              ><img
-                src="/img/icon/file/json-file.svg"
-                alt="json"
-                class="file-icon"
-            /></a>
-          </li>
-          <li>
-            Withdrawn symbol reports
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt"
-              ><img
-                src="/img/icon/file/txt-file.svg"
-                alt="text"
-                class="file-icon"
-            /></a>
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json"
-              ><img
-                src="/img/icon/file/json-file.svg"
-                alt="json"
-                class="file-icon"
-            /></a>
-          </li>
-          <li class="no-img-link">
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/lsdb_links.txt.gz"
-              >Locus specific database links</a
-            >
-          </li>
-          <li class="no-img-link top-padded">
-            <a
-              href="https://storage.googleapis.com/public-download-files/hgnc/csv/csv/genefamily_db_tables/README.txt"
-              >Gene group database table files (i.e full group hierarchy)</a
-            >
-          </li>
-        </ul>
-
-        <h2>Archived HGNC datasets</h2>
-        <p>
-          The HGNC archive the complete HGNC dataset and withdrawn files (both tab
-          separated and JSON formats) each month and each quarter. View our <a href="/download/archive">HGNC data archive help</a>
-          page for more information about the files and the archive itself.
-        </p>
-
-        <h2>Help &amp; information</h2>
-        <p>
-          A comprehensive list of all the columns contained within the download
-          files, can be found in the
-          <a href="/help/statistics-and-downloads/"
-            >Statistics &amp; downloads help</a
-          >
-          page.
-        </p>
-        <ul>
-          <li>
-            Click on the
-            <img
-              src="/img/icon/file/txt-file.svg"
-              alt="text"
-              class="file-icon"
-            />
-            icon to download the fields as a tab delimited text file. Columns
-            the contain multiple values will be double quoted and the values
-            within delimited by a pipe (i.e |).
-          </li>
-          <li>
-            Click on the
-            <img
-              src="/img/icon/file/json-file.svg"
-              alt="json"
-              class="file-icon"
-            />
-            icon to download as a json file.
-          </li>
-          <li>
-            Click on the
-            <img
-              src="/img/icon/file/edit-file.svg"
-              alt="custom"
-              class="file-icon"
-            />
-            icon to use the
-            <a href="/download/custom/">Custom Downloads</a> page to select
-            which <a href="/download/custom/">fields</a> are in the download
-          </li>
-          <li>
-            Fields found within the
-            <a class="button_text"
-              ><img
-                src="/img/icon/file/txt-file.svg"
-                alt="text"
-                class="file-icon"
-            /></a>
-            and
-            <a class="button_json"
-              ><img
-                src="/img/icon/file/json-file.svg"
-                alt="json"
-                class="file-icon"
-            /></a>
-            files can be found within the
-            <a href="/help/statistics-and-downloads/"
-              >Statistics &amp; downloads help</a
-            >
-            page.
-          </li>
-        </ul>
-        <h2>Data release policy</h2>
-        <p>
-          No restrictions are imposed on access to, or use of, the data provided by the HGNC,
-          which are provided to enhance knowledge and encourage progress in the scientific community.
-          The HGNC provides these data in good faith, but make no warranty, express or implied, nor
-          assume any legal liability or responsibility for any purpose for which they are used.
-        </p>
+        <div class="table-responsive panel-body">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Locus Group</th>
+                <th colspan="2">Total by Locus Group</th>
+                <th>Locus Type</th>
+                <th colspan="2">Total by Locus Type</th>
+              </tr>
+            </thead>
+            <tbody ng-repeat="g in vm.referenceStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+              <tr>
+                <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                <td rowspan="{[{ g.types.length }]}">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/{[{ g.file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/{[{ g.file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ g.custD }]}" title="Go to custom downloads application" class="img-link" target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+                <td rowspan="1" ng-bind="g.types[0].type"></td>
+                <td rowspan="1" ng-bind="g.types[0].count"></td>
+                <td rowspan="1">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ g.types[0].file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ g.types[0].custD }]}" title="Go to custom downloads application" class="img-link"
+                    target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+              </tr>
+              <tr ng-repeat="t in g.types" ng-hide="$first">
+                <td rowspan="1" ng-bind="t.type"></td>
+                <td rowspan="1" ng-bind="t.count"></td>
+                <td rowspan="1">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ t.file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ t.file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ t.custD }]}" title="Go to custom downloads application" class="img-link" target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colspan="4">Total Approved Symbols</th>
+                <td rowspan="1">{[{vm.referenceStats.total}]}</td>
+                <td rowspan="1">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/{[{ vm.nonAltLociFile }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/{[{ vm.nonAltLociFile }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ vm.nonAltLociCustD }]}" title="Go to custom downloads application" class="img-link"
+                    target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </div>
 
-      <hgnc-footer></hgnc-footer>
+      <div class="panel panel-primary" ng-if="vm.altLociStats.groups.length" ng-cloak>
+        <div class="panel-heading">
+          Alternative Loci Statistics <span ng-bind="vm.statTitle"></span>
+        </div>
+        <div class="table-responsive panel-body">
+          <table class="table table-bordered">
+            <thead ng-if="vm.altLociStats.groups.length">
+              <tr>
+                <th>Locus Group</th>
+                <th colspan="2">Total by Locus Group</th>
+                <th>Locus Type</th>
+                <th colspan="2">Total by Locus Type</th>
+              </tr>
+            </thead>
+            <tbody ng-repeat="g in vm.altLociStats.groups" ng-if="g.count" ng-class="{'stripe': $odd}">
+              <tr>
+                <th rowspan="{[{ g.types.length }]}" ng-bind="g.group"></th>
+                <td rowspan="{[{ g.types.length }]}" ng-bind="g.count"></td>
+                <td rowspan="{[{ g.types.length }]}">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/{[{ g.file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/{[{ g.file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ g.custD }]}" title="Go to custom downloads application" class="img-link" target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+                <td rowspan="1" ng-bind="g.types[0].type"></td>
+                <td rowspan="1" ng-bind="g.types[0].count"></td>
+                <td rowspan="1">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ g.types[0].file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ g.types[0].file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ g.types[0].custD }]}" title="Go to custom downloads application" class="img-link"
+                    target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+              </tr>
+              <tr ng-repeat="t in g.types" ng-hide="$first">
+                <td rowspan="1" ng-bind="t.type"></td>
+                <td rowspan="1" ng-bind="t.count"></td>
+                <td rowspan="1">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/{[{ t.file }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/{[{ t.file }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ t.custD }]}" title="Go to custom downloads application" class="img-link" target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colspan="4">Total Approved Symbols</th>
+                <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                  {[{vm.altLociStats.total}]}
+                </td>
+                <td rowspan="1" ng-if="vm.altLociStats.groups.length">
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/{[{ vm.altLociFile }]}.txt"
+                    title="Text file in tsv format" class="img-link" target="_blank">
+                    <img src="/img/icon/file/txt-file.svg" alt="text file" class="file-icon" />
+                  </a>
+                  <a href="https://storage.googleapis.com/public-download-files/hgnc/json/json/{[{ vm.altLociFile }]}.json"
+                    title="JSON file" class="img-link" target="_blank">
+                    <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+                  </a>
+                  <a href="{[{ vm.altLociCustD }]}" title="Go to custom downloads application" class="img-link"
+                    target="_blank">
+                    <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+                  </a>
+                </td>
+                <td rowspan="2" ng-if="vm.altLociStats.groups.length < 1">
+                  {[{vm.altLociStats.total}]}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <p>
+        <strong>Last updated:</strong>
+        <span ng-bind="vm.referenceStats.date"></span>
+      </p>
+      <h2>Semantic web downloads</h2>
+      <dl>
+        <dt>What is a Web Ontology Language (OWL)?</dt>
+        <dd>The W3C Web Ontology Language (OWL) is a Semantic Web language designed to represent rich and complex
+          knowledge about things, groups of things, and relations between things. OWL is a computational logic-based
+          language such that knowledge expressed in OWL can be exploited by computer programs, e.g., to verify the
+          consistency of that knowledge or to make implicit knowledge explicit. OWL documents, known as ontologies, can
+          be published in the World Wide Web and may refer to or be referred from other OWL ontologies.</dd>
+        <dt>Where can I find an OWL file for the HGNC?
+        <dt>
+        <dd>
+          <p>Our friends at <a href="https://scibite.com/">SciBite</a><img
+              src="/img/external-resource/icon/scibite_ico.png" /> have created an OWL file for us. You can find the
+            file at <a
+              href="https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl">https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl</a>.
+          </p>
+          <p>This HGNC OWL file contains all genes in HGNC organised in a shallow hierarchy, classified by their locus
+            type and gene group. The ontology contains approved gene symbol, approved gene name, previous names and
+            symbols and mappings to external databases. Please contact <a
+              href="mailto:help@scibite.com?subject=hgnc.owl%20enquiry">help@scibite.com</a> if you have any questions.
+          </p>
+        </dd>
+        <dt>How do I search/download HGNC data using the semantic web?</dt>
+        <dd>You need to either use the URL of our <a
+            href="https://storage.googleapis.com/public-download-files/hgnc/owl/owl/hgnc.owl">hgnc.owl</a> or download
+          the file, and use the file or URL in a tool such as Stanford University's <a
+            href="https://protege.stanford.edu/">Protégé</a>. To learn how to use Protégé check out their <a
+            href="https://protege.stanford.edu/short-courses.php">short training course</a>.</dd>
+      </dl>
+      <h2>Complete dataset download links</h2>
+      <ul class="dataset-list">
+        <li class="no-img-link">
+          Complete HGNC approved dataset
+          <ul class="complete-dataset-list">
+            <li><bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/tsv/tsv/withdrawn.txt'"
+                data-is-file="true"></bucket-list></li>
+            <li><bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/json/json/withdrawn.json'"
+                data-is-file="true"></bucket-list></li>
+          </ul>
+        </li>
+        <li class="no-img-link">
+          HGNC genes within groups dataset<sub>(created when a link is selected)</sub>
+          <ul>
+            <li><a href="/cgi-bin/genegroup/download-all"><strong>TXT genes within groups</strong></a></li>
+            <li><a href="/cgi-bin/genegroup/download-all?format=json"><strong>JSON genes within groups</strong></a></li>
+          </ul>
+        </li>
+        <li class="no-img-link">
+          Withdrawn symbol reports
+          <ul class="withdrawn-dataset-list">
+            <li><bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/tsv/tsv/withdrawn.txt'"
+                data-is-file="true"></bucket-list></li>
+            <li><bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/json/json/withdrawn.json'"
+                data-is-file="true"></bucket-list></li>
+          </ul>
+        </li>
+        <li class="no-img-link">
+          Locus specific database links
+          <ul class="lsdb-dataset-list">
+            <li><bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/tsv/tsv/lsdb_links.txt.gz'"
+                data-is-file="true"></bucket-list></li>
+          </ul>
+        </li>
+        <li class="no-img-link top-padded">
+          <a href="/download/gene-groups/">Gene group database table files (i.e full group hierarchy)</a>
+        </li>
+      </ul>
+
+      <h2>Archived HGNC datasets</h2>
+      <p>
+        The HGNC archive the complete HGNC dataset and withdrawn files (both tab
+        separated and JSON formats) each month and each quarter. View our <a href="/download/archive">HGNC data archive
+          help</a>
+        page for more information about the files and the archive itself.
+      </p>
+
+      <h2>Help &amp; information</h2>
+      <p>
+        A comprehensive list of all the columns contained within the download
+        files, can be found in the
+        <a href="/help/statistics-and-downloads/">Statistics &amp; downloads help</a>
+        page.
+      </p>
+      <ul>
+        <li>
+          Click on the
+          <img src="/img/icon/file/txt-file.svg" alt="text" class="file-icon" />
+          icon to download the fields as a tab delimited text file. Columns
+          the contain multiple values will be double quoted and the values
+          within delimited by a pipe (i.e |).
+        </li>
+        <li>
+          Click on the
+          <img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" />
+          icon to download as a json file.
+        </li>
+        <li>
+          Click on the
+          <img src="/img/icon/file/edit-file.svg" alt="custom" class="file-icon" />
+          icon to use the
+          <a href="/download/custom/">Custom Downloads</a> page to select
+          which <a href="/download/custom/">fields</a> are in the download
+        </li>
+        <li>
+          Fields found within the
+          <a class="button_text"><img src="/img/icon/file/txt-file.svg" alt="text" class="file-icon" /></a>
+          and
+          <a class="button_json"><img src="/img/icon/file/json-file.svg" alt="json" class="file-icon" /></a>
+          files can be found within the
+          <a href="/help/statistics-and-downloads/">Statistics &amp; downloads help</a>
+          page.
+        </li>
+      </ul>
+      <h2>Data release policy</h2>
+      <p>
+        No restrictions are imposed on access to, or use of, the data provided by the HGNC,
+        which are provided to enhance knowledge and encourage progress in the scientific community.
+        The HGNC provides these data in good faith, but make no warranty, express or implied, nor
+        assume any legal liability or responsibility for any purpose for which they are used.
+      </p>
     </div>
-    <!-- /#page-inner, /#page -->
-    <script type="text/javascript" src="/js/download-files-bf.js"></script>
-  </body>
+
+    <hgnc-footer></hgnc-footer>
+  </div>
+  <!-- /#page-inner, /#page -->
+  <script type="text/javascript" src="/js/download-files-bf.js"></script>
+</body>
+
 </html>

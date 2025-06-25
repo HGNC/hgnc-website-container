@@ -32,7 +32,8 @@ class BucketListCtrl {
 const BucketList = {
     bindings: {
         bucketName: '<',
-        prefix: '<'
+        prefix: '<',
+        isFile: '<'
     },
     templateUrl: 'components/bucketlist/bucketlist.html',
     controllerAs: 'vm',
