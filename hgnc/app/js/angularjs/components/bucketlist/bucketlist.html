@@ -1,10 +1,23 @@
-<div us-spinner ng-style="vm.spinnerContainerStyle" spinner-on="vm.loading" ng-show="vm.loading"></div>
-
-<div class="row">
-    <span class="col-xs-10 col-md-6"><strong>File</strong></span>
-    <span class="col-xs-2 col-md-6"><strong>Size</strong></span>
+<div ng-if="vm.isFile">
+    <span id="archive-{{object.id}}" ng-repeat="object in vm.data">
+        <a class="bucket-obj-name" ng-href="https://storage.googleapis.com/{{vm.bucket}}{{object.path}}">
+            <strong ng-bind="object.file"></strong>
+        </a>
+        <span class="bucket-obj-size"><strong>Size: </strong><span ng-bind="object.size"></span></span>
+        <span class="bucket-obj-date"><strong>Date: </strong><span ng-bind="object.lastModified"></span></span>
+    </span>
 </div>
-<div id="archive-{{archive.id}}" class="archive-file row" ng-repeat="archive in vm.data">
-    <span class="col-xs-10 col-md-6"><a ng-href="https://storage.googleapis.com/{{vm.bucket}}{{archive.path}}" ><strong ng-bind="archive.file"></strong></a></span>
-    <span class="col-xs-2 col-md-6" ng-bind="archive.size"></span>
+<div ng-if="!vm.isFile">
+    <div us-spinner ng-style="vm.spinnerContainerStyle" spinner-on="vm.loading" ng-show="vm.loading"></div>
+    <div class="row">
+        <span class="col-xs-8 col-md-4"><strong>File</strong></span>
+        <span class="col-xs-2 col-md-4"><strong>Size</strong></span>
+        <span class="col-xs-2 col-md-4"><strong>Mod. date</strong></span>
+    </div>
+    <div id="archive-{{object.id}}" class="archive-file row" ng-repeat="object in vm.data">
+        <span class="col-xs-8 col-md-4"><a ng-href="https://storage.googleapis.com/{{vm.bucket}}{{object.path}}"><strong
+                    ng-bind="object.file"></strong></a></span>
+        <span class="col-xs-2 col-md-4" ng-bind="object.size"></span>
+        <span class="col-xs-2 col-md-4" ng-bind="object.lastModified"></span>
+    </div>
 </div>

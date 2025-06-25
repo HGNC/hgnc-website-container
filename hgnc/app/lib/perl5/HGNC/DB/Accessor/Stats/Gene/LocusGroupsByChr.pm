@@ -20,7 +20,7 @@ override '_build_sql' => sub {
     from pub_hgnc
     where gd_status = 'Approved'
     and gd_pub_chrom_map_sort like ?
-    group by gd_locus_type
+    group by gd_locus_type, gd_locus_group
     order by gd_locus_group;
   };
 };

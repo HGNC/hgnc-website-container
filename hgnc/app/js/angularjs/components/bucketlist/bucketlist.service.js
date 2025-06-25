@@ -38,12 +38,15 @@ export default class GCPBucket {
             const lastSlashIndex = response.data.items[i].name.lastIndexOf('/');
             const fileName = response.data.items[i].name.substring(lastSlashIndex + 1);
             const size = this.formatBytes(response.data.items[i].size);
+            let lastModified = response.data.items[i].updated;
+            const timeIndex = lastModified.indexOf('T');
+            lastModified = timeIndex !== -1 ? lastModified.substring(0, timeIndex) : lastModified;
             data.push({
               path: [bucketName, '/', response.data.items[i].name].join(''),
               id: i,
               file: fileName,
               size: size,
-              lastModified: response.data.items[i].updated
+              lastModified: lastModified
             });
           }
           return data;
