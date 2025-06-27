@@ -60,12 +60,17 @@ sub check_level {
   my($prev, $current) = @_;
   #prev is an arryref of hashrefs and so is current
   my @current_ids = map {$_->{id}} @$current;
-  
   PREV_HASH: for (my $i=0; $i<scalar @$prev; $i++){
     foreach my $current_id (@current_ids){
       if($prev->[$i]->{id} == $current_id){
-        $prev->[$i] = undef;
-        next PREV_HASH;
+        if($prev->[$i]->{level} >= 0){
+          $prev->[$i] = undef;
+          next PREV_HASH;
+        }
+        else {
+          @$current = grep { $_->{id} != $current_id } @$current;
+          next PREV_HASH;
+        }
       }
     }
   }
@@ -124,8 +129,7 @@ sub _build_connections {
         };
       }
     }
-    @cleaned = grep defined, @cleaned;
-    
+    @cleaned = grep defined, @cleaned; 
     my @result = ();
     my $level = [];
     ROW: foreach my $row (@cleaned){
