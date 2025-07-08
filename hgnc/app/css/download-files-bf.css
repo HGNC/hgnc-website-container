@@ -26,6 +26,10 @@ dd {
     margin-bottom: 20px;
 }
 
+.bucket-list-file {
+    display: inline-block;
+}
+
 .lsdb-dataset-list .bucket-obj-name,
 .withdrawn-dataset-list .bucket-obj-name,
 .complete-dataset-list .bucket-obj-name {
