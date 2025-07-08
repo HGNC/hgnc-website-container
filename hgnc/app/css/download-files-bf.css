@@ -29,7 +29,7 @@ dd {
 .lsdb-dataset-list .bucket-obj-name,
 .withdrawn-dataset-list .bucket-obj-name,
 .complete-dataset-list .bucket-obj-name {
-    width: 12rem;
+    width: 18rem;
     display: inline-block;
 }
 
