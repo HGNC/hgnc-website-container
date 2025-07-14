@@ -4,14 +4,14 @@ no_toc: true
 title: Scientific Advisory Board
 description: The Scientific Advisory Board (SAB) members for the HUGO Gene Nomenclature Committee (HGNC)
 date: 2015-06-26
-mod_date: Thursday, Jun 12, 2025
+mod_date: Thursday, Jul 14, 2025
 author: Kristian Gray
 editor: Kristian Gray
 published: true
 ---
 
 <p>The Scientific Advisory Board (SAB) for the HUGO Gene Nomenclature Committee is constituted to provide advice and input on science and strategy. Members of the committee initially serve for a three or four year period, and are listed below.</p>
-<h2>HGNC SAB (2023)</h2>
+<h2>HGNC SAB (2025)</h2>
 
 <ul>
 <li>Terence Murphy (Chair)(2017-)<br/>National Center for Biotechnology Information, Bethesda, USA</li>
