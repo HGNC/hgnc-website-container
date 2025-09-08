@@ -13,7 +13,8 @@ published: true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2024</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2025</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2024">2024</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2023">2023</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2022">2022</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
@@ -26,7 +27,11 @@ published: true
 </tbody>
 </table>
 
-<h2><a id="recent"></a>2024</h2>
+<h2><a id="recent"></a>2025</h2>
+
+<p>Liu Y, He S, Pyo K, Zheng S, Chen M, Braschi B, Cheloufi S, Slavov N, Marzluff WF, Murn J. <strong>Composition and RNA binding specificity of metazoan RNase MRP.</strong> Nucleic Acids Res. 2025 Aug 27;53(16):gkaf829. DOI: <a href="https://doi.org/10.1093/nar/gkaf829">10.1093/nar/gkaf829</a>. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12390755">PMC12390755</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40867056/">40867056</a></p>
+
+<h2><a id="2024"></a>2024</h2>
 
 <p>Stamatopoulos K, Bruford E, Campo E, Lefranc MP. <strong>Immunogenetics in hematopathology and hematology: why a common language is important</strong>. Leukemia. 2024 Jul;38(7):1474-1476. DOI: <a href="https://doi.org/10.1038/s41375-024-02260-4">10.1038/s41375-024-02260-4</a>. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11216993/">PMC11216993</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38664547/">38664547</a></p>
 
