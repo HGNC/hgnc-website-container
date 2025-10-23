@@ -108,37 +108,53 @@ sub BUILD {
     if $other_ids[6];
 
   if ( $other_ids[7] ) {
-    $other_ids[7] =~ s/:/=/;
-    if ( $other_ids[7] =~ m/objectId=/ ) {
-      $other_ids[7] =~ s/objectId=//;
+    my $hgnc_id = undef;
+    if ( my ($hgnc_id) = $other_ids[7] =~ m/HGNC:(\d+)/ ){
       push @resources,
         [
-        HGNC::Report::Gene::ExternalResource->new(
-          id => $other_ids[7],
-          url =>
-            sprintf(
-'http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=%s',
-            $other_ids[7] ),
-          source => 'IUPHAR/BPS Guide to PHARMACOLOGY',
-          type   => 'IUPHAR/BPS Guide to PHARMACOLOGY'
-        )
+          HGNC::Report::Gene::ExternalResource->new(
+            id => $hgnc_id,
+            url => sprintf(
+              'https://www.guidetopharmacology.org/GRAC/PharmacologySearchForward?searchAcc=%d&accTypes=hgncId&species=Human&numInts=all&order=rank&submitAcc=Search+pharmacology+data',
+              $hgnc_id
+            ),
+            source => 'IUPHAR/BPS Guide to PHARMACOLOGY',
+            type => 'IUPHAR/BPS Guide to PHARMACOLOGY'
+          )
         ];
     }
-    elsif ( $other_ids[7] =~ m/ligandId=/ ) {
-      $other_ids[7] =~ s/ligandId=//;
-      push @resources,
-        [
-        HGNC::Report::Gene::ExternalResource->new(
-          id => $other_ids[7],
-          url =>
-            sprintf(
-'http://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=%s',
-            $other_ids[7] ),
-          source => 'IUPHAR/BPS Guide to PHARMACOLOGY',
-          type   => 'IUPHAR/BPS Guide to PHARMACOLOGY'
-        )
-        ];
-    }
+#    $other_ids[7] =~ s/:/=/;
+#    if ( $other_ids[7] =~ m/objectId=/ ) {
+#      $other_ids[7] =~ s/objectId=//;
+#      push @resources,
+#        [
+#          HGNC::Report::Gene::ExternalResource->new(
+#            id => $other_ids[7],
+#            url =>
+#              sprintf(
+#                'http://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=%s',
+#                $other_ids[7]
+#            ),
+#            source => 'IUPHAR/BPS Guide to PHARMACOLOGY',
+#            type   => 'IUPHAR/BPS Guide to PHARMACOLOGY'
+#          )
+#        ];
+#    }
+#    elsif ( $other_ids[7] =~ m/ligandId=/ ) {
+#      $other_ids[7] =~ s/ligandId=//;
+#      push @resources,
+#        [
+#        HGNC::Report::Gene::ExternalResource->new(
+#          id => $other_ids[7],
+#          url =>
+#            sprintf(
+#'http://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=%s',
+#            $other_ids[7] ),
+#          source => 'IUPHAR/BPS Guide to PHARMACOLOGY',
+#          type   => 'IUPHAR/BPS Guide to PHARMACOLOGY'
+#        )
+#        ];
+#    }
   }
 
   push @resources,
