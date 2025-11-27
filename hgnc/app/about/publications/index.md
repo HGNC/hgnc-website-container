@@ -29,6 +29,10 @@ published: true
 
 <h2><a id="recent"></a>2025</h2>
 
+<p>Seal RL, Braschi B, Gray K, McClay J, Tweedie S, Bruford EA. <strong>Genenames.org: the HGNC and PGNC resources in 2026.</strong> Nucleic Acids Res. 2025 Nov 25:gkaf1229. DOI: <a href="https://doi.org/10.1093/nar/gkaf1229">10.1093/nar/gkaf1229</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41287213/">41287213</a></p>
+
+<p>Gyimesi G, Tweedie S, Bruford E, Hediger MA. <strong>The SLC-ome of membrane transport: From molecular discovery to physiology and clinical applications.</strong> Physiol Rev. 2025 Sep 30. DOI: <a href="https://doi.org/10.1152/physrev.00001.2024">10.1152/physrev.00001.2024</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41026912/">41026912</a></p>
+
 <p>Liu Y, He S, Pyo K, Zheng S, Chen M, Braschi B, Cheloufi S, Slavov N, Marzluff WF, Murn J. <strong>Composition and RNA binding specificity of metazoan RNase MRP.</strong> Nucleic Acids Res. 2025 Aug 27;53(16):gkaf829. DOI: <a href="https://doi.org/10.1093/nar/gkaf829">10.1093/nar/gkaf829</a>. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12390755">PMC12390755</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40867056/">40867056</a></p>
 
 <h2><a id="2024"></a>2024</h2>
