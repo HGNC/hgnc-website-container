@@ -16,14 +16,23 @@ with 'VGNC::DB::Accessor';
 
 sub _build_species_list {
   my $self = shift;
-	my $schema = $self->db_connection->schema; 
+	my $schema = $self->db_connection->schema;
   my @species;
-  
-  my @spp = $schema->resultset('Species')->search({
-    is_live => {'-in' => [qw/F T Y/]}
-  },{
-    order_by => { -asc => 'display_name' } 
-  })->all;   
+
+  # Subquery to find species with at least one gene
+  my $rs_with_genes = $schema->resultset('Species')->search(
+    {
+      'is_live' => { '-in' => [qw/F T Y/] },
+      'gene_species.genefam_id' => { '-not' => undef }
+    },
+    {
+      join => 'gene_species',
+      distinct => 1,
+      order_by => { -asc => 'display_name' }
+    }
+  );
+
+  my @spp = $rs_with_genes->all;
 
   foreach my $sp (@spp){
     my $species_entry = {
