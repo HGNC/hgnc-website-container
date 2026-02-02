@@ -13,7 +13,8 @@ published: true
 <table class="table active">
 <tbody>
 <tr>
-<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2025</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2026</a></strong></td>
+<td style="text-align: center;"><strong><a data-ng-anchor="#2025">2025</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2024">2024</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2023">2023</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2022">2022</a></strong></td>
@@ -27,7 +28,11 @@ published: true
 </tbody>
 </table>
 
-<h2><a id="recent"></a>2025</h2>
+<h2><a id="recent"></a>2026</h2>
+
+<p>Braschi B, Seal RL, Bruford EA. <strong>Naming the alpha-2-macroglobulin gene family across vertebrates.</strong> Hum Genomics. 2026 Jan 13. DOI: <a href="https://doi.org/10.1186/s40246-026-00909-y">10.1186/s40246-026-00909-y</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41527088/">41527088</a></p>
+
+<h2><a id="2025"></a>2025</h2>
 
 <p>Seal RL, Braschi B, Gray K, McClay J, Tweedie S, Bruford EA. <strong>Genenames.org: the HGNC and PGNC resources in 2026.</strong> Nucleic Acids Res. 2025 Nov 25:gkaf1229. DOI: <a href="https://doi.org/10.1093/nar/gkaf1229">10.1093/nar/gkaf1229</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41287213/">41287213</a></p>
 
