@@ -57,7 +57,7 @@ sub _build_species_count {
     my $img = "/img/species/thumbnails/species-" . $sp->get_column('taxon_id') . "-thumbnail.png";
     my $ensembl_name = ucfirst($sp->get_column('ensembl_name'));
     $ensembl_name =~s/_/ /g;
-    my $search_url = '/tools/search/#!/genes?query=&rows=10&start=0&filter=species:"'. $sp->get_column('display_name') . '"'; 
+    my $search_url = '/tools/search/#!/all?query=&rows=10&start=0&filter=document_type:gene&filter=species:"'. $sp->get_column('display_name') . '"'; 
 
 
     my $species_entry = {
