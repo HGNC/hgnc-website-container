@@ -30,6 +30,8 @@ published: true
 
 <h2><a id="recent"></a>2026</h2>
 
+<p>Cree IA, Arends MJ, Khoury JD, Denton ER, Gill AJ, Lazar AJ, Frayling IM, Pfister SM, Rubin MA, Leite KR, Dalgleish R, Bruford EA, Plon S, Hamosh A, Walsh MF, Goldman-Lévy G, Wijesinghe H, Foulkes WD, Lokuhetty D. <strong>The WHO Classification of Genetic Tumour Syndromes: Considerations for histopathology.</strong> Histopathology. 2026 Mar 19. DOI: <a href="https://doi.org/10.1111/his.70139">10.1111/his.70139</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41852243/">41852243</a></p>
+
 <p>Braschi B, Seal RL, Bruford EA. <strong>Naming the alpha-2-macroglobulin gene family across vertebrates.</strong> Hum Genomics. 2026 Jan 13. DOI: <a href="https://doi.org/10.1186/s40246-026-00909-y">10.1186/s40246-026-00909-y</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41527088/">41527088</a></p>
 
 <p>RNAcentral Consortium (inc. Bruford, E.A. and Seal, R.L.). <strong>RNAcentral in 2026: genes and literature integration.</strong> Nucleic Acids Res. 2026 Jan 6;54(D1):D303-D313. DOI: <a href="https://doi.org/10.1093/nar/gkaf1329">10.1093/nar/gkaf1329</a>. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12807676/">PMC12807676</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41404707/">41404707</a></p>
