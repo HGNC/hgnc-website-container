@@ -12,6 +12,7 @@ published:  true
 <table class="table active">
 <tbody>
 <tr>
+<td style="text-align: center;"><strong><a data-ng-anchor="#recent">2026</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2023">2023</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2022">2022</a></strong></td>
 <td style="text-align: center;"><strong><a data-ng-anchor="#2021">2021</a></strong></td>
@@ -22,12 +23,18 @@ published:  true
 </tbody>
 </table>
 
+<h2><a id="recent"></a>2026</h2>
+
+<p>Braschi B, Seal RL, Bruford EA. <strong>Naming the alpha-2-macroglobulin gene family across vertebrates.</strong> Hum Genomics. 2026 Jan 13. DOI: <a href="https://doi.org/10.1186/s40246-026-00909-y">10.1186/s40246-026-00909-y</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41527088/">41527088</a></p>
+
 <h2><a id="2023"></a>2023</h2>
+
 <p>Jones TEM, Yates B, Braschi B, Gray K, Tweedie S, Seal RL, Bruford EA. <strong>The VGNC: expanding standardized vertebrate gene nomenclature.</strong> Genome Biol. 2023 May 12;24(1):115. DOI: <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-02957-2">10.1186/s13059-023-02957-2</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10176861/">PMC10176861</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37173739/">37173739</a></p>
 
 <p>McCarthy FM, Jones TEM, Kwitek AE, Smith CL, Vize PD, Westerfield M & Bruford EA. <strong>The case for standardizing gene nomenclature in vertebrates.</strong> Nature 614, E31–E32 (2023). DOI: <a href="https://doi.org/10.1038/s41586-022-05633-w">10.1038/s41586-022-05633-w</a> PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9931569/">PMC9931569</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36792746/">36792746</a></p>
 
 <h2><a id="2022"></a>2022</h2>
+
 <p>Seal RL, Denny P, Bruford EA, Gribkova AK, Landsman D, Marzluff WF, McAndrews M, Panchenko AR, Shaytan AK, Talbert PB. <strong>A standardized nomenclature for mammalian histone genes.</strong> Epigenetics Chromatin. 2022 Oct 1;15(1):34. PMCID: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10176861/">PMC10176861</a> PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37173739/">37173739</a></p>
 
 <h2><a id="2021"></a>2021</h2>
