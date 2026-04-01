@@ -30,6 +30,10 @@ published: true
 
 <h2><a id="recent"></a>2026</h2>
 
+<p>Katsafadou AI, Falnes PØ, Bruford E, Braschi B, Hanson QM, Hall MD, Thompson DC, Nebert DW, Vasiliou V. <strong>Update of the Methyltransferase Gene Family: Classification, Evolution and Biological Functions.</strong> Hum Genomics. 2026 Mar 25. DOI: <a href="https://doi.org/10.1186/s40246-026-00949-4">10.1186/s40246-026-00949-4</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41882796/">41882796</a></p>
+
+<p>Chothani S, Ruiz-Orera J, Tierney JAS, Swirski MI, Tjeldnes H, Kok LW, Clauwaert J, Deutsch EW, Alba MM, Aspden JL, Baranov PV, Bazzini AA, Bruford EA, Brunet MA, Cardon T, Carvunis AR, Casola C, Choudhary JS, Dean K, Faridi P, Fierro-Monti I, Fournier I, Frankish A, Gerstein M, Hubner N, Jiang Y, Kellis M, Martinez TF, Menschaert G, Ni P, Orchard S, Roucou X, Rozowsky J, Salzet M, Siragusa M, Slavoff S, Ternette N, Vizcaino JA, Wacholder A, Wu W, Xie Z, Yang YT, Moritz RL, Valen E, Mudge J, van Heesch S, Prensner JR, Rackham OJL. <strong>An expanded reference catalog of translated open reading frames for biomedical research.</strong> Nucleic Acids Res. 2026 Mar 19;54(6):gkag234. DOI: <a href="https://doi.org/10.1093/nar/gkag234">10.1093/nar/gkag234</a>.PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41873765/">41873765</a></p>
+
 <p>Cree IA, Arends MJ, Khoury JD, Denton ER, Gill AJ, Lazar AJ, Frayling IM, Pfister SM, Rubin MA, Leite KR, Dalgleish R, Bruford EA, Plon S, Hamosh A, Walsh MF, Goldman-Lévy G, Wijesinghe H, Foulkes WD, Lokuhetty D. <strong>The WHO Classification of Genetic Tumour Syndromes: Considerations for histopathology.</strong> Histopathology. 2026 Mar 19. DOI: <a href="https://doi.org/10.1111/his.70139">10.1111/his.70139</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41852243/">41852243</a></p>
 
 <p>Braschi B, Seal RL, Bruford EA. <strong>Naming the alpha-2-macroglobulin gene family across vertebrates.</strong> Hum Genomics. 2026 Jan 13. DOI: <a href="https://doi.org/10.1186/s40246-026-00909-y">10.1186/s40246-026-00909-y</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41527088/">41527088</a></p>
