@@ -51,7 +51,7 @@ sub BUILD {
 	if(scalar @ncbi_xref > 0){
 		my $value = $ncbi_xref[0]->xref->xref;
 		my $curated = $ncbi_xref[0]->curated == 1 ? 'HGNC' : 'NCBI';
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://view.ncbi.nlm.nih.gov/gene/$value", source => $curated, type => 'NCBI Gene')];		
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.ncbi.nlm.nih.gov/gene/$value", source => $curated, type => 'NCBI Gene')];		
 	}
  
 	my @bgd_xref = grep {$_->xref->external_db->db_name eq 'bgd_gene'} @xrefs; 
