@@ -29,7 +29,7 @@ export default class EuropePMC {
                       const refObj = {
                         pmid: 'PMID: '+rawRef.pmid,
                         pmidInt: rawRef.pmid,
-                        title: rawRef.title,
+                        title: this._$sce.trustAsHtml(rawRef.title),
                         authorString: 'Unknown',
                         firstAuthor: 'Unknown',
                         journal: 'Unknown'
