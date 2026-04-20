@@ -8,6 +8,12 @@ export default class EuropePMC {
     this._$sce = $sce;
   }
 
+  decodeHtmlEntities(text) {
+    const textarea = document.createElement('textarea');
+    textarea.innerHTML = text;
+    return textarea.value;
+  }
+
   getReference(pmids){
     const re = /\s*,\s*/;
     const query = pmids.split(re)
@@ -29,7 +35,7 @@ export default class EuropePMC {
                       const refObj = {
                         pmid: 'PMID: '+rawRef.pmid,
                         pmidInt: rawRef.pmid,
-                        title: this._$sce.trustAsHtml(rawRef.title),
+                        title: this._$sce.trustAsHtml(this.decodeHtmlEntities(rawRef.title)),
                         authorString: 'Unknown',
                         firstAuthor: 'Unknown',
                         journal: 'Unknown'
