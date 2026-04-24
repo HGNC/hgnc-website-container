@@ -1,7 +1,7 @@
 <div us-spinner ng-style="$ctrl.spinnerContainerStyle" spinner-on="$ctrl.loading" ng-show="$ctrl.loading"></div>
 <div id="article-{{refObj.pmidInt}}" class="article" ng-repeat="refObj in $ctrl.data">
   <div class="title">
-    <strong ng-bind="refObj.title"></strong>
+    <strong ng-bind-html="refObj.title"></strong>
   </div>
   <div class="auth-journ" ng-show="refObj.showLess">
     <span ng-bind="refObj.firstAuthor"></span>

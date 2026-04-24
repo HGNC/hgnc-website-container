@@ -1,7 +1,11 @@
 import angular from 'angular';
 import 'angular-spinner';
+import 'angular-sanitize';
 
-const pubModule = angular.module('vgnc.pubmedalizer', ['angularSpinner']);
+const pubModule = angular.module('vgnc.pubmedalizer', [
+    'angularSpinner',
+    'ngSanitize',
+]);
 
 import EuropePMC from './pubmedalizer.service';
 angular.module('vgnc.pubmedalizer').service('EuropePMC', EuropePMC);

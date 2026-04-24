@@ -85,11 +85,11 @@ div.tab-content {
   margin-bottom: 10px;
 }
 
-.article i {
+.article i.fa {
   color: #7f9ed3;
 }
 
-.article i:hover {
+.article i.fa:hover {
   color: #fab700;
 }
 
