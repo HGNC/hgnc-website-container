@@ -20,7 +20,7 @@ has report => (
 sub _build_report {
   my $self = shift;
 	my $schema = $self->db_connection->schema;
-	# $schema->storage->debug(1);	
+	# $schema->storage->debug(1);
 	my $gene = $schema->resultset('Gene')->search({
 		'assigned_id' => 'VGNC:' . $self->id,
     'gene_status.status' => { -not_in => ['Pending', 'Suspended']  }
@@ -57,19 +57,19 @@ sub _build_report {
 			{ xrefs => {'xref' => 'external_db'}}
 		],
 	})->first;
-		#$schema->storage->debug(0);	
+		#$schema->storage->debug(0);
 	if ($gene) {
-    if ($gene->get_column('tax_id') == 9615){
-      my $ens_xref = $gene->xrefs->search({'external_db.db_name' => 'ensembl_gene'},{prefetch => { xref => 'external_db'}})->first;
-      if ($ens_xref){
-        my $ens_release = $schema->resultset('EnsemblGene')->search({stable_id => $ens_xref->xref->xref},{})->get_column('ens_release')->max;
-        if ($ens_release >= 105){
-          $gene->set_column('latin_spp' => 'Canis_lupus_familiaris'); 
-        } else {
-          $gene->set_column('latin_spp' => 'Canis_lupus_familiarisboxer'); 
+        if ($gene->get_column('tax_id') == 9615){
+        my $ens_xref = $gene->xrefs->search({'external_db.db_name' => 'ensembl_gene'},{prefetch => { xref => 'external_db'}})->first;
+            if ($ens_xref){
+                my $ens_release = $schema->resultset('EnsemblGene')->search({stable_id => $ens_xref->xref->xref},{})->get_column('ens_release')->max;
+                if ($ens_release >= 105){
+                $gene->set_column('latin_spp' => 'Canis_lupus_familiaris');
+                } else {
+                $gene->set_column('latin_spp' => 'Canis_lupus_familiarisboxer');
+                }
+            }
         }
-      }
-    } 
 		return VGNC::Report::Gene->new(
 			db_result => $gene
 		);
