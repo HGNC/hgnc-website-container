@@ -14,7 +14,7 @@ published: true
 <h2>HGNC SAB (2026)</h2>
 
 <ul>
-<li><a href="https://bioinformatics.udel.edu/people/personnel/cecilia_arighi/">Cecilia Arighi</a>(Chair) (2021-)<br/>University of Delaware, USA</li>
+<li><a href="https://bioinformatics.udel.edu/people/personnel/cecilia_arighi/">Cecilia Arighi</a> (Chair) (2021-)<br/>University of Delaware, USA</li>
 <li><a href="https://www.tbi.univie.ac.at/~ivo/">Ivo Hofacker</a> (2020-)<br/>University of Vienna, Austria</li>
 <li><a href="https://www.rdm.ox.ac.uk/people/andrew-wilkie">Andrew Wilkie</a> (2020-)<br />University of Oxford, UK</li>
 <li><a href="https://www.ebi.ac.uk/about/teams/genome-analysis/">Emily Clark</a> (2025-)<br/>European Bioinformatics Institute (EMBL-EBI), UK</li>
