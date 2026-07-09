@@ -204,8 +204,9 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
 * Quarterly files:
   * [Tab separated files][3]
   * [JSON files][4]
-* HCOP files:
-  * [Tab separated files][5]
+
+## HCOP files location:
+  * [Current tab separated files][5]
 
 ## Quick links to HGNC current release complete set files.
 * [Current tab separated hgnc_complete_set file][6]

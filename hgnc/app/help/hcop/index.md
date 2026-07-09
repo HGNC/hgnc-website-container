@@ -298,7 +298,7 @@ Below is a table that will help you to fill in the ‘query type’ and taxon ID
 
 ## Using the Bulk downloads tool
 
-For your convenience we have pre-calculated some files of HCOP data that you can download from our [archive][13]. You have the option of getting a file containing human and ortholog data from a single species, or human and ortholog data from all HCOP species in a single file. For the human - single ortholog species files the '6 Column' output returns the raw assertions, Ensembl gene IDs and Entrez Gene IDs for human and one other species, while the '15 Column' output includes additional information such as the chromosomal location, accession numbers and where possible references the approved gene nomenclature.
+For your convenience we have pre-calculated some files of HCOP data that you can access from our [HCOP downloads page][13]. You have the option of getting a file containing human and ortholog data from a single species, or human and ortholog data from all HCOP species in a single file. For the human - single ortholog species files the '6 Column' output returns the raw assertions, Ensembl gene IDs and Entrez Gene IDs for human and one other species, while the '15 Column' output includes additional information such as the chromosomal location, accession numbers and where possible references the approved gene nomenclature.
 
 The files containing all species ortholog data have an additional column at the start giving the taxon id for each ortholog species.
 
@@ -341,7 +341,7 @@ Images used in HCOP are either used with permission from the image owner, or are
 [10]: http://phylomedb.org/
 [11]: http://www.treefam.org
 [12]: https://zfin.org/
-[13]: /download/archive/hcop/tsv/
+[13]: /download/hcop/tsv/
 [14]: /tools/hcop
 [15]: https://www.ncbi.nlm.nih.gov/pubmed/16284797?dopt=Abstract
 [16]: /files/PMID16284797.pdf
