@@ -1,7 +1,7 @@
 ---
 layout:     default
 no_toc:     true
-title:      HGNC HCOP tab separated data archive
+title:      HCOP tab separated data files
 date:       2026-07-09
 mod_date:   Thursday, Jul 09, 2026
 author:     James McClay
