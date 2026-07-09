@@ -205,7 +205,7 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
   * [Tab separated files][3]
   * [JSON files][4]
 
-## HCOP files location:
+## HCOP files location
   * [Current tab separated files][5]
 
 ## Quick links to HGNC current release complete set files.
@@ -218,7 +218,7 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
 [2]: /download/archive/monthly/json/
 [3]: /download/archive/quarterly/tsv/
 [4]: /download/archive/quarterly/json/
-[5]: /download/archive/hcop/tsv/
+[5]: /download/hcop/tsv/
 [6]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
 [7]: //storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json
 [8]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt
