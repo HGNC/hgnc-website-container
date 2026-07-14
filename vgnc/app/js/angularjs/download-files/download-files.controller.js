@@ -30,11 +30,9 @@ export default class DownloadFilesCtrl {
         }
 
         for (let i = 0; i < this.referenceStats.groups.length; i++) {
-          const groupFile = this.referenceStats.groups[i].group.replace(
-            / /g,
-            '_'
-          );
-          groupFile = this.speciesUrlName + '_' + groupFile;
+          const groupFile = (
+            this.speciesUrlName + '_' + this.referenceStats.groups[i].group.replace(/ /g, '_')
+          ).toLowerCase();
           let cdChr = chr === 'mitochondria' ? 'mito' : chr;
           if (chr === 'All') {
             this.referenceStats.groups[i].file = `${groupFile}_${chr}`;
@@ -48,10 +46,10 @@ export default class DownloadFilesCtrl {
             ];
           }
           for (let j = 0; j < this.referenceStats.groups[i].types.length; j++) {
-            const typeFile = this.referenceStats.groups[i].types[
-              j
-            ].type.replace(/,? /g, '_');
-            typeFile = this.speciesUrlName + '_' + typeFile;
+            const typeFile = (
+              this.speciesUrlName + '_' +
+              this.referenceStats.groups[i].types[j].type.replace(/,? /g, '_')
+            ).toLowerCase();
             if (chr === 'All') {
               this.referenceStats.groups[i].types[j].file = `${typeFile}_${chr}`;
               this.referenceStats.groups[i].types[

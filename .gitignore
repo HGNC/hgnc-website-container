@@ -16,3 +16,4 @@ vgnc/dev
 daemon.pid
 vgnc/node_modules
 vgnc/app/js/angularjs/config/app.templates.js
+/.pi/sessions
