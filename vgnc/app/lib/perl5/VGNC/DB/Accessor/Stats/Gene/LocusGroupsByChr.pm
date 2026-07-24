@@ -32,7 +32,7 @@ override '_build_sql' => sub {
       and s.display_name = ?
       and ghl.source in ('HCOP', 'Curated')
       and c.coord_system not like 'Chromosome'
-      group by lt.type
+      group by lg.name, lt.type
       order by locus_group
     }
   } else {
@@ -50,7 +50,7 @@ override '_build_sql' => sub {
       and s.display_name = ?
       and ghl.source in ('HCOP', 'Curated')
       and c.display_name = ?
-      group by lt.type
+      group by lg.name, lt.type
       order by locus_group
     };
   }

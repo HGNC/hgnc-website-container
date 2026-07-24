@@ -26,7 +26,7 @@ override '_build_sql' => sub {
       left join species s on g.taxon_id = s.taxon_id
       where gs.display = "Approved"
       and s.display_name = ?
-      group by lt.type
+      group by lg.name, lt.type
       order by locus_group
     };
   } else {
@@ -37,7 +37,7 @@ override '_build_sql' => sub {
       left join locus_group lg on lt.locus_group_id = lg.id
       left join gene_status gs on g.status_id = gs.id
       where gs.display = "Approved"
-      group by lt.type
+      group by lg.name, lt.type
       order by locus_group
     };
   }

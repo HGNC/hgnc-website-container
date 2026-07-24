@@ -14,13 +14,6 @@ export default class DownloadFiles{
       .catch((err) => this._$q.reject(err));
   }
 
-  // getSpeciesChrs(species){
-  //   var url = `/cgi-bin/species-chromosome-list?species=${species}`;
-  //   return this._$http.get(url)
-  //     .then((response) => response)
-  //     .catch((error) => this._$q.reject(error));
-  // }
-
   getReferenceStats(species){
     var url = `/cgi-bin/statistics/symbol-reports-by-chromosome?species=${species}&chr=All`;
     return this._$http.get(url)
