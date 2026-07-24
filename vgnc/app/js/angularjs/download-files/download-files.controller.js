@@ -36,6 +36,7 @@ export default class DownloadFilesCtrl {
             ).toLowerCase();
             this.referenceStats.groups[i].types[j].file = `${typeFile}_All`;
             this.referenceStats.groups[i].types[j];
+          }
         }
         this.spin = false;
       })
