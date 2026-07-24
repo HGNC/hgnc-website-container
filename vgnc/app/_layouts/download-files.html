@@ -44,11 +44,11 @@
               id="spp-field"
               ng-model="vm.species"
               ng-change="vm.setSpeciesChrs()"
-            	ng-options="sp.displayName as sp.displayName for sp in vm.speciesList" 
+            	ng-options="sp.displayName as sp.displayName for sp in vm.speciesList"
             >
             </select>
           </div>
-          <div class="form-group" ng-if=" vm.species != 'All'">
+          <!--<div class="form-group" ng-if=" vm.species != 'All'">
             <label for="chr-field" class="control-label"
               >Filter statistics and download files by chromosome</label
             >
@@ -57,10 +57,10 @@
               class="form-control"
               ng-model="vm.chr"
               ng-change="vm.updateStats()"
-            	ng-options="c.displayName as c.displayName for c in vm.speciesChrs" 
+            	ng-options="c.displayName as c.displayName for c in vm.speciesChrs"
             >
             </select>
-          </div>
+          </div>-->
         </form>
 
         <div
@@ -213,18 +213,18 @@
             </table>
           </div>
         </div>
-        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes: 
+        <p ng-if="vm.species != 'All' && vm.referenceStats.withdrawn != 0"> <span ng-bind="vm.species"></span> withdrawn genes:
           <a
             href="//storage.googleapis.com/public-download-files/vgnc/tsv/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.tsv"
-            ><img 
-              src="/img/icon/file/txt-file.svg" 
+            ><img
+              src="/img/icon/file/txt-file.svg"
               alt="text"
               class="file-icon"
             /></a>
             <a
             href="//storage.googleapis.com/public-download-files/vgnc/json/{[{vm.speciesUrlName}]}/{[{vm.speciesUrlName}]}_vgnc_withdrawn.json"
-            ><img 
-              src="/img/icon/file/json-file.svg" 
+            ><img
+              src="/img/icon/file/json-file.svg"
               alt="json"
               class="file-icon"
             /></a>
@@ -240,15 +240,15 @@
             Complete VGNC dataset
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/tsv/all/all_vgnc_gene_set_All.tsv"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/json/all/all_vgnc_gene_set_All.json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -256,14 +256,14 @@
           <li>
             VGNC genes within groups dataset
             <a href="/cgi-bin/genegroup/download-all"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a href="/cgi-bin/genegroup/download-all?format=json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -272,15 +272,15 @@
             Withdrawn symbol reports
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/tsv/all/all_vgnc_withdrawn.tsv"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             <a
               href="//storage.googleapis.com/public-download-files/vgnc/json/all/all_vgnc_withdrawn.json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
@@ -298,8 +298,8 @@
         <ul>
           <li>
             Click on the
-            <img 
-              src="/img/icon/file/txt-file.svg" 
+            <img
+              src="/img/icon/file/txt-file.svg"
               alt="text"
               class="file-icon"
             />
@@ -309,8 +309,8 @@
           </li>
           <li>
             Click on the
-            <img 
-              src="/img/icon/file/json-file.svg" 
+            <img
+              src="/img/icon/file/json-file.svg"
               alt="json"
               class="file-icon"
             />
@@ -319,15 +319,15 @@
           <li>
             Fields found within the
             <a class="button_text"
-              ><img 
-                src="/img/icon/file/txt-file.svg" 
+              ><img
+                src="/img/icon/file/txt-file.svg"
                 alt="text"
                 class="file-icon"
             /></a>
             and
             <a class="button_json"
-              ><img 
-                src="/img/icon/file/json-file.svg" 
+              ><img
+                src="/img/icon/file/json-file.svg"
                 alt="json"
                 class="file-icon"
             /></a>
