@@ -82,7 +82,16 @@ sub connect {
 
 sub _configured_db_suffix {
   my ( $self, $dbname ) = @_;
-  return $self->server_config->{vgnc}->{db_suffix} if $dbname eq 'vgnc_public';
+
+  if ( $dbname eq q{vgnc_public} ) {
+    # Prefer a dedicated {vgnc} block when present (HGNC app keeps the VGNC
+    # suffix separate from the {db} HGNC suffix). Fall back to {db} so the
+    # VGNC app - whose server_config has no {vgnc} block - still resolves the
+    # configured date suffix instead of connecting to a bare "vgnc_public".
+    my $vgnc_suffix = $self->server_config->{vgnc}->{db_suffix};
+    return $vgnc_suffix if defined $vgnc_suffix;
+  }
+
   return $self->server_config->{db}->{db_suffix};
 }
 
