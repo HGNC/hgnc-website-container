@@ -3,6 +3,8 @@ package VGNC::DB::Accessor::Homologs::VgncHomologsByVgncId;
 use Modern::Perl '2010';
 use Moose;
 use VGNC::DB::Accessor::Result::Homolog::Vgnc;
+use VGNC::DB::Accessor::Homologs::HgncById;
+use VGNC::DB::Accessor::Homologs::HgncBySymbol;
 use namespace::autoclean;
 
 has homologs => (
@@ -18,6 +20,35 @@ has vgnc_id => (
 
 with 'VGNC::DB::Accessor';
 
+sub _normalize_hgnc_id {
+  my $hgnc_id = shift;
+  return undef unless defined $hgnc_id;
+
+  $hgnc_id =~ s/^\s+|\s+$//g;
+  $hgnc_id =~ s/^HGNC://i;
+
+  return undef unless $hgnc_id =~ m/^\d+$/;
+  return $hgnc_id;
+}
+
+sub _lookup_hgnc_by_id {
+  my $hgnc_id = shift;
+  return undef unless $hgnc_id;
+
+  my $hgnc = VGNC::DB::Accessor::Homologs::HgncById->new( id => $hgnc_id );
+  return $hgnc if $hgnc->hgnc_id;
+  return undef;
+}
+
+sub _lookup_hgnc_by_symbol {
+  my $symbol = shift;
+  return undef unless $symbol;
+
+  my $hgnc = VGNC::DB::Accessor::Homologs::HgncBySymbol->new( query_symbol => $symbol );
+  return $hgnc if $hgnc->hgnc_id;
+  return undef;
+}
+
 sub BUILD {
 	my $self = shift;
 	my $schema = $self->db_connection->schema;
@@ -28,25 +59,30 @@ sub BUILD {
 	},{ 
 		prefetch => [ 'gene_ortholog']
 	})->first;
+  return unless $gene;
   
 	my @hgnc =('hgnc_gene', 'hgnc_ortholog'); 
 	my @hgnc_xrefs =  $gene->xrefs->search_related('xref', {'external_db.db_name' => { "-in" => \@hgnc} }, {prefetch => 'external_db'});
 	if (scalar @hgnc_xrefs > 0){ 
-	  $hgnc =  $schema->resultset('Hgnc')->search({ hgnc_id => $hgnc_xrefs[0]->xref })->single;
+	  $hgnc = _lookup_hgnc_by_id( $hgnc_xrefs[0]->xref );
 	}
 	
   if (!$hgnc){
     if ( $gene->gene_ortholog ) {
-		  $hgnc = $schema->resultset('Hgnc')->search({ hgnc_id =>  $gene->gene_ortholog->db_id_a})->single;
+		  $hgnc = _lookup_hgnc_by_id( $gene->gene_ortholog->db_id_a );
     }
     else {
-		$hgnc = $schema->resultset('Hgnc')->search({ hgnc_symbol => $gene->assigned_symbol})->single;
+      $hgnc = _lookup_hgnc_by_symbol( $gene->assigned_symbol );
 	  } 
   }
 
 	my @genes; 
-	if ($hgnc ) { 
- 	  my $hgnc_id = $hgnc->hgnc_id;
+	if ($hgnc ) {
+    my $hgnc_id = $hgnc->hgnc_id;
+    my $normalized_hgnc_id = _normalize_hgnc_id($hgnc_id);
+    my %seen_hgnc_ids;
+    my @hgnc_id_candidates = grep { defined $_ && !$seen_hgnc_ids{$_}++ } ($hgnc_id, $normalized_hgnc_id);
+
     my @genes1 = $schema->resultset('Gene')->search({
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
       assigned_symbol => $gene->assigned_symbol,
@@ -57,7 +93,7 @@ sub BUILD {
     
     my @genes2 = $schema->resultset('Gene')->search({
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
-      'gene_ortholog.db_id_a' => $hgnc_id,
+      'gene_ortholog.db_id_a' => { '-in' => \@hgnc_id_candidates },
        assigned_symbol=> { '!=' => $gene->assigned_symbol }
     },{
       prefetch => [ 
@@ -69,7 +105,7 @@ sub BUILD {
     
     my @genes3 = $schema->resultset('Gene')->search({
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
-      'xref.xref' => $hgnc_id,
+      'xref.xref' => { '-in' => \@hgnc_id_candidates },
       'external_db.db_name' => 'hgnc_ortholog',
       assigned_symbol=> { '!=' => $gene->assigned_symbol }
     },{
