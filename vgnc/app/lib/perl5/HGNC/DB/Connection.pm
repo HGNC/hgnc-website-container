@@ -33,7 +33,6 @@ has db => (
 #========================
 with 'HGNC::Servable';
 
-my %RESOLVED_DB_NAME_CACHE;
 my %SNAPSHOT_GUARD_TABLE_MIN_ROWS = (
   pub_hgnc       => 1000,
   hcop_orthologs => 100000,
@@ -249,15 +248,34 @@ sub _resolve_database_name_from_list {
 
     return $latest_ready if defined $latest_ready;
 
+    my $dated_databases = $self->_dated_databases_for_prefix_desc( $dbname, $database_names );
+
+    my $configured_db_name_has_suffix =
+      defined $configured_db_name && $configured_db_name ne $dbname;
+
+    return $configured_db_name
+      if $configured_db_name_has_suffix
+      && $self->_database_exists_in_list( $configured_db_name, $database_names );
+
+    if ( @{$dated_databases} > 1 ) {
+      # Pipeline loads can expose a newer dated schema before it is query-ready.
+      # If readiness checks reject every candidate and no explicit HGNC suffix is
+      # configured, stay on the previous dated snapshot rather than a bare
+      # unsuffixed "g4public".
+      return $dated_databases->[1];
+    }
+
+    if ( @{$dated_databases} == 1 ) {
+      return $dated_databases->[0];
+    }
+
     return $configured_db_name
       if $self->_database_exists_in_list( $configured_db_name, $database_names );
 
-    return $dbname
-      if $self->_database_exists_in_list( $dbname, $database_names );
-
-    my $latest = $self->_latest_dated_database_for_prefix( $dbname, $database_names );
-    return $latest if defined $latest;
-
+    # Do not select an unsuffixed g4public schema as a fallback.
+    # If no dated snapshot can be proven ready, prefer the configured
+    # suffixed snapshot name (or the caller-configured value) and let
+    # connection errors surface explicitly.
     return $configured_db_name;
   }
 
@@ -349,12 +367,6 @@ sub _resolve_true_db_name {
   my $configured_db_name = $self->_configured_db_name($dbname);
   return $configured_db_name unless $dbname eq 'g4public';
 
-  my $cache_key = join q{:},
-    ( $self->server_config->{db}->{host}, $self->server_config->{db}->{port}, $dbname );
-
-  return $RESOLVED_DB_NAME_CACHE{$cache_key}
-    if exists $RESOLVED_DB_NAME_CACHE{$cache_key};
-
   my $database_names = eval { $self->_list_databases() };
   my $snapshot_metrics_by_database = {};
   my $resolved_db_name = $configured_db_name;
@@ -373,8 +385,6 @@ sub _resolve_true_db_name {
       $snapshot_metrics_by_database,
     );
   }
-
-  $RESOLVED_DB_NAME_CACHE{$cache_key} = $resolved_db_name;
 
   return $resolved_db_name;
 }

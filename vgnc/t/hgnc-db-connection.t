@@ -48,6 +48,32 @@ is(
 is(
   HGNC::DB::Connection->_resolve_database_name_from_list(
     'g4public',
+    'g4public',
+    [ qw(g4public g4public_2026_07_31 g4public_2026_07_28) ],
+    {
+      g4public_2026_07_31 => {
+        pub_hgnc       => 10,
+        hcop_orthologs => 20,
+      },
+    },
+  ),
+  'g4public_2026_07_28',
+  'falls back to previous dated snapshot when configured g4public suffix is missing and newest snapshot is not ready',
+);
+
+is(
+  HGNC::DB::Connection->_resolve_database_name_from_list(
+    'g4public',
+    'g4public_2026_07_28',
+    [ qw(g4public) ],
+  ),
+  'g4public_2026_07_28',
+  'never falls back to bare g4public when configured snapshot suffix is present',
+);
+
+is(
+  HGNC::DB::Connection->_resolve_database_name_from_list(
+    'g4public',
     'g4public_2019_03_14',
     [ qw(g4public_2026_08_01 g4public_2026_07_28) ],
     {
@@ -116,6 +142,68 @@ is(
   T::Conn->new->_configured_db_name('g4public'),
   'g4public_hgnc_suffix',
   'g4public always resolves from {db}->{db_suffix}',
+);
+
+
+{
+  package T::DynamicConn;
+  our @ISA = ('HGNC::DB::Connection');
+  our $CFG;
+  our $DATABASE_NAMES;
+  our $SNAPSHOT_METRICS;
+
+  sub new { bless {}, shift }
+  sub server_config { $T::DynamicConn::CFG }
+  sub _list_databases { $T::DynamicConn::DATABASE_NAMES }
+  sub _snapshot_metrics_for_databases { $T::DynamicConn::SNAPSHOT_METRICS }
+}
+
+$T::DynamicConn::CFG = {
+  db => {
+    host      => 'unit-test-host',
+    port      => 3306,
+    db_suffix => '_2026_07_28',
+  },
+};
+
+$T::DynamicConn::DATABASE_NAMES = [ qw(g4public_2026_07_31 g4public_2026_07_28) ];
+$T::DynamicConn::SNAPSHOT_METRICS = {
+  g4public_2026_07_31 => {
+    pub_hgnc       => 10000,
+    hcop_orthologs => 200000,
+  },
+  g4public_2026_07_28 => {
+    pub_hgnc       => 52095,
+    hcop_orthologs => 919551,
+  },
+};
+
+is(
+  T::DynamicConn->new->_resolve_true_db_name('g4public'),
+  'g4public_2026_07_28',
+  'first resolution uses current ready snapshot',
+);
+
+$T::DynamicConn::DATABASE_NAMES = [ qw(g4public_2026_08_01 g4public_2026_07_31 g4public_2026_07_28) ];
+$T::DynamicConn::SNAPSHOT_METRICS = {
+  g4public_2026_08_01 => {
+    pub_hgnc       => 54000,
+    hcop_orthologs => 930000,
+  },
+  g4public_2026_07_31 => {
+    pub_hgnc       => 10000,
+    hcop_orthologs => 200000,
+  },
+  g4public_2026_07_28 => {
+    pub_hgnc       => 52095,
+    hcop_orthologs => 919551,
+  },
+};
+
+is(
+  T::DynamicConn->new->_resolve_true_db_name('g4public'),
+  'g4public_2026_08_01',
+  'g4public resolution is dynamic across calls and does not stick to a cached snapshot',
 );
 
 done_testing;
