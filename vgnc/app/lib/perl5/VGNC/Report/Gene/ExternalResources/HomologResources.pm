@@ -63,6 +63,7 @@ sub BUILD {
   my $human_homologs = VGNC::DB::Accessor::Homologs::HgncHomologsByVgncId->new('vgnc_id' => $self->db_result->get_column('vgnc_id'));
   if ($human_homologs && $human_homologs->homologs){
     foreach my $orth (@{$human_homologs->homologs}){
+      my $source = $orth->can('source') ? $orth->source : 'VGNC';
       push @hgncs, VGNC::Report::Gene::ExternalResource::HomologResource->new(
         species => 'Human',
         speciesLatin => '(Homo sapiens)',
@@ -70,7 +71,7 @@ sub BUILD {
         url     => '/hgnc/data/gene-symbol-report/#!/hgnc_id/'. $orth->hgnc_id,
         symbol  => $orth->symbol,
         type    => 'HGNC',
-        source  => 'HGNC'
+        source  => $source,
       );
     }
   }

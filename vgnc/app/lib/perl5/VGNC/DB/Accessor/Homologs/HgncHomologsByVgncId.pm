@@ -41,7 +41,8 @@ sub BUILD {
         hgnc_id => $hgnc->hgnc_id,
         symbol  => $hgnc->symbol,
         species => 'Human',
-        speciesLatin => '( Homo sapiens)'
+        speciesLatin => '( Homo sapiens)',
+        source  => 'HGNC',
       );
       $seen{$hgnc->hgnc_id} = 1;
     }
@@ -54,7 +55,8 @@ sub BUILD {
         hgnc_id => $hgnc->hgnc_id,
         symbol  => $hgnc->symbol,
         species => 'Human',
-        speciesLatin => '( Homo sapiens)'
+        speciesLatin => '( Homo sapiens)',
+        source  => 'VGNC',
       );  
       $seen{$hgnc->hgnc_id} = 1;
     }
@@ -66,7 +68,8 @@ sub BUILD {
       hgnc_id => $symbol_hgnc->hgnc_id,
       symbol  => $symbol_hgnc->symbol,
       species => 'Human',
-      speciesLatin => '( Homo sapiens)'
+      speciesLatin => '( Homo sapiens)',
+      source  => 'VGNC',
     );
   }
   
@@ -74,3 +77,4 @@ sub BUILD {
 }
 
  __PACKAGE__->meta->make_immutable;
+1;
