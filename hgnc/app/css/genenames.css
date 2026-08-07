@@ -702,8 +702,32 @@ a.footerlogoshref:hover {
   margin-bottom: 10px;
 }
 
+.footerlogoshref.gcbr img {
+  height: 45px;
+}
+
 .footerlogoshref.cambs img {
   height: 35px;
+}
+
+.footerlogoshref.ebi img {
+  height: 39px;
+}
+
+.footerlogoshref.hugo img {
+  height: 38px;
+}
+
+.footerlogoshref.nhgri img {
+  height: 48px;
+}
+
+.footerlogoshref.elixir img {
+  height: 51px;
+}
+
+.footerlogoshref.rnac img {
+  height: 40px;
 }
 
 .footer-social-media-block {
@@ -761,7 +785,10 @@ span.copyright {
 .gcbr-logo,
 .cambs-logo,
 .ebi-logo,
-.hugo-logo {
+.hugo-logo,
+.nhgri-logo,
+.elixir-logo,
+.rnac-logo {
   display: block;
   margin: auto;
 }
@@ -811,10 +838,6 @@ span.social-media-block {
   width: 130px;
 }
 
-.elixir-logo img {
-  height: 50px;
-}
-
 @media (min-width: 425px) {
   .footer-logo-block {
     width: 310px;
@@ -828,7 +851,10 @@ span.social-media-block {
   .footer-logo-block .gcbr-logo,
   .footer-logo-block .cambs-logo,
   .footer-logo-block .ebi-logo,
-  .hugo-logo {
+  .footer-logo-block .hugo-logo,
+  .footer-logo-block .nhgri-logo,
+  .footer-logo-block .elixir-logo,
+  .footer-logo-block .rnac-logo {
     display: inline;
     margin: auto;
   }
