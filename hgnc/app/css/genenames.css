@@ -790,23 +790,7 @@ span.copyright {
 .elixir-logo,
 .rnac-logo {
   display: block;
-  margin: auto;
-}
-
-.gcbr-logo {
-  width: 106px;
-}
-
-.ebi-logo {
-  width: 165px;
-}
-
-.cambs-logo {
-  width: 190px;
-}
-
-.hugo-logo {
-  width: 135px;
+  text-align: center;
 }
 
 .copyright-block {
@@ -871,8 +855,13 @@ span.social-media-block {
     width: 610px;
   }
 
-  .footer-logo-block .first-group {
+  .footer-logo-block .first-group,
+  .footer-logo-block .last-logo-group {
     display: inline;
+  }
+
+  .last-logo-group {
+    width: 225px;
   }
 }
 
@@ -882,7 +871,7 @@ span.social-media-block {
   }
 
   .footerlogoshref img {
-    margin-left: 38px;
+    margin-left: 47px;
   }
 
   .last-logo-group {
@@ -902,7 +891,7 @@ span.social-media-block {
   }
 
   .footerlogoshref img {
-    margin-left: 34px;
+    margin-left: 27px;
   }
 }
 
