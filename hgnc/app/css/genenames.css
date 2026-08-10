@@ -684,22 +684,14 @@ a.footerlogoshref:hover {
   margin-left: 10px;
   margin-bottom: 10px;
   margin-top: 10px;
-}
-
-.copyright-block,
-.footer-logo-block {
-  display: block;
-  margin: 0 auto 0 auto;
+  vertical-align: middle;
 }
 
 .copyright-block {
-  width: 330px;
+  width: 236px;
   padding-top: 10px;
-}
-
-.footer-logo-block {
-  width: 290px;
-  margin-bottom: 10px;
+  display: block;
+  margin: 0 auto;
 }
 
 .footerlogoshref.gcbr img {
@@ -748,12 +740,6 @@ a.footerlogoshref:hover {
 
 /* end */
 
-
-
-
-
-
-
 footer .footer-brand {
   width: 82px;
   margin-bottom: 10px;
@@ -782,22 +768,6 @@ span.copyright {
   margin-right: 5px;
 }
 
-.gcbr-logo,
-.cambs-logo,
-.ebi-logo,
-.hugo-logo,
-.nhgri-logo,
-.elixir-logo,
-.rnac-logo {
-  display: block;
-  text-align: center;
-}
-
-.copyright-block {
-  width: 236px;
-  padding-top: 10px;
-}
-
 span.copyright {
   display: block;
   margin: auto;
@@ -810,37 +780,50 @@ span.social-media-block {
   width: 162px;
 }
 
-.middle-logo-group {
+.footer-logo-block {
   display: block;
-  margin: auto;
-  width: 175px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 290px;
+  text-align: center;
 }
 
+.first-group,
+.second-group,
 .last-logo-group {
   display: block;
-  margin: auto;
-  width: 130px;
+}
+
+.gcbr-logo,
+.cambs-logo,
+.ebi-logo,
+.hugo-logo,
+.nhgri-logo,
+.elixir-logo,
+.rnac-logo {
+  display: block;
+  text-align: center;
 }
 
 @media (min-width: 425px) {
   .footer-logo-block {
-    width: 310px;
+    max-width: 340px;
   }
 
-  .footer-logo-block .first-group {
-    display: block;
-    width: 310px;
+  .gcbr-logo,
+  .cambs-logo,
+  .ebi-logo,
+  .hugo-logo,
+  .nhgri-logo,
+  .elixir-logo,
+  .rnac-logo {
+    display: inline-block;
   }
 
-  .footer-logo-block .gcbr-logo,
-  .footer-logo-block .cambs-logo,
-  .footer-logo-block .ebi-logo,
-  .footer-logo-block .hugo-logo,
-  .footer-logo-block .nhgri-logo,
-  .footer-logo-block .elixir-logo,
-  .footer-logo-block .rnac-logo {
-    display: inline;
-    margin: auto;
+  .first-group,
+  .second-group,
+  .last-logo-group {
+    white-space: nowrap;
   }
 }
 
@@ -852,41 +835,36 @@ span.social-media-block {
 
 @media (min-width: 610px) {
   .footer-logo-block {
-    width: 610px;
+    max-width: 610px;
+    white-space: nowrap;
   }
 
-  .footer-logo-block .first-group,
-  .footer-logo-block .last-logo-group {
+  .first-group,
+  .second-group {
     display: inline;
   }
 
   .last-logo-group {
-    width: 225px;
+    display: block;
   }
 }
 
 @media (min-width: 768px) {
   .footer-logo-block {
-    width: 768px;
+    max-width: 768px;
   }
 
   .footerlogoshref img {
     margin-left: 47px;
   }
-
-  .last-logo-group {
-    width: 225px;
-  }
 }
 
 @media (min-width: 992px) {
   .footer-logo-block {
-    width: 970px;
+    max-width: 970px;
   }
 
-  .footer-logo-block .first-group,
-  .footer-logo-block .second-group,
-  .footer-logo-block .last-logo-group {
+  .last-logo-group {
     display: inline;
   }
 
@@ -894,10 +872,6 @@ span.social-media-block {
     margin-left: 27px;
   }
 }
-
-
-
-
 
 @media (min-width: 667px) {
   .search-bar .query-group {
