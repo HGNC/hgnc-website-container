@@ -205,17 +205,21 @@ MERGED_INTO_REPORT(S) = Shows what record(s) replaced the withdrawn record if th
   * [Tab separated files][3]
   * [JSON files][4]
 
+## HCOP files location
+  * [Current tab separated files][5]
+
 ## Quick links to HGNC current release complete set files.
-* [Current tab separated hgnc_complete_set file][5]
-* [Current JSON format hgnc_complete_set file][6]
-* [Current tab separated withdrawn file][7]
-* [Current JSON format withdrawn file][8]
+* [Current tab separated hgnc_complete_set file][6]
+* [Current JSON format hgnc_complete_set file][7]
+* [Current tab separated withdrawn file][8]
+* [Current JSON format withdrawn file][9]
 
 [1]: /download/archive/monthly/tsv/
 [2]: /download/archive/monthly/json/
 [3]: /download/archive/quarterly/tsv/
 [4]: /download/archive/quarterly/json/
-[5]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
-[6]: //storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json
-[7]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt
-[8]: //storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json
+[5]: /download/hcop/tsv/
+[6]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+[7]: //storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json
+[8]: //storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt
+[9]: //storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json

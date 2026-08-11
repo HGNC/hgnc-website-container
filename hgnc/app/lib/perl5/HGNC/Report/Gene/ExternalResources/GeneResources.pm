@@ -56,10 +56,10 @@ sub BUILD {
   }
 
   if(my $value = $self->db_result->{"curated_ncbi_gene"} ){
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://view.ncbi.nlm.nih.gov/gene/$value", source => 'HGNC', type => 'NCBI Gene')];
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.ncbi.nlm.nih.gov/gene/$value", source => 'HGNC', type => 'NCBI Gene')];
   }
   elsif($value = $self->db_result->{"derived_ncbi_gene"} ){
-    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://view.ncbi.nlm.nih.gov/gene/$value", source => 'NCBI', type => 'NCBI Gene')];
+    push @resources, [HGNC::Report::Gene::ExternalResource->new(id => $value, url => "http://www.ncbi.nlm.nih.gov/gene/$value", source => 'NCBI', type => 'NCBI Gene')];
   }
 
   if(my $value = $self->db_result->{"derived_ucsc_gene"} ){

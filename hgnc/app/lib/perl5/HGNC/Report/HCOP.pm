@@ -68,7 +68,7 @@ has locus_type_source => (
 
 has chrom_location => (
   is      => 'ro',
-  isa     => 'Str',
+  isa     => 'Maybe[Str]',
   default => 'Unknown'
 );
 

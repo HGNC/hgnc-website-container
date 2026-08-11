@@ -11,13 +11,12 @@ published: true
 ---
 
 <p>The Scientific Advisory Board (SAB) for the HUGO Gene Nomenclature Committee is constituted to provide advice and input on science and strategy. Members of the committee initially serve for a three or four year period, and are listed below.</p>
-<h2>HGNC SAB (2025)</h2>
+<h2>HGNC SAB (2026)</h2>
 
 <ul>
-<li>Terence Murphy (Chair)(2017-)<br/>National Center for Biotechnology Information, Bethesda, USA</li>
+<li><a href="https://bioinformatics.udel.edu/people/personnel/cecilia_arighi/">Cecilia Arighi</a> (Chair) (2021-)<br/>University of Delaware, USA</li>
 <li><a href="https://www.tbi.univie.ac.at/~ivo/">Ivo Hofacker</a> (2020-)<br/>University of Vienna, Austria</li>
 <li><a href="https://www.rdm.ox.ac.uk/people/andrew-wilkie">Andrew Wilkie</a> (2020-)<br />University of Oxford, UK</li>
-<li><a href="https://bioinformatics.udel.edu/people/personnel/cecilia_arighi/">Cecilia Arighi</a> (2021-)<br/>University of Delaware, USA</li>
 <li><a href="https://www.ebi.ac.uk/about/teams/genome-analysis/">Emily Clark</a> (2025-)<br/>European Bioinformatics Institute (EMBL-EBI), UK</li>
 <li><a href="https://www.sib.swiss/directory/person/pascale-gaudet">Pascale Gaudet</a> (2025-)<br/>Swiss Institute of Bioinformatics, Switzerland</li>
 </ul>
@@ -34,6 +33,7 @@ published: true
 <li><a href="https://newn.cam.ac.uk/person/helen-firth">Helen Firth</a> (2014-2020)<br/>Cambridge University Hospitals Trust, UK</li>
 <li><a href="https://profiles.arizona.edu/person/fionamcc">Fiona McCarthy</a> (2016-2022)<br />University of Arizona, USA</li>
 <li><a href="https://www.jax.org/research-and-faculty/faculty/peter-robinson">Peter Robinson</a> (2019-2024)<br />The Jackson Laboratory, USA</li>
+<li>Terence Murphy (2017-2026)<br/>National Center for Biotechnology Information, Bethesda, USA</li>
 </ul>
 <p>&nbsp;</p>
 <p>The SAB supercedes the HGNC's International Advisory Committee (IAC) which was first set up by invitation in October 1999; more information about the IAC can be found <a href="/about/sab/iac/">here</a></p>

@@ -684,26 +684,42 @@ a.footerlogoshref:hover {
   margin-left: 10px;
   margin-bottom: 10px;
   margin-top: 10px;
-}
-
-.copyright-block,
-.footer-logo-block {
-  display: block;
-  margin: 0 auto 0 auto;
+  vertical-align: middle;
 }
 
 .copyright-block {
-  width: 330px;
+  width: 236px;
   padding-top: 10px;
+  display: block;
+  margin: 0 auto;
 }
 
-.footer-logo-block {
-  width: 290px;
-  margin-bottom: 10px;
+.footerlogoshref.gcbr img {
+  height: 45px;
 }
 
 .footerlogoshref.cambs img {
   height: 35px;
+}
+
+.footerlogoshref.ebi img {
+  height: 39px;
+}
+
+.footerlogoshref.hugo img {
+  height: 38px;
+}
+
+.footerlogoshref.nhgri img {
+  height: 48px;
+}
+
+.footerlogoshref.elixir img {
+  height: 51px;
+}
+
+.footerlogoshref.rnac img {
+  height: 40px;
 }
 
 .footer-social-media-block {
@@ -723,12 +739,6 @@ a.footerlogoshref:hover {
 }
 
 /* end */
-
-
-
-
-
-
 
 footer .footer-brand {
   width: 82px;
@@ -758,35 +768,6 @@ span.copyright {
   margin-right: 5px;
 }
 
-.gcbr-logo,
-.cambs-logo,
-.ebi-logo,
-.hugo-logo {
-  display: block;
-  margin: auto;
-}
-
-.gcbr-logo {
-  width: 106px;
-}
-
-.ebi-logo {
-  width: 165px;
-}
-
-.cambs-logo {
-  width: 190px;
-}
-
-.hugo-logo {
-  width: 135px;
-}
-
-.copyright-block {
-  width: 236px;
-  padding-top: 10px;
-}
-
 span.copyright {
   display: block;
   margin: auto;
@@ -799,38 +780,50 @@ span.social-media-block {
   width: 162px;
 }
 
-.middle-logo-group {
+.footer-logo-block {
   display: block;
-  margin: auto;
-  width: 175px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 290px;
+  text-align: center;
 }
 
+.first-group,
+.second-group,
 .last-logo-group {
   display: block;
-  margin: auto;
-  width: 130px;
 }
 
-.elixir-logo img {
-  height: 50px;
+.gcbr-logo,
+.cambs-logo,
+.ebi-logo,
+.hugo-logo,
+.nhgri-logo,
+.elixir-logo,
+.rnac-logo {
+  display: block;
+  text-align: center;
 }
 
 @media (min-width: 425px) {
   .footer-logo-block {
-    width: 310px;
+    max-width: 340px;
   }
 
-  .footer-logo-block .first-group {
-    display: block;
-    width: 310px;
+  .gcbr-logo,
+  .cambs-logo,
+  .ebi-logo,
+  .hugo-logo,
+  .nhgri-logo,
+  .elixir-logo,
+  .rnac-logo {
+    display: inline-block;
   }
 
-  .footer-logo-block .gcbr-logo,
-  .footer-logo-block .cambs-logo,
-  .footer-logo-block .ebi-logo,
-  .hugo-logo {
-    display: inline;
-    margin: auto;
+  .first-group,
+  .second-group,
+  .last-logo-group {
+    white-space: nowrap;
   }
 }
 
@@ -842,47 +835,43 @@ span.social-media-block {
 
 @media (min-width: 610px) {
   .footer-logo-block {
-    width: 610px;
+    max-width: 610px;
+    white-space: nowrap;
   }
 
-  .footer-logo-block .first-group {
+  .first-group,
+  .second-group {
     display: inline;
+  }
+
+  .last-logo-group {
+    display: block;
   }
 }
 
 @media (min-width: 768px) {
   .footer-logo-block {
-    width: 768px;
+    max-width: 768px;
   }
 
   .footerlogoshref img {
-    margin-left: 38px;
-  }
-
-  .last-logo-group {
-    width: 225px;
+    margin-left: 47px;
   }
 }
 
 @media (min-width: 992px) {
   .footer-logo-block {
-    width: 970px;
+    max-width: 970px;
   }
 
-  .footer-logo-block .first-group,
-  .footer-logo-block .second-group,
-  .footer-logo-block .last-logo-group {
+  .last-logo-group {
     display: inline;
   }
 
   .footerlogoshref img {
-    margin-left: 34px;
+    margin-left: 27px;
   }
 }
-
-
-
-
 
 @media (min-width: 667px) {
   .search-bar .query-group {
