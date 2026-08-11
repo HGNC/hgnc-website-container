@@ -68,7 +68,7 @@ sub BUILD {
         id     => $id,
         source => 'NCBI',
         type   => 'MANE Select',
-        url => "hhtps://www.ensembl.org/feature-explorer/GCA_000001405.29/transcript:$acc"
+        url => "https://www.ensembl.org/feature-explorer/GCA_000001405.29/transcript:$acc"
       )
     } @$values;
     push @mane, @mane_ens;
