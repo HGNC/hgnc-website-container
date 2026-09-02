@@ -45,13 +45,15 @@ subtest 'no hardcoded secret in module source' => sub {
   open my $fh, '<', $module_file or die "cannot read $module_file: $!";
   my $source = do { local $/; <$fh> };
   close $fh;
-  unlike $source, qr/6Le_9yATAAAAADhL28RSkT7C2XoNt0WUG3yPO6UP/,
-    'old hardcoded secret must not remain in source';
-  unlike $source, qr/[0-9A-Za-z_-]{40}/,
-    'no recaptcha-shaped (40 char) secret in source';
+  # Match only the key's public prefix (the full private value is
+  # deliberately not reproduced here) and only quoted 40-char runs,
+  # so comments/identifiers do not trip the shape check.
+  unlike $source, qr/6Le_9yAT/, 'old secret prefix must not remain in source';
+  unlike $source, qr/'[0-9A-Za-z_-]{40}'/,
+    'no quoted recaptcha-shaped (40 char) secret in source';
 };
 
-subtest 'dies when HGNC_RECAPTCHA_SECRET is not set' => sub {
+subtest 'dies when HGNC_RECAPTCHA_SECRET is unset' => sub {
   local %ENV = %ENV;
   delete $ENV{HGNC_RECAPTCHA_SECRET};
   my $form;
@@ -60,6 +62,20 @@ subtest 'dies when HGNC_RECAPTCHA_SECRET is not set' => sub {
     1;
   };
   ok !$lived, 'construction dies without the env var';
+  like $@, qr/HGNC_RECAPTCHA_SECRET/,
+    'error names the missing environment variable';
+};
+
+subtest 'dies when HGNC_RECAPTCHA_SECRET is empty' => sub {
+  # docker compose defaults an unset ${HGNC_RECAPTCHA_SECRET} to a
+  # blank string, so the empty value is the realistic failure mode.
+  local %ENV = %ENV;
+  $ENV{HGNC_RECAPTCHA_SECRET} = '';
+  my $lived = eval {
+    TestForm->new( recaptcha => 'some-token' );
+    1;
+  };
+  ok !$lived, 'construction dies with an empty env var';
   like $@, qr/HGNC_RECAPTCHA_SECRET/,
     'error names the missing environment variable';
 };
