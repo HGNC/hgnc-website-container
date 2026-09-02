@@ -109,7 +109,7 @@ sub BUILD {
       id => sprintf( 'Search via HGNC:%s', $self->db_result->{hgnc_id} ),
       url =>
         sprintf(
-        'http://www.genecards.org/cgi-bin/carddisp.pl?id_type=hgnc&id=%s',
+        'https://www.genecards.org/card/HGNC:%s',
         $self->db_result->{hgnc_id} ),
       source => 'Link only',
       type   => 'GeneCards'
