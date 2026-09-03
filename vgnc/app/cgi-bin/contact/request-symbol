@@ -8,7 +8,7 @@ use VGNC::CaptchaForm::RequestSymbol;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
-my $recaptcha = $req->param('gRecaptchaResponse') || '';
+my $recaptcha = $req->param('g-recaptcha-response') || '';
 my $group_name = $req->param('groupName') || '';
 my $first_name  = $req->param('firstName') || '';
 my $email       = $req->param('email') || '';
