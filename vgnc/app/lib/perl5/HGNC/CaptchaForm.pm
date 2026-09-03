@@ -3,7 +3,7 @@ package HGNC::CaptchaForm;
 use Modern::Perl '2010'; #strict warnings and 5.10 features are switched on
 use LWP::UserAgent;
 use Carp qw(croak);
-use JSON::Tiny qw(decode_json);
+use JSON;
 use Moose::Role;
 
 has errors => (
@@ -12,6 +12,15 @@ has errors => (
   predicate => 'has_errors',
   clearer => 'clear_errors',
   default   => undef
+);
+
+# The action passed to grecaptcha.enterprise.execute() on the submitting
+# page; the assessment is rejected when it does not match the action
+# recorded in the token.
+has expected_action => (
+  isa     => 'Str',
+  is      => 'ro',
+  default => 'feedback'
 );
 
 has recaptcha => (
@@ -47,14 +56,28 @@ sub _add_error {
 sub _test_recaptcha {
   my ($self, $recap_response) = @_;
   if($recap_response){
-    my $secret_key = '***REMOVED_SECRET***';
-    my $url = 'https://www.google.com/recaptcha/api/siteverify';
+    my $project_id = $ENV{VGNC_RECAPTCHA_PROJECT_ID};
+    my $api_key    = $ENV{VGNC_RECAPTCHA_API_KEY};
+    my $site_key   = $ENV{VGNC_RECAPTCHA_SITE_KEY};
+    croak 'VGNC_RECAPTCHA_PROJECT_ID environment variable is not set' unless $project_id;
+    croak 'VGNC_RECAPTCHA_API_KEY environment variable is not set' unless $api_key;
+    croak 'VGNC_RECAPTCHA_SITE_KEY environment variable is not set' unless $site_key;
+    my $url = sprintf('https://recaptchaenterprise.googleapis.com/v1/projects/%s/assessments?key=%s',
+                      $project_id, $api_key);
+    my $json = JSON->new->utf8->encode({
+      event => {
+        token          => $recap_response,
+        siteKey        => $site_key,
+        expectedAction => $self->expected_action
+      }
+    });
     my $ua = $self->_user_agent;
-    my $response = $ua->post($url, [ secret => $secret_key, response => $recap_response ]);
+    my $response = $ua->post($url, 'Content-Type' => 'application/json', Content => $json);
     croak "Error: ", $response->status_line unless $response->is_success;
     my $content = $response->content;
-    my $google_recap = decode_json $content;
-    unless($google_recap->{success}){
+    my $assessment = JSON->new->utf8->decode($content);
+    my $token_properties = $assessment->{tokenProperties} || {};
+    unless($token_properties->{valid} && ($token_properties->{action} || '') eq $self->expected_action){
       $self->_add_error('Recaptcha', 'Invalid recaptcha response');
     }
   }
@@ -63,6 +86,6 @@ sub _test_recaptcha {
   }
 }
 
-no Moose::Role; 
+no Moose::Role;
 
 1;
