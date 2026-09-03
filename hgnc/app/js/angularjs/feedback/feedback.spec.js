@@ -146,6 +146,17 @@ describe('Feedback controller', () => {
       });
     });
 
+    it('should show a failure modal when grecaptcha is unavailable', () => {
+      delete window.grecaptcha;
+      scope.feedbackForm = {$valid: true};
+      spyOn(Ctrl._Feedback, 'submit');
+      spyOn(Ctrl._Modal, 'open');
+      Ctrl.send();
+      expect(Ctrl._Feedback.submit).not.toHaveBeenCalled();
+      expect(Ctrl._Modal.open).toHaveBeenCalled();
+      expect(Ctrl.spin).toEqual(false);
+    });
+
     it('should not execute recaptcha when the form is invalid', () => {
       scope.feedbackForm = {$valid: false};
       spyOn(Ctrl, '_$exceptionHandler');

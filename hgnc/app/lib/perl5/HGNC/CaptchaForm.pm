@@ -14,14 +14,6 @@ has errors => (
   default   => undef
 );
 
-has recaptcha => (
-  isa      => 'Maybe[Str]',
-  is       => 'ro',
-  trigger  => \&_test_recaptcha,
-  #default  => '',
-  required => 1
-);
-
 # The action passed to grecaptcha.enterprise.execute() on the submitting
 # page; the assessment is rejected when it does not match the action
 # recorded in the token.
@@ -29,6 +21,14 @@ has expected_action => (
   isa     => 'Str',
   is      => 'ro',
   default => 'feedback'
+);
+
+has recaptcha => (
+  isa      => 'Maybe[Str]',
+  is       => 'ro',
+  trigger  => \&_test_recaptcha,
+  #default  => '',
+  required => 1
 );
 
 has _user_agent => (

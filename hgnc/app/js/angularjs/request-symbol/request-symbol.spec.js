@@ -156,6 +156,17 @@ describe('RequestSymbol controller', () => {
       });
     });
 
+    it('should show a failure modal when grecaptcha is unavailable', () => {
+      delete window.grecaptcha;
+      scope.requestForm = {$valid: true};
+      spyOn(Ctrl._RequestSymbol, 'submit');
+      spyOn(Ctrl._Modal, 'open');
+      Ctrl.send();
+      expect(Ctrl._RequestSymbol.submit).not.toHaveBeenCalled();
+      expect(Ctrl._Modal.open).toHaveBeenCalled();
+      expect(Ctrl.spin).toEqual(false);
+    });
+
     it('should not execute recaptcha when the form is invalid', () => {
       scope.requestForm = {$valid: false};
       spyOn(Ctrl, '_$exceptionHandler');

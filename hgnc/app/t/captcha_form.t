@@ -43,14 +43,6 @@ my $module_file = "$Bin/../lib/perl5/HGNC/CaptchaForm.pm";
   no Moose;
 }
 
-sub with_env {
-  my (%env) = @_;
-  local %ENV = %ENV;
-  delete @ENV{qw(HGNC_RECAPTCHA_PROJECT_ID HGNC_RECAPTCHA_API_KEY HGNC_RECAPTCHA_SITE_KEY)};
-  $ENV{$_} = $env{$_} for keys %env;
-  return $_[1]; # not used; callers wrap in a block instead
-}
-
 subtest 'no hardcoded credentials in module source' => sub {
   open my $fh, '<', $module_file or die "cannot read $module_file: $!";
   my $source = do { local $/; <$fh> };
@@ -135,7 +127,7 @@ subtest 'invalid token is rejected' => sub {
   $ENV{HGNC_RECAPTCHA_API_KEY}    = 'test-api-key';
   $ENV{HGNC_RECAPTCHA_SITE_KEY}   = 'test-site-key';
   my $form = TestForm->new( recaptcha => 'some-token' );
-  ok $form->has_errors, 'invalid token records an error';
+  ok $form->errors, 'invalid token records an error';
   like join( "\n", @{ $form->errors } ), qr/^Recaptcha\. Invalid recaptcha response$/,
     'error is reported under the Recaptcha key';
 };
@@ -152,7 +144,7 @@ subtest 'action mismatch is rejected' => sub {
   $ENV{HGNC_RECAPTCHA_API_KEY}    = 'test-api-key';
   $ENV{HGNC_RECAPTCHA_SITE_KEY}   = 'test-site-key';
   my $form = TestForm->new( recaptcha => 'some-token' );
-  ok $form->has_errors, 'action mismatch records an error';
+  ok $form->errors, 'action mismatch records an error';
   like join( "\n", @{ $form->errors } ), qr/^Recaptcha\. Invalid recaptcha response$/,
     'error is reported under the Recaptcha key';
 };
@@ -165,11 +157,60 @@ subtest 'missing token is rejected without any request' => sub {
   my $form;
   my $lived = eval { $form = TestForm->new( recaptcha => '' ); 1 };
   ok $lived, 'empty recaptcha does not croak';
-  ok $form->has_errors, 'empty recaptcha records an error';
+  ok $form->errors, 'empty recaptcha records an error';
   like join( "\n", @{ $form->errors } ), qr/^Recaptcha\. Not provided$/;
 
   my $ua = $form->_user_agent;
   is scalar @{ $ua->{recording_posts} }, 0, 'no assessment request was posted';
+};
+
+
+subtest 'RequestSymbol verifies with the request_symbol action' => sub {
+  # HGNC::CaptchaForm::RequestSymbol needs Email::Valid and
+  # HGNC::Mailer, which only exist in the container image; the
+  # textual pin runs everywhere, the behavioural check when the
+  # deps are loadable.
+  my $rs_file = "$Bin/../lib/perl5/HGNC/CaptchaForm/RequestSymbol.pm";
+  open my $rs_fh, '<', $rs_file or die "cannot read $rs_file: $!";
+  my $rs_source = do { local $/; <$rs_fh> };
+  close $rs_fh;
+  like $rs_source, qr/has\s*'\+expected_action'\s*=>.*default\s*=>\s*'request_symbol'/s,
+    "RequestSymbol.pm overrides expected_action to 'request_symbol'";
+
+  my $deps_ok = eval {
+    require Email::Valid;
+    require HGNC::Mailer;
+    1;
+  };
+  SKIP: {
+    skip 'Email::Valid/HGNC::Mailer not installed (container-only deps)', 3 unless $deps_ok;
+    {
+      package RequestSymbolTestForm;
+      use Moose;
+      extends 'HGNC::CaptchaForm::RequestSymbol';
+      has '+_user_agent' => ( default => sub { main::RecordingUA->new } );
+      no Moose;
+      __PACKAGE__->meta->make_immutable;
+    }
+    local %ENV = %ENV;
+    $ENV{HGNC_RECAPTCHA_PROJECT_ID} = 'test-project';
+    $ENV{HGNC_RECAPTCHA_API_KEY}    = 'test-api-key';
+    $ENV{HGNC_RECAPTCHA_SITE_KEY}   = 'test-site-key';
+    # is_test => 1 keeps BUILD from sending mail; the invalid email
+    # guarantees a non-Recaptcha error so the BUILD is_test grep does
+    # not dereference undef.
+    my $form = RequestSymbolTestForm->new(
+      recaptcha => 'some-token',
+      email     => 'not-an-email',
+      is_test   => 1
+    );
+    my $ua = $form->_user_agent;
+    is scalar @{ $ua->{recording_posts} }, 1, 'one assessment request posted';
+    my %rest = @{ $ua->{recording_posts}[0]{rest} };
+    my $event = JSON->new->utf8->decode( $rest{Content} )->{event};
+    is $event->{expectedAction}, 'request_symbol',
+      'request symbol form expects the request_symbol action';
+  }
 };
 
 done_testing;

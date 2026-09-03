@@ -36,6 +36,14 @@ class RequestSymbolCtrl {
     this._$scope.$broadcast('show-errors-check-validity');
     if (this._$scope.requestForm.$valid) {
       this.spin = true;
+      // The Enterprise script is injected by Google Tag Manager; if it
+      // is blocked or still loading, grecaptcha is undefined and the
+      // bare call would throw outside any promise chain.
+      if (typeof grecaptcha === 'undefined' || !grecaptcha.enterprise) {
+        this.spin = false;
+        this.failModal('reCAPTCHA is unavailable. Please try again.');
+        return;
+      }
       grecaptcha.enterprise.ready(() => {
         grecaptcha.enterprise.execute(AppConstants.siteKey, { action: RECAPTCHA_ACTION })
           .then((token) => this._submit(token))
