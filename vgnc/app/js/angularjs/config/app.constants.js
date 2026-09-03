@@ -4,7 +4,7 @@ const AppConstants = {
   // server side via VGNC_RECAPTCHA_* environment variables.
   // TODO: replace with the real VGNC Enterprise site key once it is
   // created on GCP (see sample.env at the stack root).
-  siteKey: 'REPLACE_WITH_VGNC_RECAPTCHA_ENTERPRISE_SITE_KEY'
+  siteKey: '6LeffKctAAAAAMzY5Ts7lcL29uV-hWyEyJkgp_8D'
 };
 
 export default AppConstants;
