@@ -135,6 +135,10 @@ has is_test => (
 
 with 'HGNC::CaptchaForm';
 
+# The action used by grecaptcha.enterprise.execute() on the request
+# symbol page; the assessment must match it.
+has '+expected_action' => ( default => 'request_symbol' );
+
 sub _test_email {
   my ($self, $email) = @_;
   if($email){

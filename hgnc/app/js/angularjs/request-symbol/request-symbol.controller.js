@@ -1,3 +1,9 @@
+import AppConstants from './../config/app.constants';
+
+// Must match the action the backend expects in the reCAPTCHA
+// Enterprise assessment (HGNC::CaptchaForm expected_action).
+const RECAPTCHA_ACTION = 'request_symbol';
+
 class RequestSymbolCtrl {
   constructor($scope, $exceptionHandler, RequestSymbol, Modal){
     'ngInject';
@@ -24,61 +30,70 @@ class RequestSymbolCtrl {
     this.protSeq = '';
     this.comments = '';
     this.consent = false;
-    this.captchaError = false;
   }
 
   send(){
     this._$scope.$broadcast('show-errors-check-validity');
-    if (this._$scope.requestForm.$valid && this._$scope.gRecaptchaResponse) {
-      let consent = this.consent ? '10-Mar-2021' : 'None';
+    if (this._$scope.requestForm.$valid) {
       this.spin = true;
-      this._RequestSymbol.submit({
-        groupName:  this.groupName,
-        firstName:   this.firstName,
-        email:       this.email,
-        affiliation: this.affiliation,
-        pubStatus:   this.pubStatus,
-        pubInfo:     this.pubInfo,
-        symbol:      this.symbol,
-        geneName:    this.geneName,
-        locusType:   this.locusType,
-        chrm:        this.chrm,
-        alias:       this.alias,
-        extGeneID:   this.extGeneID,
-        seqAccID:    this.seqAccID,
-        dnaSeq:      this.dnaSeq,
-        protSeq:     this.protSeq,
-        comments:    this.comments,
-        consent:     consent,
-        _subject:    'HGNC Gene Symbol Request',
-        "g-recaptcha-response": this._$scope.gRecaptchaResponse
-      }).then((data) => {
-        this.data = data;
-        this.spin = false;
-        if (! this.data){
-          this.failModal('Unknown error. No status returned');
-        } else {
-          this.successModal();
-          this.resetForm();
-        }
-        
-      }).catch((error) => {
-        this.spin = false;
-        this._$exceptionHandler(error);
-        this.failModal(`${error.statusText}: ${error.data}`);
+      grecaptcha.enterprise.ready(() => {
+        grecaptcha.enterprise.execute(AppConstants.siteKey, { action: RECAPTCHA_ACTION })
+          .then((token) => this._submit(token))
+          .catch((error) => {
+            // execute() resolves on a native promise outside the
+            // Angular digest, so wrap UI updates in $apply.
+            this._$scope.$apply(() => {
+              this.spin = false;
+              this._$exceptionHandler(error);
+              this.failModal('reCAPTCHA is unavailable. Please try again.');
+            });
+          });
       });
     } else {
-      if(! this._$scope.gRecaptchaResponse){
-        this.captchaError = true;
-      } else {
-        this._$exceptionHandler('Invalid form!');
-      }
+      this._$exceptionHandler('Invalid form!');
     }
   }
 
-  resetForm(){ 
+  _submit(token){
+    let consent = this.consent ? '10-Mar-2021' : 'None';
+    return this._RequestSymbol.submit({
+      groupName:   this.groupName,
+      firstName:   this.firstName,
+      email:       this.email,
+      affiliation: this.affiliation,
+      pubStatus:   this.pubStatus,
+      pubInfo:     this.pubInfo,
+      symbol:      this.symbol,
+      geneName:    this.geneName,
+      locusType:   this.locusType,
+      chrm:        this.chrm,
+      alias:       this.alias,
+      extGeneID:   this.extGeneID,
+      seqAccID:    this.seqAccID,
+      dnaSeq:      this.dnaSeq,
+      protSeq:     this.protSeq,
+      comments:    this.comments,
+      consent:     consent,
+      _subject:    'HGNC Gene Symbol Request',
+      'g-recaptcha-response': token
+    }).then((data) => {
+      this.data = data;
+      this.spin = false;
+      if (! this.data){
+        this.failModal('Unknown error. No status returned');
+      } else {
+        this.successModal();
+        this.resetForm();
+      }
+    }).catch((error) => {
+      this.spin = false;
+      this._$exceptionHandler(error);
+      this.failModal(`${error.statusText}: ${error.data}`);
+    });
+  }
+
+  resetForm(){
     this._$scope.$broadcast('show-errors-reset');
-    this._$scope.noCaptchaCtrl.reset();
     this.groupName = '';
     this.firstName = '';
     this.email = '';
@@ -96,7 +111,6 @@ class RequestSymbolCtrl {
     this.protSeq = '';
     this.comments = '';
     this.consent = false;
-    this.captchaError = false;
   }
 
   successModal() {
