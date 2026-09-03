@@ -30,7 +30,9 @@ describe('RequestSymbol service', () => {
         expect(data).toEqual('OK');
       }).catch((error) => {
         console.error(error);
+        fail(error);
       });
+      httpBackend.flush();
     });
   });
 
