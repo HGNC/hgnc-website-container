@@ -8,7 +8,7 @@ use HGNC::CaptchaForm::Feedback;
 
 my $r = Apache2::RequestUtil->request;
 my $req = Apache2::Request->new($r);
-my $recaptcha = $req->param('gRecaptchaResponse') || '';
+my $recaptcha = $req->param('g-recaptcha-response') || '';
 my $name = $req->param('name') ? $req->param('name') : 'unknown';
 my $email = $req->param('email') || '';
 my $consent = $req->param('consent') || 'None';

@@ -1,5 +1,8 @@
 const AppConstants = {
-  siteKey: '6Le_9yATAAAAAIryRz1D9EkDVrpJpdFzhbTevl5K'
+  // Public reCAPTCHA Enterprise site key (score-based). This value is
+  // safe to expose in the browser; the matching verification happens
+  // server side via HGNC_RECAPTCHA_* environment variables.
+  siteKey: 'REPLACE_WITH_ENTERPRISE_SITE_KEY'
 };
 
 export default AppConstants;

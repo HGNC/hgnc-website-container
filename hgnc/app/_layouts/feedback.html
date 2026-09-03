@@ -161,18 +161,6 @@
           </div>
 
           <div class="form-group">
-            <no-captcha
-              g-recaptcha-response="gRecaptchaResponse"
-              site-key="{[{ vm.siteKey }]}"
-              control="noCaptchaCtrl"
-              ng-class="{'recaptcha-error': vm.captchaError}"
-            >
-            </no-captcha>
-            <p class="text-danger" ng-show="vm.captchaError" ng-cloak>
-              Please click the recaptcha box
-            </p>
-          </div>
-          <div class="form-group">
             <button ng-click="vm.send()" class="btn btn-primary">Submit</button>
             <button ng-click="vm.resetForm()" class="btn btn-default">
               Reset

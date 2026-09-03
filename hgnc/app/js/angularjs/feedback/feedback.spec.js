@@ -1,6 +1,5 @@
 import angular from 'angular';
 import 'angular-mocks';
-import 'angular-no-captcha';
 import 'jquery';
 import 'bootstrap';
 import './../../main';
@@ -49,6 +48,13 @@ describe('Feedback service', () => {
 describe('Feedback controller', () => {
   let $controller, Ctrl, scope, $q;
 
+  const grecaptchaMock = {
+    enterprise: {
+      ready: (fn) => fn(),
+      execute: () => Promise.resolve('enterprise-token')
+    }
+  };
+
   beforeEach(angular.mock.module('templates'));
   beforeEach(angular.mock.module('hgnc.components'));
   beforeEach(angular.mock.module('hgnc.feedback'));
@@ -57,9 +63,8 @@ describe('Feedback controller', () => {
     $controller = _$controller_;
     $q = _$q_;
     scope = _$rootScope_.$new();
-    scope.noCaptchaCtrl = {
-      reset: () => true
-    };
+    window.grecaptcha = grecaptchaMock;
+    spyOn(grecaptchaMock.enterprise, 'execute').and.callThrough();
   }));
 
   beforeEach(function() {
@@ -74,24 +79,24 @@ describe('Feedback controller', () => {
     expect(Ctrl.email).toEqual('');
     expect(Ctrl.message).toEqual('');
     expect(Ctrl.newsletter).toEqual(false);
-    expect(Ctrl.captchaError).toEqual(false);
+    expect(Ctrl.spin).toEqual(false);
   });
-
 
   describe('resetForm()', () => {
     it('should exist', () => expect(Ctrl.resetForm).toBeDefined());
 
     it('should reset', () => {
       spyOn(scope, '$broadcast').and.callThrough();
-      spyOn(scope.noCaptchaCtrl, 'reset');
+      Ctrl.name = 'x';
+      Ctrl.email = 'x';
+      Ctrl.message = 'x';
+      Ctrl.newsletter = true;
       Ctrl.resetForm();
       expect(scope.$broadcast).toHaveBeenCalled();
-      expect(scope.noCaptchaCtrl.reset).toHaveBeenCalled();
       expect(Ctrl.name).toEqual('');
       expect(Ctrl.email).toEqual('');
       expect(Ctrl.message).toEqual('');
       expect(Ctrl.newsletter).toEqual(false);
-      expect(Ctrl.captchaError).toEqual(false);
     });
   });
 
@@ -101,7 +106,7 @@ describe('Feedback controller', () => {
       spyOn(Ctrl._Modal, 'open');
       Ctrl.successModal({
         title: 'test',
-        content: 'test' 
+        content: 'test'
       });
       expect(Ctrl._Modal.open).toHaveBeenCalled();
     });
@@ -113,68 +118,85 @@ describe('Feedback controller', () => {
       spyOn(Ctrl._Modal, 'open');
       Ctrl.failModal({
         title: 'test',
-        content: 'test' 
+        content: 'test'
       });
       expect(Ctrl._Modal.open).toHaveBeenCalled();
     });
   });
 
+  // The controller chains .then(...).catch(...) on the native execute()
+  // promise, so rejections surface two microtask ticks after send().
+  const settle = () => Promise.resolve().then(() => Promise.resolve());
+
   describe('send()', () => {
     it('should exist', () => expect(Ctrl.send).toBeDefined());
-    it('should send', () => {
-      scope.gRecaptchaResponse = true;
+
+    it('should execute recaptcha then submit the token', (done) => {
       scope.feedbackForm = {$valid: true};
       spyOn(scope, '$broadcast').and.callThrough();
       spyOn(Ctrl._Feedback, 'submit').and.callFake( () => $q.resolve('OK'));
       Ctrl.send();
-      expect(scope.$broadcast).toHaveBeenCalled();
-      expect(Ctrl._Feedback.submit).toHaveBeenCalled();
+      Promise.resolve().then(() => {
+        expect(grecaptchaMock.enterprise.execute).toHaveBeenCalledWith(
+          jasmine.any(String), {action: 'feedback'});
+        expect(Ctrl._Feedback.submit).toHaveBeenCalled();
+        const params = Ctrl._Feedback.submit.calls.mostRecent().args[0];
+        expect(params['g-recaptcha-response']).toEqual('enterprise-token');
+        done();
+      });
     });
 
-    it('should error if no recaptcha', () => {
-      scope.gRecaptchaResponse = false;
-      scope.feedbackForm = {$valid: true};
-      Ctrl.send();
-      expect(Ctrl.captchaError).toBeTruthy();
-    });
-
-    it('should error if no recaptcha and form invalid', () => {
-      scope.gRecaptchaResponse = false;
-      scope.feedbackForm = {$valid: false};
-      Ctrl.send();
-      expect(Ctrl.captchaError).toBeTruthy();
-    });
-
-    it('should error if form invalid', () => {
-      scope.gRecaptchaResponse = true;
+    it('should not execute recaptcha when the form is invalid', () => {
       scope.feedbackForm = {$valid: false};
       spyOn(Ctrl, '_$exceptionHandler');
       Ctrl.send();
+      expect(grecaptchaMock.enterprise.execute).not.toHaveBeenCalled();
       expect(Ctrl._$exceptionHandler).toHaveBeenCalled();
+    });
+
+    it('should show a failure modal when recaptcha cannot be executed', (done) => {
+      grecaptchaMock.enterprise.execute.and.returnValue(Promise.reject(new Error('no script')));
+      scope.feedbackForm = {$valid: true};
+      spyOn(Ctrl._Feedback, 'submit');
+      spyOn(Ctrl._Modal, 'open');
+      spyOn(Ctrl, '_$exceptionHandler');
+      Ctrl.send();
+      expect(Ctrl.spin).toEqual(true);
+      settle().then(() => {
+        expect(Ctrl._Feedback.submit).not.toHaveBeenCalled();
+        expect(Ctrl._Modal.open).toHaveBeenCalled();
+        expect(Ctrl.spin).toEqual(false);
+        done();
+      });
+    });
+
+    it('should open the success modal when the submission succeeds', (done) => {
+      scope.feedbackForm = {$valid: true};
+      spyOn(Ctrl._Feedback, 'submit').and.callFake( () => $q.resolve('OK'));
+      spyOn(Ctrl._Modal, 'open');
+      Ctrl.send();
+      Promise.resolve().then(() => {
+        scope.$digest();
+        expect(Ctrl._Modal.open).toHaveBeenCalled();
+        expect(Ctrl.spin).toEqual(false);
+        done();
+      });
+    });
+
+    it('should open the failure modal when the submission fails', (done) => {
+      scope.feedbackForm = {$valid: true};
+      spyOn(Ctrl._Feedback, 'submit').and.callFake( () => $q.reject({statusText: 'Error', data: 'boom'}));
+      spyOn(Ctrl._Modal, 'open');
+      spyOn(Ctrl, '_$exceptionHandler');
+      Ctrl.send();
+      settle().then(() => {
+        scope.$digest();
+        expect(Ctrl._Modal.open).toHaveBeenCalled();
+        expect(Ctrl.spin).toEqual(false);
+        done();
+      });
     });
 
   });
 
-});
-
-//FEEDBACK CONFIG
-describe('Feedback config', function(){
-
-  var noCAPTCHAProvider;
-
-  beforeEach(() => {
-      angular.mock.module('noCAPTCHA', (_noCAPTCHAProvider_) => {
-        noCAPTCHAProvider = _noCAPTCHAProvider_;
-        spyOn(noCAPTCHAProvider, 'setSiteKey').and.callThrough();
-      });
-      angular.mock.module('hgnc.feedback');
-  });
-
-  beforeEach(function(){
-    angular.mock.inject();
-  });
-
-  it('should set noCAPTCHA site key', function() {
-    expect(noCAPTCHAProvider.setSiteKey).toHaveBeenCalled();
-  });
 });
