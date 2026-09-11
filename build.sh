@@ -1,44 +1,58 @@
 #!/bin/bash
+set -e # Exit immediately if any command fails
 
+# 1. Swap out the slow default Ubuntu archives for Cloudflare's high-speed mirrors
+echo "==> Configuring high-speed Cloudflare Ubuntu mirrors..."
+sed -i 's|http://ubuntu.com|http://cloudflare.com|g' /etc/apt/sources.list
+sed -i 's|http://ubuntu.com|http://cloudflare.com|g' /etc/apt/sources.list
+sed -i 's|http://ubuntu.com|http://cloudflare.com|g' /etc/apt/sources.list
+
+# 2. Update and upgrade package lists once
 apt-get update -y
 apt-get upgrade -y
-apt-get install -y build-essential
-apt-get install -y libssl-dev
-apt-get install -y libffi-dev
-apt-get install -y openssl
-apt-get install -y zlib1g-dev
-apt-get install -y libyaml-dev
-apt-get install -y libreadline-dev
-apt-get install -y libapache2-mod-perl2
-apt-get install -y libapache2-mod-perl2-dev
-apt-get install -y libapreq2-dev
-apt-get install -y xvfb
-apt-get install -y curl git tree
-apt-get install -y gettext-base
 
-# Email
-apt-get install -y libsasl2-modules
-apt-get install -y postfix
-apt-get install -y mailutils
+# 3. Install ALL system dependencies in a single efficient transaction
+echo "==> Installing system dependencies..."
+apt-get install -y --no-install-recommends \
+    build-essential \
+    libssl-dev \
+    libffi-dev \
+    openssl \
+    zlib1g-dev \
+    libyaml-dev \
+    libreadline-dev \
+    libapache2-mod-perl2 \
+    libapache2-mod-perl2-dev \
+    libapreq2-dev \
+    xvfb \
+    curl \
+    git \
+    tree \
+    gettext-base \
+    libsasl2-modules \
+    postfix \
+    mailutils \
+    libapache2-reload-perl \
+    libmodern-perl-perl \
+    libapache2-request-perl \
+    libtest-lwp-useragent-perl \
+    libdbd-pg-perl \
+    libdbd-mysql-perl \
+    libmoose-perl \
+    libcgi-pm-perl \
+    libjson-perl \
+    libnamespace-autoclean-perl \
+    libsort-naturally-perl \
+    libemail-valid-perl \
+    libencoding-fixlatin-perl \
+    libfurl-perl \
+    libapache-dbi-perl \
+    libthrowable-perl
 
-# Add perl base modules
+# 4. Add CPAN base modules using cpanminus
+echo "==> Installing Perl CPAN modules..."
 curl -L https://cpanmin.us | perl - App::cpanminus
-apt-get install -y libapache2-reload-perl
-apt-get install -y libmodern-perl-perl
-apt-get install -y libapache2-request-perl
-apt-get install -y libtest-lwp-useragent-perl
-apt-get install -y libdbd-pg-perl
-apt-get install -y libdbd-mysql-perl
-apt-get install -y libmoose-perl
-apt-get install -y libcgi-pm-perl
-apt-get install -y libjson-perl
-apt-get install -y libnamespace-autoclean-perl
-apt-get install -y libsort-naturally-perl
-apt-get install -y libemail-valid-perl
-apt-get install -y libencoding-fixlatin-perl
-apt-get install -y libfurl-perl
-apt-get install -y libapache-dbi-perl
-apt-get install -y libthrowable-perl
+
 cpanm install Number::Convert::Roman
 cpanm install Time::HiRes
 cpanm -n Module::Spy
@@ -47,29 +61,20 @@ cpanm -n Test::Class::Moose::Role::AutoUse
 cpanm Mozilla::CA
 cpanm -n JSON::Tiny
 
-# Add apache2 modules
+# 5. Configure Apache modules
+echo "==> Configuring Apache modules..."
 a2enmod ssl
 a2enmod rewrite
 a2enmod perl
 a2enmod cgid
 a2enmod headers
 a2enmod status
-# a2dismod mpm_event
-# a2enmod mpm_prefork
 a2disconf serve-cgi-bin
 
-
-# Set up postfix
-hostname --fqdn > /etc/mailname
-mv /var/www/main.cf /etc/postfix/main.cf
-
-# build hgnc
+# 6. Set up Apache baseline environments
 echo ". /etc/environment" >> /etc/apache2/envvars
-cd /var/www/hgnc
-rm -rf .git
-cd /var/www
-rm -rf .git .gitignore .gitmodules
-
 chmod g+w /var/run/apache2/socks
-rm -f README.md
-rm -f  build.sh
+
+# 7. Clean up apt cache to keep the final image size lightweight
+apt-get clean
+rm -rf /var/lib/apt/lists/*
