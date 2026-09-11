@@ -196,11 +196,10 @@ sub BUILD {
     push @resources,
       [
       HGNC::Report::Gene::ExternalResource->new(
-        id => $other_ids[11],
-        url =>
-          sprintf(
-          'http://www.orpha.net/consor/cgi-bin/OC_Exp.php?Lng=GB&Expert=%s',
-          $other_ids[11] ),
+        id  => $self->db_result->{symbol},
+        url => sprintf(
+          'https://www.orpha.net/en/disease/gene/%s?name=%s&mode=gene',
+          $self->db_result->{symbol}, $self->db_result->{symbol} ),
         source => 'Orphanet',
         type   => 'Orphanet'
       )
