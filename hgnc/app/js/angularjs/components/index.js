@@ -65,4 +65,7 @@ compMod.service("GetBucketList", GetBucketList);
 import BucketList from "./bucketlist/bucketlist.component";
 compMod.component("bucketList", BucketList);
 
+import Canonical from "./canonical/canonical.service";
+compMod.service("Canonical", Canonical);
+
 export default compMod;
