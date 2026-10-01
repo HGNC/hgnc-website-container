@@ -17,7 +17,8 @@ module.exports = function(config) {
     files: [
       'node_modules/jquery/dist/jquery.js',
       'app/js/angularjs/components/canonical/*.spec.js',
-      'app/js/angularjs/genegroup/canonical.policy.spec.js'
+      'app/js/angularjs/genegroup/canonical.policy.spec.js',
+      'app/js/angularjs/symbol-report/canonical.policy.spec.js'
     ],
 
     // list of files to exclude
@@ -26,7 +27,8 @@ module.exports = function(config) {
     // preprocess matching files before serving them to the browser
     preprocessors: {
       'app/js/angularjs/components/canonical/*.spec.js': ['browserify'],
-      'app/js/angularjs/genegroup/canonical.policy.spec.js': ['browserify']
+      'app/js/angularjs/genegroup/canonical.policy.spec.js': ['browserify'],
+      'app/js/angularjs/symbol-report/canonical.policy.spec.js': ['browserify']
     },
 
     browserify: {
