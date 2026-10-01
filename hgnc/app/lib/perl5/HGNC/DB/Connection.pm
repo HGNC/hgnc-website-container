@@ -86,6 +86,7 @@ sub _set_dbh {
   my $dbh = DBI->connect(
     $dsn, $self->server_config->{db}->{user}, $self->server_config->{db}->{passwd}, { RaiseError => 1, mysql_enable_utf8 => 1}
   ) or confess "Database connection not made: $DBI::errstr";
+  $dbh->do("SET SESSION sql_mode = (SELECT REPLACE(\@\@SESSION.sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
   $self->{dbh}          = $dbh;
   $self->{connected_to} = $true_db_name;
 }
