@@ -80,6 +80,9 @@ angular.module('hgnc.symbolReport').component('tag', HGNCTag);
 import srConfig from './symbol-report.config';
 angular.module('hgnc.symbolReport').config(srConfig);
 
+import srCanonicalRun from './canonical.run';
+angular.module('hgnc.symbolReport').run(srCanonicalRun);
+
 angular.module('hgnc.symbolReport').run(function($transitions, $trace) {
   'ngInject';
   
