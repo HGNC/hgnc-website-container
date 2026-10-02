@@ -16,6 +16,7 @@ var colors = require("ansi-colors");
 var log = require("fancy-log");
 var child = require("child_process");
 var path = require("path");
+var os = require("os");
 var fs = require("fs-extra");
 const cleanCSS = require("gulp-clean-css");
 var cachebust = require("gulp-cache-bust");
@@ -137,10 +138,28 @@ gulp.task("cleanDist", function () {
 });
 
 gulp.task("jekyllDev", function (cb) {
+  // Canonical base provenance (C7): the absolute base for every emitted
+  // canonical href comes from CANONICAL_BASE_URL via a generated Jekyll
+  // config file appended to --config. Fail loud before spawning jekyll -
+  // never bake silently-wrong canonicals (Risk-1).
+  const base = process.env.CANONICAL_BASE_URL;
+  if (!base || !/^https?:\/\/[^/]+$/.test(base)) {
+    cb(
+      "ERROR: CANONICAL_BASE_URL is missing or invalid - expected scheme + host with no path and no trailing slash (e.g. https://example.org); got: '" +
+        base +
+        "'"
+    );
+    return;
+  }
+  const tmpConfig = path.join(
+    os.tmpdir(),
+    "_config.canonical." + process.pid + ".yml"
+  );
+  fs.writeFileSync(tmpConfig, "url: " + base + "\n");
   const jekyll = child.spawn("jekyll", [
     "build",
     "--config",
-    "_config.yml,_config.build.yml",
+    "_config.yml,_config.build.yml," + tmpConfig,
     "--source",
     "app",
     "--destination",
@@ -157,6 +176,7 @@ gulp.task("jekyllDev", function (cb) {
   jekyll.stdout.on("data", jekyllLogger);
   jekyll.stderr.on("data", jekyllLogger);
   jekyll.on("exit", function (code) {
+    fs.unlinkSync(tmpConfig);
     cb(code === 0 ? null : "ERROR: Jekyll process exited with code: " + code);
   });
 });

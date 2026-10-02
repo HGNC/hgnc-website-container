@@ -53,9 +53,11 @@ sub canonical_hrefs {
   my @hrefs;
   while ( $html =~ /<link\b([^>]*)>/gi ) {
     my $attrs = $1;
-    my ($rel) = $attrs =~ /(?:^|\s)rel\s*=\s*(["'])(.*?)\1/i;
+    # In list context the regex returns (quote, value); discard the
+    # quote via undef so $rel/$href bind to the values themselves.
+    my (undef, $rel) = $attrs =~ /(?:^|\s)rel\s*=\s*(["'])(.*?)\1/i;
     next unless defined $rel && $rel =~ /\bcanonical\b/i;
-    my ($href) = $attrs =~ /(?:^|\s)href\s*=\s*(["'])(.*?)\1/i;
+    my (undef, $href) = $attrs =~ /(?:^|\s)href\s*=\s*(["'])(.*?)\1/i;
     push @hrefs, defined $href ? $href : '(canonical link without href)';
   }
   return @hrefs;
@@ -77,6 +79,12 @@ find(
     wanted   => sub {
       return unless -f $_ && /\.html$/;
       ( my $rel = $File::Find::name ) =~ s{^\Q$dev_dir\E/}{};
+      # Skip the IcoMoon/EBI vendor font-demo pages: they carry no
+      # front-matter, so Jekyll copies them verbatim — no layout, no
+      # meta-tags.html include, and no injectable canonical without
+      # editing vendor sources (user-approved execution-time
+      # correction; see the F1 spec's Constraints).
+      return if $rel =~ m{^fonts/};
       push @html_files, $rel;
     },
   },
