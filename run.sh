@@ -7,6 +7,13 @@ daemon() {
 }
 
 start() {
+    # WHY this gate always fires: the check reads daemon.pid relative to the
+    # startup cwd (/var/www/daemon.pid), but the cd below relocates the pid
+    # write (echo $PID > daemon.pid) to /var/www/hgnc/daemon.pid, so the gate
+    # never finds a pid and EVERY container start takes this rebuild branch.
+    # That is load-bearing: this rebuild is what consumes CANONICAL_BASE_URL
+    # on every start. Change the pid path or the cwd only with re-verification
+    # of that every-start rebuild.
     if ! [ -e daemon.pid ]; then
         cd /var/www/hgnc
         CPPFLAGS=-DPNG_ARM_NEON_OPT=0 npm install
