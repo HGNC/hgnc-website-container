@@ -45,6 +45,19 @@ describe('symbolCanonicalHref', () => {
       expect(href).not.toContain('%3A');
     });
 
+    it('should normalize a lowercase resolved id to the uppercase byte-form (both entry states)', () => {
+      // Unreachable with real CGI data (which emits exact 'HGNC:' uppercase),
+      // but whatever the policy is handed must come out in the canonical
+      // byte-form: a lowercase 'hgnc:11998' IS a cohort member (membership
+      // check upper-cases) yet must never leak raw into the href — normalize
+      // once, use that single form for BOTH membership and output.
+      const lowercaseResponse = { data: { hgnc_id: 'hgnc:11998' } };
+      expect(symbolCanonicalHref('iReport', { hgncId: 'hgnc:11998' }, lowercaseResponse, origin, pathname))
+        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+      expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, lowercaseResponse, origin, pathname))
+        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+    });
+
     it('should build only from the passed origin/pathname (no hard-coded host)', () => {
       expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, tp53Response, 'https://www.genenames.org', '/data/gene-symbol-report/'))
         .toBe('https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');

@@ -32,9 +32,13 @@ export default function symbolCanonicalHref(stateName, params, response, origin,
       }
       // A 204 resolves with empty data (response.data falsy) → cohort
       // lookup misses → null ⇒ the caller clears at transition time (the
-      // soft-404 must never be canonicalized).
-      const id = response?.data?.hgnc_id;
-      if (!id || !cohort.has(String(id).toUpperCase())) {
+      // soft-404 must never be canonicalized). The id is normalized ONCE
+      // (uppercased) and that single form drives BOTH the cohort membership
+      // check and the href, so a non-canonical casing can never leak into
+      // the emitted byte-form (real CGI data emits exact 'HGNC:' uppercase —
+      // real-data output is byte-identical).
+      const id = String(response?.data?.hgnc_id).toUpperCase();
+      if (!id || !cohort.has(id)) {
         return null;
       }
       return origin + pathname + '#!/hgnc_id/' + id;

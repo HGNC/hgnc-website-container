@@ -1,7 +1,13 @@
 import angular from 'angular';
 import 'angular-mocks';
 import CanonicalService from './canonical.service';
-import '../index.js';
+
+// In-spec minimal registration: the behaviour specs need only Canonical on
+// 'hgnc.components'. Importing the real '../index.js' barrel (~25
+// registrations incl. ui.bootstrap, spinner, nav) made these unit specs
+// anything but hermetic; the real index.js registration stays
+// integration-covered by the R5c harnesses (7/7 genegroup + 10/10 symbol).
+angular.module('hgnc.components', []).service('Canonical', CanonicalService);
 
 describe('Canonical', () => {
   let Canonical;
@@ -75,6 +81,26 @@ describe('Canonical', () => {
       const links = canonicalLinks();
       expect(links.length).toBe(1);
       expect(links[0].getAttribute('href')).toBe('http://localhost:8079/data/genegroup/#!/group/5');
+    });
+
+    it('should re-create the element after it is externally detached from the head (PIN)', () => {
+      // PIN of shipped behavior (degenerate-green — not a TDD cycle, F0
+      // P2-2 precedent): set()'s `!this._link.isConnected` re-create branch
+      // had zero unit coverage. When some foreign actor removes our element
+      // from the head, the next set() must build a FRESH element (never
+      // resurrect the detached one) and exactly-one must hold, href updated.
+      Canonical.set('http://localhost:8079/data/genegroup/');
+      const firstLink = canonicalLinks()[0];
+      expect(firstLink.isConnected).toBe(true);
+
+      firstLink.remove(); // external removal, behind the service's back
+
+      Canonical.set('http://localhost:8079/data/genegroup/#!/group/594');
+      const links = canonicalLinks();
+      expect(links.length).toBe(1);
+      expect(links[0]).not.toBe(firstLink); // fresh element, not the detached one
+      expect(links[0].isConnected).toBe(true);
+      expect(links[0].getAttribute('href')).toBe('http://localhost:8079/data/genegroup/#!/group/594');
     });
   });
 

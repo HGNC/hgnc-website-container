@@ -2,8 +2,6 @@ const headCanonicalLinks = () => document.head.querySelectorAll('link[rel="canon
 
 export default class Canonical {
   constructor() {
-    'ngInject';
-
     this._link = null;
   }
 
