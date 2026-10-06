@@ -86,8 +86,6 @@ sub _set_dbh {
   my $dbh = DBI->connect(
     $dsn, $self->server_config->{db}->{user}, $self->server_config->{db}->{passwd}, { RaiseError => 1, mysql_enable_utf8 => 1}
   ) or confess "Database connection not made: $DBI::errstr";
-  # TEMPORARY per-session workaround reaching EVERY accessor session (this is the shared connect path): the real fix is repairing the partial GROUP BY (non-aggregated pub_hgnc selects) in ReportBySymbol/ReportById, after which this ONLY_FULL_GROUP_BY mask must be removed — tasks.md Carry-in backlog item 4.
-  $dbh->do("SET SESSION sql_mode = (SELECT REPLACE(\@\@SESSION.sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
   $self->{dbh}          = $dbh;
   $self->{connected_to} = $true_db_name;
 }

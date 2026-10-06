@@ -1,25 +1,29 @@
 #!/usr/bin/env perl
 #
-# Regression PIN (F3 Task 5, gate round-1 TE P2): a session built the
-# way the DB accessors build one — HGNC::DB::Connection->new(db =>
-# 'g4public'), the shared default every accessor connects through
-# (HGNC::DB::Accessor) — must carry a session sql_mode that EXCLUDES
-# ONLY_FULL_GROUP_BY. Task 0.5 masks ONLY_FULL_GROUP_BY per session
-# because the symbol-report CGI SQL (ReportBySymbol/ReportById)
-# selects non-aggregated pub_hgnc columns under a partial GROUP BY;
-# until that root defect is fixed and the mask removed together with
-# it (tasks.md Carry-in backlog item 4), the mask must not drift away
-# silently.
+# Enforcement-return PIN (F4 Task 3, inverted from F3 Task 5): the
+# Task 0.5 ONLY_FULL_GROUP_BY session mask is GONE from the shared
+# connect path, the symbol-report accessors' SQL is compliant under
+# the mode (F4 Tasks 1-2: t/symbol_report_group_by.t executes the
+# real SQL under an enforced ONLY_FULL_GROUP_BY session), and the
+# server-default sql_mode (mysql:8.0 default, which includes
+# ONLY_FULL_GROUP_BY) governs every accessor session again — so the
+# dev stack catches this SQL class at the source. A session built
+# the way the DB accessors build one —
+# HGNC::DB::Connection->new(db => 'g4public'), the shared default
+# every accessor connects through (HGNC::DB::Accessor) — must now
+# INCLUDE ONLY_FULL_GROUP_BY.
 #
-# Honest framing of record (F0 P2-2 precedent): this is a PIN of
-# already-shipped behavior (Task 0.5) — its RED is degenerate (green
-# on arrival); recorded as a pin, never claimed as a TDD cycle.
+# Honest framing of record (F0 P2-2 precedent): this is an INVERTED
+# pin — its RED asserts the target state against the pre-removal
+# state (mask still live), and is observed failing for that reason
+# before the removal lands; it is a pin of the enforcement-return,
+# never claimed as a discovery-style TDD cycle.
 #
 # DB reachability follows the existing t/*.t convention (captcha_form.t:
 # "the textual pin runs everywhere, the behavioural check when the deps
 # are loadable"):
 #   - the source-level pin (captcha_env_wiring.t style) runs on every
-#     host, so the central prove gate guards the mask's presence even
+#     host, so the central prove gate guards the mask's absence even
 #     where DBD::mysql is not installed;
 #   - the live session check runs only where the DB is reachable the
 #     way the CGI reaches it (DBD::mysql plus the DB_* / suffix
@@ -45,16 +49,17 @@ sub slurp {
   return $content;
 }
 
-subtest 'source pin: connect path masks ONLY_FULL_GROUP_BY per session' => sub {
+subtest 'source pin: connect path no longer masks ONLY_FULL_GROUP_BY' => sub {
   my $source = slurp($connection_file);
-  # Anchored to the start of a code line so a commented-out (or
-  # stringified) copy of the statement cannot satisfy the pin.
-  like $source,
-    qr/^\s*\$dbh->do\("SET SESSION sql_mode = \(SELECT REPLACE\(\\\@\\\@SESSION\.sql_mode, 'ONLY_FULL_GROUP_BY', ''\)\)"\);/m,
-    'Connection.pm _set_dbh still drops ONLY_FULL_GROUP_BY from the session sql_mode (Task 0.5 mask)';
+  # Anchored to the start of a line (any single-line prefix, no
+  # newline crossed) so a commented-out or stringified copy of the
+  # mask statement still FAILS this pin — only real removal passes.
+  unlike $source,
+    qr/^[^\n]*SET SESSION sql_mode = \(SELECT REPLACE\(\\\@\\\@SESSION\.sql_mode, 'ONLY_FULL_GROUP_BY', ''\)\)/m,
+    'Connection.pm _set_dbh no longer drops ONLY_FULL_GROUP_BY from the session sql_mode (F4 Task 3 mask removal)';
 };
 
-subtest 'session pin: accessor-built g4public session excludes ONLY_FULL_GROUP_BY' => sub {
+subtest 'session pin: accessor-built g4public session includes ONLY_FULL_GROUP_BY' => sub {
   my @needed = qw(DB_HOST DB_PORT DB_USER DB_PASS HGNC_DATA_SUFFIX);
   my @missing = grep { !defined $ENV{$_} || $ENV{$_} eq '' } @needed;
   my ( $conn, $err );
@@ -65,7 +70,7 @@ subtest 'session pin: accessor-built g4public session excludes ONLY_FULL_GROUP_B
     eval {
       require HGNC::DB::Connection;
       # Exactly what HGNC::DB::Accessor default-constructs; BUILD
-      # connects, so _set_dbh applies the session mask on the way in.
+      # connects, so _set_dbh governs the session mode on the way in.
       $conn = HGNC::DB::Connection->new( db => 'g4public' );
       1;
     } or do { $err = $@ };
@@ -76,8 +81,8 @@ subtest 'session pin: accessor-built g4public session excludes ONLY_FULL_GROUP_B
       skip $why, 1;
     }
     my ($mode) = @{ $conn->dbh->selectcol_arrayref('SELECT @@SESSION.sql_mode') };
-    unlike $mode, qr/ONLY_FULL_GROUP_BY/,
-      'session built the way the accessors build one (g4public) excludes ONLY_FULL_GROUP_BY';
+    like $mode, qr/ONLY_FULL_GROUP_BY/,
+      'session built the way the accessors build one (g4public) includes ONLY_FULL_GROUP_BY';
   }
 };
 
