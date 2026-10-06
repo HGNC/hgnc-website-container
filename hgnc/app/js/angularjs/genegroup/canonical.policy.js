@@ -13,8 +13,15 @@ export default function groupCanonicalHref(stateName, params, origin, pathname) 
       // Fragment-free shell self-canonical; byte-matches the served URL
       // including any explicit trailing slash / index.html the visitor used.
       return origin + pathname;
-    case 'report':
+    case 'report': {
+      // Null-guard family: a report state without its own route param is a
+      // malformed transition — clear rather than emit (mirrors symbol-
+      // report's family; a '#!/group/undefined' href must never leak).
+      if (!params?.groupId) {
+        return null;
+      }
       return origin + pathname + '#!/group/' + encodeURIComponent(params.groupId);
+    }
     default:
       // 'error' and any unknown state: emitting would canonicalize an error
       // page (PRD non-goal: actively harmful) — signal the caller to clear.

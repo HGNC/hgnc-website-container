@@ -46,6 +46,24 @@ describe('groupCanonicalHref', () => {
     });
   });
 
+  // Null-guard family: a report state without its own route param is a
+  // malformed transition — the policy must answer null (⇒ caller clears)
+  // rather than throw or emit a '#!/group/undefined' href. Mirrors
+  // symbol-report's policy family.
+  describe("state 'report' without its route param (malformed transition)", () => {
+    it('should return null when params is undefined', () => {
+      expect(groupCanonicalHref('report', undefined, origin, pathname)).toBe(null);
+    });
+
+    it('should return null when params is the empty object', () => {
+      expect(groupCanonicalHref('report', {}, origin, pathname)).toBe(null);
+    });
+
+    it("should return null when params has no groupId key", () => {
+      expect(groupCanonicalHref('report', { something: 'else' }, origin, pathname)).toBe(null);
+    });
+  });
+
   describe("state 'error'", () => {
     it('should return null (caller must clear any existing tag)', () => {
       expect(groupCanonicalHref('error', { error: 'anything' }, origin, pathname)).toBe(null);
