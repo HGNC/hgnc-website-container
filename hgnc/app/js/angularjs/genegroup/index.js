@@ -29,6 +29,9 @@ angular.module('hgnc.genegroup').component('ggError', GGError);
 import ggConfig from './genegroup.config';
 angular.module('hgnc.genegroup').config(ggConfig);
 
+import ggCanonicalRun from './canonical.run';
+angular.module('hgnc.genegroup').run(ggCanonicalRun);
+
 angular.module('hgnc.genegroup').run(function($transitions, $trace) {
   'ngInject';
   

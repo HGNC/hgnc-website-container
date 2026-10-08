@@ -1,10 +1,11 @@
 class ReportCtrl {
-  constructor($window, $exceptionHandler, HelpModal) {
+  constructor($window, $exceptionHandler, HelpModal, Canonical) {
     "ngInject";
 
     this._$window = $window;
     this._$exceptionHandler = $exceptionHandler;
     this._HelpModal = HelpModal;
+    this._Canonical = Canonical;
     this.notFound = false;
     this.$onInit = () => this.setGroup();
   }
@@ -27,6 +28,12 @@ class ReportCtrl {
         } else {
           this.notFound = true;
           this.groupMessage = "Group not found";
+          // A nonexistent-int id resolves successfully (CGI 204) but renders
+          // a soft-404 inside the `report` state — the transition-time
+          // canonical policy will already have self-canonicalized this URL.
+          // Canonicalizing a 404 is actively harmful (PRD non-goal), so clear
+          // it; the Canonical service stays the sole DOM owner (spec F2 C6).
+          this._Canonical.clear();
         }
       } else {
         this._$window.document.title =
