@@ -3,10 +3,10 @@
 // "create on first route resolution" and "update/clear on every subsequent
 // successful transition" — ui-router 1.0.x fires onSuccess on the initial
 // transition too. The href decision itself lives in the pure policy
-// (canonical.policy.js) behind the build-time cohort gate (R6); this block
+// (canonical.policy.js); this block
 // only supplies router context + window.location.origin/pathname (C7: the
 // URL is never built from location.href or a hard-coded host) and enforces
-// null ⇒ clear (error states, non-cohort genes and the 204 soft-404 must end
+// null ⇒ clear (error states and the 204 soft-404 must end
 // with ZERO canonical tags, not a stale one left over from a previous
 // report).
 //

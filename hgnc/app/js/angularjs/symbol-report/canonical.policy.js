@@ -13,9 +13,9 @@
 // symbol-form entries of the same gene produce byte-identical hrefs by
 // construction. The id is concatenated verbatim (literal colon) — matching
 // the site's own internal link byte-form; encodeURIComponent would emit
-// 'HGNC%3A…' and break that byte-match.
-import cohort from './canonical.cohort';
-
+// 'HGNC%3A…' and break that byte-match. No cohort gate remains: the R6
+// waiver of record (user decision 2026-10-08, "full rollout, no watch")
+// emits for every gene with a resolved truthy hgnc_id.
 export default function symbolCanonicalHref(stateName, params, response, origin, pathname) {
   switch (stateName) {
     case 'root':
@@ -30,17 +30,20 @@ export default function symbolCanonicalHref(stateName, params, response, origin,
       if (!routeParam) {
         return null;
       }
-      // A 204 resolves with empty data (response.data falsy) → cohort
-      // lookup misses → null ⇒ the caller clears at transition time (the
-      // soft-404 must never be canonicalized). The id is normalized ONCE
-      // (uppercased) and that single form drives BOTH the cohort membership
-      // check and the href, so a non-canonical casing can never leak into
-      // the emitted byte-form (real CGI data emits exact 'HGNC:' uppercase —
-      // real-data output is byte-identical).
-      const id = String(response?.data?.hgnc_id).toUpperCase();
-      if (!id || !cohort.has(id)) {
+      // Guard the RAW id member BEFORE the String coercion: String() coerces
+      // an ABSENT member to the truthy string 'UNDEFINED', which a !id check
+      // on the coerced value could never catch (the 'UNDEFINED' trap — the
+      // explicit guard pinned as R7 backlog item 5). A 204 also lands here
+      // (response.data falsy) → null ⇒ the caller clears at transition time
+      // (the soft-404 must never be canonicalized). The id is normalized
+      // ONCE (uppercased) and that single form drives the href, so a
+      // non-canonical casing can never leak into the emitted byte-form
+      // (real CGI data emits exact 'HGNC:' uppercase — real-data output is
+      // byte-identical).
+      if (!response?.data?.hgnc_id) {
         return null;
       }
+      const id = String(response.data.hgnc_id).toUpperCase();
       return origin + pathname + '#!/hgnc_id/' + id;
     }
     default:

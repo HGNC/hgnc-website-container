@@ -26,10 +26,13 @@ describe('symbolCanonicalHref', () => {
     // The canonical is built from the RESOLVED response (never from URL
     // params), so both entry forms of the same gene must produce
     // byte-identical ID-form hrefs (R3: ID form wins; symbol form dedupes
-    // onto it) — by construction.
+    // onto it) — by construction. Since the R6 waiver of record (user
+    // decision 2026-10-08, "full rollout, no watch") retired the build-time
+    // cohort gate, EVERY gene with a resolved truthy hgnc_id emits — former
+    // canary and formerly-suppressed genes alike.
     const tp53Response = { data: { hgnc_id: 'HGNC:11998' } };
 
-    it("'iReport' should return the ID-form canonical for a cohort gene", () => {
+    it("'iReport' should return the ID-form canonical for a resolved gene", () => {
       expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:11998' }, tp53Response, origin, pathname))
         .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
     });
@@ -48,9 +51,10 @@ describe('symbolCanonicalHref', () => {
     it('should normalize a lowercase resolved id to the uppercase byte-form (both entry states)', () => {
       // Unreachable with real CGI data (which emits exact 'HGNC:' uppercase),
       // but whatever the policy is handed must come out in the canonical
-      // byte-form: a lowercase 'hgnc:11998' IS a cohort member (membership
-      // check upper-cases) yet must never leak raw into the href — normalize
-      // once, use that single form for BOTH membership and output.
+      // byte-form: the raw-member guard reads the un-coerced member while
+      // the href is built from the ONCE-normalized (uppercased) form of that
+      // same member — so a lowercase 'hgnc:11998' still emits yet can never
+      // leak raw into the href.
       const lowercaseResponse = { data: { hgnc_id: 'hgnc:11998' } };
       expect(symbolCanonicalHref('iReport', { hgncId: 'hgnc:11998' }, lowercaseResponse, origin, pathname))
         .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
@@ -63,11 +67,31 @@ describe('symbolCanonicalHref', () => {
         .toBe('https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
     });
 
-    it('should return null for a non-cohort gene (R6 suppression → caller clears)', () => {
-      // HGNC:5 (A1BG) is an approved suppression probe, never a cohort member.
-      const nonCohort = { data: { hgnc_id: 'HGNC:5' } };
-      expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:5' }, nonCohort, origin, pathname)).toBe(null);
-      expect(symbolCanonicalHref('sReport', { symbol: 'A1BG' }, nonCohort, origin, pathname)).toBe(null);
+    it('should return the ID-form canonical for a formerly-suppressed gene (R6 waiver: full rollout)', () => {
+      // HGNC:5 (A1BG) sat outside the retired canary cohort — under the R6
+      // waiver of record (user decision 2026-10-08, "full rollout, no
+      // watch") every resolved gene emits, so the gate's former
+      // suppression probe is now an emission probe on BOTH entry forms.
+      const resolved = { data: { hgnc_id: 'HGNC:5' } };
+      expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:5' }, resolved, origin, pathname))
+        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:5');
+      expect(symbolCanonicalHref('sReport', { symbol: 'A1BG' }, resolved, origin, pathname))
+        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:5');
+    });
+
+    it('should return null when response.data is truthy but lacks hgnc_id (the UNDEFINED guard)', () => {
+      // The 'UNDEFINED' trap (R7 backlog item 5, "explicit guard at next
+      // policy touch" — this spec is that touch): String() coerces an
+      // ABSENT member to the truthy string 'UNDEFINED', which a !id check
+      // on the coerced value can never catch — the raw member must be
+      // guarded BEFORE the coercion. Naive gate removal would emit
+      // …#!/hgnc_id/UNDEFINED here; this pin is the binding test against
+      // it. DEGENERATE-RED today (F0 P2-2 pin precedent): against the
+      // still-gated policy this case passes only because the cohort miss
+      // returns null — its red arrives with the naive removal, not before.
+      const noIdData = { data: {} };
+      expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:11998' }, noIdData, origin, pathname)).toBe(null);
+      expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, noIdData, origin, pathname)).toBe(null);
     });
 
     it('should return null when response.data is falsy (204 notFound soft-404)', () => {
