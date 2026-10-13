@@ -84,17 +84,18 @@ sub BUILD {
     my @hgnc_id_candidates = grep { defined $_ && !$seen_hgnc_ids{$_}++ } ($hgnc_id, $normalized_hgnc_id);
 
     my @genes1 = $schema->resultset('Gene')->search({
-      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
       assigned_symbol => $gene->assigned_symbol,
-      assigned_id => { '!=' => $gene->assigned_id }
+      taxon_id => { '!=' => $gene->taxon_id },
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
       prefetch => ['gene_status', { 'gene_species' => 'species'}]
     })->all;
     
     my @genes2 = $schema->resultset('Gene')->search({
-      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
       'gene_ortholog.db_id_a' => { '-in' => \@hgnc_id_candidates },
-       assigned_symbol=> { '!=' => $gene->assigned_symbol }
+      taxon_id => { '!=' => $gene->taxon_id },
+      assigned_symbol => { '!=' => $gene->assigned_symbol },
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
       prefetch => [ 
       'gene_status',
@@ -104,10 +105,11 @@ sub BUILD {
     })->all;
     
     my @genes3 = $schema->resultset('Gene')->search({
-      'gene_status.status' => { -not_in => ['Pending', 'Suspended']},
       'xref.xref' => { '-in' => \@hgnc_id_candidates },
       'external_db.db_name' => 'hgnc_ortholog',
-      assigned_symbol=> { '!=' => $gene->assigned_symbol }
+      taxon_id => { '!=' => $gene->taxon_id },
+      assigned_symbol => { '!=' => $gene->assigned_symbol },
+      'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
       prefetch => [
         'gene_status',
@@ -119,8 +121,8 @@ sub BUILD {
     @genes = (@genes1, @genes2, @genes3);    
 	} else {
 		@genes = $schema->resultset('Gene')->search({
-			assigned_id => { '!=' => $gene->assigned_id },
-			'assigned_symbol' => $gene->assigned_symbol,
+      assigned_symbol => $gene->assigned_symbol,
+      taxon_id => { '!=' => $gene->taxon_id },
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']} 
 		},{
        prefetch => ['gene_status']
