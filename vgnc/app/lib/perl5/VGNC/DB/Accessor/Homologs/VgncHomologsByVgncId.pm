@@ -85,7 +85,7 @@ sub BUILD {
 
     my @genes1 = $schema->resultset('Gene')->search({
       assigned_symbol => $gene->assigned_symbol,
-      taxon_id => { '!=' => $gene->taxon_id },
+      'me.taxon_id' => { '!=' => $gene->taxon_id },
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
       prefetch => ['gene_status', { 'gene_species' => 'species'}]
@@ -93,7 +93,7 @@ sub BUILD {
     
     my @genes2 = $schema->resultset('Gene')->search({
       'gene_ortholog.db_id_a' => { '-in' => \@hgnc_id_candidates },
-      taxon_id => { '!=' => $gene->taxon_id },
+      'me.taxon_id' => { '!=' => $gene->taxon_id },
       assigned_symbol => { '!=' => $gene->assigned_symbol },
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
@@ -107,7 +107,7 @@ sub BUILD {
     my @genes3 = $schema->resultset('Gene')->search({
       'xref.xref' => { '-in' => \@hgnc_id_candidates },
       'external_db.db_name' => 'hgnc_ortholog',
-      taxon_id => { '!=' => $gene->taxon_id },
+      'me.taxon_id' => { '!=' => $gene->taxon_id },
       assigned_symbol => { '!=' => $gene->assigned_symbol },
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']}
     },{
@@ -122,7 +122,7 @@ sub BUILD {
 	} else {
 		@genes = $schema->resultset('Gene')->search({
       assigned_symbol => $gene->assigned_symbol,
-      taxon_id => { '!=' => $gene->taxon_id },
+      'me.taxon_id' => { '!=' => $gene->taxon_id },
       'gene_status.status' => { -not_in => ['Pending', 'Suspended']} 
 		},{
        prefetch => ['gene_status']
