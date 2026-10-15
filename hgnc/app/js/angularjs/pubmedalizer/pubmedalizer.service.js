@@ -19,12 +19,12 @@ export default class EuropePMC {
     const query = pmids.split(re)
                      .map((pmid) => `ext_id:${pmid}`)
                      .join(' OR ');
-    const url = this._$sce.trustAsResourceUrl([
+    const url = [
       'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=',
       query,
-      '&resulttype=core&format=json'].join(''));
+      '&resulttype=core&format=json'].join('');
     
-    return this._$http.jsonp(url)
+    return this._$http.get(url)
                 .then((response) => {
                   const data = [];
                   if(response.data.errCode){

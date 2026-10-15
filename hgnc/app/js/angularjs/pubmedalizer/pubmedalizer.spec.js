@@ -37,8 +37,8 @@ describe('Pubmedalizer', () => {
       let requestHandler, pmids, fakeJSONP, expResult;
       beforeEach(() => {
         pmids = '1565476, 2284096',
-        requestHandler = $httpBackend.whenJSONP(
-          'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1565476 OR ext_id:2284096&resulttype=core&format=json&callback=JSON_CALLBACK'
+        requestHandler = $httpBackend.whenGET(
+          'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1565476 OR ext_id:2284096&resulttype=core&format=json'
         );
         fakeJSONP = {
           resultList: {
@@ -79,7 +79,7 @@ describe('Pubmedalizer', () => {
       it('should get info from EuropePMC', () => {
         requestHandler.respond(200, fakeJSONP);
         Service.getReference(pmids).then((res) => {
-          expect(res).toEqual(expResult);
+          expect(res.map((ref) => Object.assign({}, ref, {title: $sce.valueOf(ref.title)}))).toEqual(expResult);
         });
         $httpBackend.flush();
       });
