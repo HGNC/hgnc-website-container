@@ -22,14 +22,33 @@ class PubmedalizerCtrl {
       this._EuropePMC
         .getReference(this.pubmedIds)
         .then((data) => {
-          this.data = data;
-          for(let i=0; i<this.data.length; i++){
-            this.data[i].showLess = true;
+          if(data && data.length > 0){
+            this.data = data;
+            for(let i=0; i<this.data.length; i++){
+              this.data[i].showLess = true;
+            }
+          } else {
+            this.showPlainPmids();
           }
           this.loading = false;
         })
-        .catch((error) => console.log(error));
+        .catch((error) => {
+          console.log(error);
+          this.showPlainPmids();
+          this.loading = false;
+        });
     }
+  }
+
+  showPlainPmids(){
+    this.data = this.pubmedIds.split(/\s*,\s*/)
+                             .filter((pmid) => pmid)
+                             .map((pmid) => ({
+                               pmid: 'PMID: '+pmid,
+                               pmidInt: pmid,
+                               showLess: true,
+                               fallback: true
+                             }));
   }
 
   toggleView(refObj){

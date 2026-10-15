@@ -78,6 +78,9 @@ export default class EuropePMC {
                     return data;
                   }
                 })
-                .catch((error) => this._$exceptionHandler(error));
+                .catch((error) => {
+                  this._$exceptionHandler(error);
+                  return this._$q.reject(error);
+                });
   }
 }

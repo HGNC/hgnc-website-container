@@ -3,7 +3,7 @@
   <div class="title">
     <strong ng-bind-html="refObj.title"></strong>
   </div>
-  <div class="auth-journ" ng-show="refObj.showLess">
+  <div class="auth-journ" ng-show="refObj.showLess && !refObj.fallback">
     <span ng-bind="refObj.firstAuthor"></span>
     <em ng-bind="refObj.etal"></em>
     <span ng-bind="refObj.journal"></span>
@@ -27,10 +27,10 @@
     <span ng-bind="refObj.pmid"></span>
     <a href="https://europepmc.org/abstract/MED/{{refObj.pmidInt}}" external-to-tab>Europe PMC</a>,
       <a href="https://www.ncbi.nlm.nih.gov/pubmed/{{refObj.pmidInt}}" external-to-tab>Pubmed</a>
-      <span ng-if="refObj.showLess">
+      <span ng-if="refObj.showLess && !refObj.fallback">
         <a href="" role="button" ng-click="$ctrl.toggleView(refObj)" data-toggle="tooltip" uib-tooltip="Toggle to reveal more data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}" style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
       </span>
-      <span ng-if="!refObj.showLess">
+      <span ng-if="!refObj.showLess && !refObj.fallback">
         <a href="" role="button" ng-click="$ctrl.toggleView(refObj)" data-toggle="tooltip" uib-tooltip="Toggle to reveal less data" tooltip-placement><i class="fa" ng-class="{'fa-plus-square': refObj.showLess, 'fa-minus-square': !refObj.showLess}" style="vertical-align: 'text-bottom'; cursor: 'pointer'"></i></a>
       </span>
   </div>

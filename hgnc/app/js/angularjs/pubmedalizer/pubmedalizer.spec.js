@@ -10,6 +10,9 @@ describe('Pubmedalizer', () => {
   describe('pubmedalizer.service', () => {
     let Service, $httpBackend, $q, $http, $sce, $exceptionHandler;
     beforeEach(angular.mock.module('hgnc.pubmedalizer'));
+    beforeEach(angular.mock.module(($exceptionHandlerProvider) => {
+      $exceptionHandlerProvider.mode('log');
+    }));
     beforeEach(angular.mock.inject((EuropePMC, $injector) => {
       Service = EuropePMC;
       $httpBackend = $injector.get('$httpBackend');
@@ -83,6 +86,13 @@ describe('Pubmedalizer', () => {
         });
         $httpBackend.flush();
       });
+      it('should reject instead of swallowing it when the EuropePMC request fails', () => {
+        requestHandler.respond(500, 'server error');
+        let rejection;
+        Service.getReference(pmids).catch((error) => { rejection = error; });
+        $httpBackend.flush();
+        expect(rejection).toBeDefined();
+      });
       it('should throw an error if there is a problem with Europe PMC', () => {
         expect(Service.getReference).toThrowError('pmids is undefined');
       });
@@ -139,6 +149,35 @@ describe('Pubmedalizer', () => {
           expect(ctrl.data[0].showLess).toBe(true);
         });
       });
+      describe('.getReferences() failure fallback', () => {
+        let deferred;
+        beforeEach(() => {
+          deferred = $q.defer();
+          spyOn(ctrl._EuropePMC, 'getReference').and.returnValue(deferred.promise);
+          ctrl.pubmedIds = '1565476, 2284096';
+        });
+
+        it('should stop the spinner and show plain PMIDs when EuropePMC rejects', () => {
+          ctrl.getReferences();
+          deferred.reject(new Error('EuropePMC unavailable'));
+          $rootScope.$apply();
+          expect(ctrl.loading).toBe(false);
+          expect(ctrl.data).toEqual([
+            jasmine.objectContaining({pmid: 'PMID: 1565476', pmidInt: '1565476', fallback: true, showLess: true}),
+            jasmine.objectContaining({pmid: 'PMID: 2284096', pmidInt: '2284096', fallback: true, showLess: true})
+          ]);
+        });
+
+        it('should stop the spinner and show plain PMIDs when EuropePMC returns no data', () => {
+          ctrl.getReferences();
+          deferred.resolve(undefined);
+          $rootScope.$apply();
+          expect(ctrl.loading).toBe(false);
+          expect(ctrl.data.length).toBe(2);
+          expect(ctrl.data[0].pmidInt).toBe('1565476');
+          expect(ctrl.data[0].fallback).toBe(true);
+        });
+      });
 
       describe('.toggleView()', () => {
         it('should toggle showLess in the provided object', () => {
@@ -161,6 +200,24 @@ describe('Pubmedalizer', () => {
         const element = compile(angular.element('<pubmedalizer></pubmedalizer>'))(scope);
         scope.$digest();
         expect(element.children()[0]).toBeDefined();
+      });
+      it('should render plain PMID links instead of the spinner when EuropePMC fails', () => {
+        let EuropePMC, $q;
+        angular.mock.inject(($injector) => {
+          EuropePMC = $injector.get('EuropePMC');
+          $q = $injector.get('$q');
+        });
+        const deferred = $q.defer();
+        spyOn(EuropePMC, 'getReference').and.returnValue(deferred.promise);
+        scope.pmidString = '1565476, 2284096';
+        const element = compile(angular.element('<pubmedalizer pubmed-ids="pmidString"></pubmedalizer>'))(scope);
+        scope.$digest();
+        deferred.reject(new Error('EuropePMC unavailable'));
+        scope.$digest();
+        expect(angular.element(element[0].querySelector('[us-spinner]')).hasClass('ng-hide')).toBe(true);
+        expect(element[0].querySelectorAll('.links').length).toBe(2);
+        expect(element[0].querySelector('.links a[href="https://europepmc.org/abstract/MED/1565476"]')).not.toBeNull();
+        expect(element[0].querySelector('.links a[href="https://www.ncbi.nlm.nih.gov/pubmed/2284096"]')).not.toBeNull();
       });
     });
   });
