@@ -137,25 +137,37 @@ gulp.task("cleanDist", function () {
   return gulp.src("dist/*", { read: false }).pipe(clean());
 });
 
-gulp.task("jekyllDev", function (cb) {
-  // Canonical base provenance (C7): the absolute base for every emitted
-  // canonical href comes from CANONICAL_BASE_URL via a generated Jekyll
-  // config file appended to --config. Fail loud before spawning jekyll -
-  // never bake silently-wrong canonicals (Risk-1).
-  // Strict shape (scheme + host[:port] only): anything looser lets values
-  // containing quotes, userinfo, whitespace or newlines through, and those
-  // break out of the YAML scalar below. JSON.stringify then quotes the value
-  // so it can only ever be read as a scalar, never re-interpreted as raw
-  // YAML keys (e.g. a smuggled include:) - defence in depth (SA-P2).
-  const base = process.env.CANONICAL_BASE_URL;
-  if (!base || !/^https?:\/\/[A-Za-z0-9.-]+(:[0-9]+)?$/.test(base)) {
-    cb(
-      "ERROR: CANONICAL_BASE_URL is missing or invalid - expected scheme + host[:port] only, no path, query, userinfo, whitespace or quotes (e.g. https://example.org or http://localhost:8079); got: '" +
-        base +
-        "'"
+// Canonical base provenance (C7): the absolute base for every emitted
+// canonical href comes from the environment via a generated Jekyll config
+// file appended to --config. Fail loud before spawning jekyll - never bake
+// silently-wrong canonicals (Risk-1).
+// Strict shape (scheme + host[:port] only): anything looser lets values
+// containing quotes, userinfo, whitespace or newlines through, and those
+// break out of the YAML scalar below. JSON.stringify then quotes the value
+// so it can only ever be read as a scalar, never re-interpreted as raw
+// YAML keys (e.g. a smuggled include:) - defence in depth (SA-P2).
+const CANONICAL_BASE_PATTERN = /^https?:\/\/[A-Za-z0-9.-]+(:[0-9]+)?$/;
+// Production default for the dist chain: build-dist must never be able to
+// inherit the dev-container literal (http://localhost:8079). The 2026-10-15
+// dist rebuild (cloud-live 392d404e) baked localhost canonicals into 180
+// production pages precisely because build-dist shared jekyllDev's env
+// source and the runbook's operator-typed env prefix was omitted.
+const CANONICAL_BASE_DEFAULT_PROD = "https://www.genenames.org";
+
+function canonicalBaseError(envVar, base) {
+  if (!base || !CANONICAL_BASE_PATTERN.test(base)) {
+    return (
+      "ERROR: " +
+      envVar +
+      " is missing or invalid - expected scheme + host[:port] only, no path, query, userinfo, whitespace or quotes (e.g. https://example.org or http://localhost:8079); got: '" +
+      base +
+      "'"
     );
-    return;
   }
+  return null;
+}
+
+function jekyllBuild(base, cb) {
   const tmpConfig = path.join(
     os.tmpdir(),
     "_config.canonical." + process.pid + ".yml"
@@ -184,6 +196,33 @@ gulp.task("jekyllDev", function (cb) {
     fs.unlinkSync(tmpConfig);
     cb(code === 0 ? null : "ERROR: Jekyll process exited with code: " + code);
   });
+}
+
+gulp.task("jekyllDev", function (cb) {
+  // Dev chain: env-driven via CANONICAL_BASE_URL (dev compose literal
+  // http://localhost:8079), fail-loud on missing/invalid.
+  const base = process.env.CANONICAL_BASE_URL;
+  const err = canonicalBaseError("CANONICAL_BASE_URL", base);
+  if (err) {
+    cb(err);
+    return;
+  }
+  jekyllBuild(base, cb);
+});
+
+gulp.task("jekyllDist", function (cb) {
+  // Production chain: defaults to the production origin and reads ONLY
+  // CANONICAL_BASE_URL_PROD as an explicit override. It must never read
+  // CANONICAL_BASE_URL - that is the dev-container literal, and its
+  // leakage into build-dist is the defect this task closes.
+  const base =
+    process.env.CANONICAL_BASE_URL_PROD || CANONICAL_BASE_DEFAULT_PROD;
+  const err = canonicalBaseError("CANONICAL_BASE_URL_PROD", base);
+  if (err) {
+    cb(err);
+    return;
+  }
+  jekyllBuild(base, cb);
 });
 
 gulp.task("dev2dist", function () {
@@ -420,7 +459,7 @@ gulp.task(
   gulp.series(
     "apacheDown",
     "cleanDev",
-    "jekyllDev",
+    "jekyllDist",
     gulp.parallel(
       "copyAdmDist",
       "jpgCompress",
