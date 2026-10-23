@@ -1,5 +1,20 @@
 #!/bin/bash
 
+# Image provisioning for the webserver image, invoked by the Dockerfile
+# (COPY ./build.sh /tmp/build.sh; RUN /tmp/build.sh — Dockerfile:31-36).
+# Gives the image: apt packages (build tooling incl. build-essential,
+# ssl/ffi/zlib/yaml/readline headers, apache2 + mod_perl + apreq2, xvfb,
+# postfix/mailutils for email, ruby + jekyll, node 20 + npm + gulp/karma
+# CLIs), the perl stack (apt lib*-perl modules plus cpanm installs:
+# JSON::Tiny, Test::Class::Moose, Module::Spy, Number::Convert::Roman,
+# Time::HiRes, Mozilla::CA), the apache module set (a2enmod ssl rewrite
+# perl cgid headers status + mpm_prefork), and the vhost include
+# (conf.d/jekyll.conf) appended to /etc/apache2/apache2.conf. The startup/
+# conf files themselves are not installed here: run.sh and main.cf arrive
+# via Dockerfile COPY, conf.d/ and *-server-startup.pl via the compose
+# bind-mount of this repo at /var/www — build.sh only wires the include
+# that names them.
+
 apt-get update -y
 apt-get upgrade -y
 apt-get install -y build-essential
