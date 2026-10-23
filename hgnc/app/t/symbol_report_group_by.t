@@ -3,29 +3,34 @@
 # GROUP-BY compliance regression test (F4 Task 1, .ai/specs/
 # f4-partial-group-by-root-fix-mask-removal.md): both symbol-report
 # accessors must execute their real SQL under an enforced
-# ONLY_FULL_GROUP_BY session — the sql_mode mysql:8.0 serves by
-# default and Connection.pm::_set_dbh currently masks per session
-# (F3 Task 0.5) because ReportBySymbol's outer GROUP BY is partial
-# (selects non-aggregated pub_hgnc columns it does not group by).
+# ONLY_FULL_GROUP_BY session. GREEN GATE: scripts/stack-proof.sh
+# runs prove -l t/*.t inside the webserver-dev container (its
+# check_prove_incontainer leg), so this suite must be green
+# in-container; t/sql_mode.t's inverted source pin holds the mask
+# absent. History (F4, complete): Task 1 delivered the RED — the
+# ReportBySymbol leg died DBD ERROR 1055 / sql_mode=only_full_group_by
+# under the enforced session (its outer GROUP BY was partial —
+# non-aggregated pub_hgnc columns it did not group by); Task 2's
+# comprehensive GROUP BY in ReportBySymbol.pm (every non-aggregated
+# select column named) turned that leg green; Task 3 removed the
+# Connection.pm::_set_dbh SET SESSION sql_mode mask (the F3 Task 0.5
+# per-session workaround), so the server default (mysql:8.0, which
+# includes ONLY_FULL_GROUP_BY) governs every accessor session again.
 #
-# Honest framing: this test pins the TARGET state of the F4 root fix
-# before it is implemented, so today it legitimately FAILS
-# in-container on the ReportBySymbol leg (DBD ERROR 1055 /
-# sql_mode=only_full_group_by) — that RED is Task 1's deliverable;
-# Task 2's comprehensive GROUP BY turns this leg green. ReportById
-# already names every non-aggregated select column in its GROUP BY
-# (compliance of record) and must keep passing — if it ever fails
-# here, that is a spec-flaw finding to stop-and-report, never drift
-# to paper over.
+# ReportById already names every non-aggregated select column in its
+# GROUP BY (compliance of record) and must keep passing — if it ever
+# fails here, that is a spec-flaw finding to stop-and-report, never
+# drift to paper over.
 #
 # Control point: the shared HGNC::DB::Connection is built here and
 # ONLY_FULL_GROUP_BY is re-added to ITS session only (CONCAT append —
 # session-scoped and idempotent; MySQL ignores a duplicate mode entry
 # in the list). Passing it explicitly as db_connection bypasses the
 # accessor role's default-constructed connection (HGNC::DB::Accessor
-# default-constructs one, whose _set_dbh drops the mode while the
-# Task 0.5 mask exists), and keeps working unchanged once the mask is
-# removed (Task 3) and server-default enforcement governs.
+# default-constructs one), so the test enforces the mode itself
+# instead of trusting the connect path's session mode; this control
+# point kept working unchanged when the mask was removed (Task 3)
+# and server-default enforcement took over.
 #
 # Env-gating follows t/sql_mode.t: the DB legs run only where the DB
 # is reachable the way the CGI reaches it (DBD::mysql plus the DB_* /
