@@ -454,6 +454,11 @@ gulp.task(
   )
 );
 
+// build-dist deliberately chains through the dev tree: copyAdmDist and jsCopyDev
+// both dest dev because the dev tree is the staging ground - dev2dist then copies
+// dev/** -> dist (a task named copyAdmDist writing to dev looks like a bug until
+// this is known). jekyllDist leaves dev/ carrying production canonicals until the
+// dev rebuild - see the superproject README rebuild runbook (R6W.4 lesson).
 gulp.task(
   "build-dist",
   gulp.series(

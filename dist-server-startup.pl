@@ -1,4 +1,5 @@
 #!/usr/bin/env perl
+# mod_perl PerlPostConfigRequire module preload for the 8080 dist-tree vhost (per conf.d/jekyll.conf).
 
 use lib qw(/var/www/hgnc/dist/lib/perl5);
 

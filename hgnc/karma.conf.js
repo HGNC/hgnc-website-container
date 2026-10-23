@@ -1,3 +1,6 @@
+// Scope: the FULL suite, with pre-existing baseline failures of record;
+// the scoped green run is karma-canonical.conf.js (superproject README gates section).
+
 // Karma configuration
 // Generated on Tue Feb 07 2017 10:57:08 GMT+0000 (UTC)
 
