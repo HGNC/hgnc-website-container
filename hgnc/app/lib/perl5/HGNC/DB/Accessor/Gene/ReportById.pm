@@ -2,7 +2,6 @@ package HGNC::DB::Accessor::Gene::ReportById;
 
 use Modern::Perl '2010';
 use Moose;
-use Encoding::FixLatin qw(fix_latin);
 use HGNC::Report::Gene;
 use namespace::autoclean;
 
