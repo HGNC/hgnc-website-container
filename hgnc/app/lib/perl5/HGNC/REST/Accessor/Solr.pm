@@ -239,6 +239,11 @@ sub _build_solr_result {
   if ($response->is_success) {
     eval{
       my $solr =  $response->content;
+      # strip to pure ASCII before decode_json: JSON::Tiny dies
+      # "Input is not UTF-8 encoded" on invalid UTF-8 - the eval block
+      # catches that die ($@ handler re-dies it with response context).
+      # Residual: every non-ASCII byte is deleted, not transcoded -
+      # corrupting-by-design for non-ASCII Solr content.
       $solr =~ tr/[\x01-\x7f]//cd;
       $result = decode_json $solr;
     };
