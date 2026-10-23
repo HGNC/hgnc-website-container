@@ -1,16 +1,17 @@
+// Entry module of the symbol-report AngularJS app: wires the app's
+// services, components and routes (ui-router) onto 'hgnc.symbolReport'.
+// Cross-app dependencies: hgnc.pubmedalizer (live EBI lookups) and
+// hgnc.hcop.
+
 import angular from 'angular';
 import '@uirouter/angularjs';
 
-// copied from symbol-report
 import 'file-saver';
 import 'angular-file-saver';
 import 'angular-sanitize';
 import 'ng-showdown';
 import './../pubmedalizer';
 import 'angular-spinner';
-import 'angular-sanitize';
-import 'file-saver';
-import 'angular-file-saver';
 import './../hcop';
 
 const srModule = angular.module('hgnc.symbolReport', [
