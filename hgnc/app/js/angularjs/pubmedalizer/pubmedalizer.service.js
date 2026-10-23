@@ -1,3 +1,8 @@
+// Reference lookups against EBI's live Europe PMC REST endpoint
+// (https://www.ebi.ac.uk/europepmc/webservices/rest — the getReference
+// `search` query). Naming is historical: the class is EuropePMC while the
+// file/module/service register as pubmedalizer / hgnc.pubmedalizer; it is
+// consumed by the genegroup and symbol-report apps.
 export default class EuropePMC {
   constructor($q, $http, $exceptionHandler, $sce){
     'ngInject';

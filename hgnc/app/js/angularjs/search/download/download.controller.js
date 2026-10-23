@@ -1,3 +1,6 @@
+// Controller for the search results "download" tab: pages through the
+// matching result set (queued fetches of 100 rows each) and assembles the
+// txt/json export rows handed to SearchFileSaver (_toTxt / _toJSON).
 export default class DownloadCtrl {
   constructor(
     $queueFactory,
@@ -29,6 +32,10 @@ export default class DownloadCtrl {
         const data = thisDataSet[key].data;
         data.forEach((element) => {
           if (element.type === 'gene') {
+            // Production origin hard-coded from the dev host — at all five
+            // export sites (the three txt rows in _toTxt, the two json
+            // URLs in _toJSON): deliberate hardcode of record; no config
+            // knob exists, and changing it is out of scope.
             txt += `${element.type}\t${element.gene_symbol}\t${element.gene_name}\t${element.display[1].value}\thttps://www.genenames.org${element.url}\t${element.display[2].value}\t${element.display[3].value}\n`;
           } else if (element.type === 'group') {
             txt += `${element.type}\t\t${element.title}\t${element.display[1].value}\thttps://www.genenames.org${element.url}\t\t\n`;

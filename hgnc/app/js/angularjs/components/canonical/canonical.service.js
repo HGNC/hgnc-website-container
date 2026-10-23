@@ -1,3 +1,6 @@
+// Sole DOM owner of the head canonical <link> (C6 of record): set()
+// replaces, clear() removes — per F2/F3, the policy/run layer's sole
+// touchpoint on those tags.
 const headCanonicalLinks = () => document.head.querySelectorAll('link[rel="canonical"]');
 
 export default class Canonical {
