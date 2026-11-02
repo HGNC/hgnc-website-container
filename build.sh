@@ -6,8 +6,9 @@
 # ssl/ffi/zlib/yaml/readline headers, apache2 + mod_perl + apreq2, xvfb,
 # postfix/mailutils for email, ruby + jekyll, node 20 + npm + gulp/karma
 # CLIs), the perl stack (apt lib*-perl modules plus cpanm installs:
-# JSON::Tiny, Test::Class::Moose, Module::Spy, Number::Convert::Roman,
-# Time::HiRes, Mozilla::CA), the apache module set (a2enmod ssl rewrite
+# JSON::Tiny, Test::Class::Moose, Test::Class::Moose::Role::AutoUse,
+# Module::Spy, Number::Convert::Roman, Time::HiRes, Mozilla::CA), the
+# apache module set (a2enmod ssl rewrite
 # perl cgid headers status + mpm_prefork), and the vhost include
 # (conf.d/jekyll.conf) appended to /etc/apache2/apache2.conf. The startup/
 # conf files themselves are not installed here: run.sh and main.cf arrive

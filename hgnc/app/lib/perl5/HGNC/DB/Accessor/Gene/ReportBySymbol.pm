@@ -21,6 +21,7 @@ has report => (
 with 'HGNC::DB::Accessor';
 
 sub _build_sql {
+  # ONLY_FULL_GROUP_BY compliance (mysql:8.0 server default since the F4 mask removal): every non-aggregated select column is named; rationale pinned by t/symbol_report_group_by.t
   return q{
     select  gd_hgnc_id as hgnc_id,
               gd_app_sym as symbol,
@@ -88,7 +89,6 @@ sub _build_sql {
         GROUP BY pub_hgnc.gd_hgnc_id
       ) AS mane_select on pub_hgnc.gd_hgnc_id = mane_select.hgnc_id
       where pub_hgnc.gd_app_sym = ?
-      # ONLY_FULL_GROUP_BY compliance (mysql:8.0 server default since the F4 mask removal): every non-aggregated select column is named; rationale pinned by t/symbol_report_group_by.t
       group by gd_hgnc_id, gd_app_sym, gd_app_name, gd_status, gd_prev_sym, gd_prev_name,
                gd_aliases, gd_name_aliases, gd_pub_chrom_map, gd_locus_group, gd_locus_type,
                gd_date2app_or_res, gd_date_mod, gd_date_name_change, gd_lsdb_links,
