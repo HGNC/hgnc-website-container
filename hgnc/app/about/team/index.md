@@ -49,7 +49,7 @@ published: true
 </div>
 <!-- <div class="current-team row second"> -->
 <div class="current-team row">
-    <div class="col-sm-6 team-member">
+    <div class="col-sm-4 team-member" style="transform: translateX(50%)">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="Kristian Gray" src="/img/hgnc/team/gray_kristian.jpg"
             />
@@ -61,7 +61,7 @@ published: true
             <strong class="orange">Kristian Gray</strong>
         </div>
     </div>
-    <div class="col-sm-6 team-member">
+    <div class="col-sm-4 team-member" style="transform: translateX(50%)">
         <div>
             <img style="display: block; margin-left: auto; margin-right: auto;" class="" alt="James McClay" src="/img/hgnc/team/mcclay_james.jpg"
             />
