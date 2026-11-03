@@ -16,16 +16,15 @@ The [HUGO Gene Nomenclature Committee (HGNC)][1] wants to ensure that our inform
 
 Although stating the source is not mandatory, the **HGNC recommends attribution** (e.g. in publications, services or products) for any of its online services, databases or software as it helps us understand how our HGNC resource is used and secure funding for its ongoing development. Below is the recommended citation:
 
-> <p><cite>Genenames.org: the HGNC resources in 2023</cite></p>
+> <p><cite>Genenames.org: the HGNC and PGNC resources in 2026</cite></p>
 > <footer><a href="https://orcid.org/0000-0002-7545-6817">Ruth L Seal</a>,
 >   <a href="https://orcid.org/0000-0002-5269-0985">Bryony Braschi</a>,
 >   <a href="https://orcid.org/0000-0002-7035-7107">Kristian Gray</a>,
->   <a href="https://orcid.org/0000-0002-0027-0858">Tamsin E M Jones</a>,
+    James McClay,
 >   <a href="https://orcid.org/0000-0003-1818-8243">Susan Tweedie</a>,
->   <a href="http://orcid.org/0000-0002-0027-0858">Liora Haim-Vilmovsky</a>,
 >   <a href="https://orcid.org/0000-0002-8380-5247">Elspeth A Bruford</a></footer>
 > <footer>Nucleic Acids Research (Database issue)</footer>
-> <p><a href="https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkac888/6761747" class="paper-link">NAR</a> | <a href="http://europepmc.org/article/MED/36243972" class="paper-link">EuropePMC</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/36243972/" class="paper-link">PubMed</a></p>
+> <p><a href="https://academic.oup.com/nar/article/54/D1/D1098/8341922" class="paper-link">NAR</a> | <a href="https://europepmc.org/article/MED/41287213" class="paper-link">EuropePMC</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/41287213/" class="paper-link">PubMed</a></p>
 
 We are also registered with the Resource Identification Portal ([RRID:SCR_002827][5]). You can cite this resource using its RRID, for example: `HGNC (RRID:SCR_002827)`.
 

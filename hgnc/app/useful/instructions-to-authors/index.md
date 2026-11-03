@@ -4,7 +4,7 @@ no_toc: true
 title: Recommended Nomenclature Instructions to Authors
 description: Information the HUGO Gene Nomenclature Committee (HGNC) suggest journals and publishers include in the "Instructions to Authors" section of journal guidelines for paper submission.
 date: 2017-05-04
-mod_date: Wednesday, May 20, 2020
+mod_date: Monday, Nov 03, 2026
 author: Kristian Gray
 editor: Kristian Gray
 published: true
@@ -17,11 +17,11 @@ Authors should use approved gene nomenclature where this is available.
 For human genes, please use symbols approved by the HUGO Gene Nomenclature Committee (HGNC). HGNC nomenclature can be queried at [http://www.genenames.org/tools/multi-symbol-checker][1]. Approved human gene symbols should be obtained, prior to submission of your manuscript, from the HGNC via their website [request form][2] or by contacting:
 
 <strong>HUGO Gene Nomenclature Committee (HGNC)</strong><br/>
-European Bioinformatics Institute (EMBL-EBI),<br/>
-Wellcome Genome Campus,<br/>
-Hinxton,<br/>
+Department of Haematology,<br/>
+Long Road,<br/>
+Cambridge,<br/>
 Cambridgeshire<br/>
-CB10 1SD,<br/>
+CB2 0PT,<br/>
 United Kingdom<br/>
 e-mail: [hgnc@genenames.org][3].
 
