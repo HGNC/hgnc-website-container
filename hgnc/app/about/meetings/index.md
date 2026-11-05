@@ -21,6 +21,7 @@ published: true
     <li><a href="https://www.ashg.org/annual-meeting-2026/">ASHG 2026</a> (Montreal, Canada) 20-24 October 2026</li>
     
 </ul>
+
 <h3>2025</h3>
 <ul>
     <li><a href="https://www.intlpag.org/PAG/program/archives/pag-32-archives">Plant & Animal Genome Conference (PAG32)</a> (San Diego, USA) 10-15 January 2025</li>
@@ -29,32 +30,38 @@ published: true
     <li>Global Core Biodata Resources Forum Meeting (Hinxton, UK) 8 October 2025</li>
     <li><a href="https://www.camraredisease.org/raresummit25/">RARE summit 2025</a> (Hinxton, UK) 6 November 2025</li>
 </ul>
+
 <h3>2024</h3>
 <ul>
     <li>ASHG 2024 (Denver, USA) 5-9 November</li>
     <li>IUFRO Tree Biotech 2024 (Annapolis, USA) 4-8 August 2024</li>
 </ul>
+
 <h3>2023</h3>
 <ul>
     <li>16th Annual International Biocuration Conference (Padua, Italy) 24-26 April 2023</li>
     <li>30th Plant & Animal Genome Conference (San Diego, USA) 3-18 January 2023</li>
 </ul>
+
 <h3>2022</h3>
 <ul>
     <li>Genome Informatics 2022 (Cambridge, UK) 21–23 September 2022</li>
     <li>25th Human Genome Meeting  (Tel Aviv, Israel) 23-25 May 2022</li>
 </ul>
+
 <h3>2021</h3>
 <ul>
     <li>The non-coding genome (virtual) 13 - 15 October 2021</li>
     <li>Quest for Orthologs 6.5 (virtual) 2-3 August 2021</li>
 </ul>
+
 <h3>2020</h3>
 <ul>
     <li>Genome Informatics 2020 (virtual) 14–16 September 2020</li>
     <li>Biodiversity Genomics 2020 (virtual) 5-9 October 2020</li>
     <li>The Complex Life of RNA 2020 (virtual) 7-9 October 2020</li>
 </ul>
+
 <h3>2019</h3>
 <ul>
     <li>International Plant & Animal Genome (PAG) XXVII (San Diego, USA) 12-16 January 2019</li>
@@ -63,6 +70,7 @@ published: true
     <li>RNA Informatics 2019 (Hinxton, UK) 9-11 September 2019</li>
     <li>A Century of Genetics (Edinburgh, UK) 13-15 November 2019</li>
 </ul>
+
 <h3>2018</h3>
 <ul>
     <li>International Plant &amp; Animal Genome (PAG) XXVI (San Diego, USA) 13-17 January 2018</li>
@@ -73,6 +81,7 @@ published: true
     <li>The Complex Life of RNA (Heidelberg, Germany) 3-6 October 2018</li>
     <li>ASHG 2018 (San Diego, USA) 16-20 October 2018</li>
 </ul>
+
 <h3>2017</h3>
 <ul>
     <li>International Plant &amp; Animal Genome (PAG) XXV (San Diego, USA) 9-13 January 2017</li>
@@ -100,22 +109,25 @@ published: true
     <li>Quest for Orthologs 4 (Barcelona, Spain) 25-27 May 2015</li>
     <li>ESHG 2015 (Glasgow, Scotland) 6-9 June 2015</li>
     <li>The Non-Coding Genome 2015 (Heidelberg, Germany) 18-21 October 2015</li>
-    </ul>
-    <h3>2014</h3>
-    <ul>
+</ul>
+
+<h3>2014</h3>
+<ul>
     <li>HGM 2014 (Geneva, Switzerland) 27-30 April 2014</li>
     <li>OSCON (Open Source Convention) 2014 (Portland, Oregon, USA) 20-24 July 2014</li>
     <li>Livestock Genomics Meeting 2014 (Cambridge, UK) 18-20 September 2014</li>
     <li>Genome Informatics 2014 (Cambridge, UK) 21-24 September 2014</li>
     <li>Computational RNA Biology (Hinxton, UK) 11-13 November 2014</li>
 </ul>
+
 <h3>2013</h3>
 <ul>
-<li>Plant and Animal Genome XXI Conference (San Diego, USA) 12-16 January 2013</li>
-<li>6th International Biocuration Conference (Cambridge, UK) 7-10 April 2013</li>
-<li>HGM 2013 and 21st International Congress of Genetics (Singapore) 13-18 April 2013</li>
-<li>RNA 2013, 18th Annual Meeting of the RNA Society (Davos, Switzerland) 11-16 June 2013</li>
+    <li>Plant and Animal Genome XXI Conference (San Diego, USA) 12-16 January 2013</li>
+    <li>6th International Biocuration Conference (Cambridge, UK) 7-10 April 2013</li>
+    <li>HGM 2013 and 21st International Congress of Genetics (Singapore) 13-18 April 2013</li>
+    <li>RNA 2013, 18th Annual Meeting of the RNA Society (Davos, Switzerland) 11-16 June 2013</li>
 </ul>
+
 <h3>2012</h3>
 <ul>
     <li>HGM 2012 (Sydney, Australia) 11-14 March</li>
@@ -125,6 +137,7 @@ published: true
     <li>RNAcentral Consortium Meeting (Cambridge, UK) 25-26 October 2012 </li>
     <li>ASHG 62nd Annual Meeting (ASHG2012) (San Francisco, USA) 6-10 November 2012</li>
 </ul>
+
 <h3>2011</h3>
 <ul>
     <li>HGM 2011 (Dubai, UAE) 14-17 March</li>
@@ -135,6 +148,7 @@ published: true
     <li>Non-protein coding RNAs (Kavli Royal Society International Centre, UK) 19-20 September</li>
     <li>ICHG 2011/ASHG 61st Annual Meeting (Montreal, Canada) 11-15 October</li>
 </ul>
+
 <h3>2010</h3>
 <ul>
     <li>Plant and Animal Genome XVIII Conference (San Diego, USA) 9-13 January</li>
@@ -146,6 +160,7 @@ published: true
     <li>The Non-Coding Genome (Heidelberg, Germany) 13-16 October</li>
     <li>ASHG 60th Annual Meeting (ASHG2010) (Washington, USA) 2-6 November</li>
 </ul>
+
 <h3>2009</h3>
 <ul>
     <li>2nd International Conference and Workshop - Genomic Impact of Eukaryotic Transposable Elements (Pacific Grove, USA) 6-10 February</li>
@@ -159,6 +174,7 @@ published: true
     <li>11th International Meeting on Human Genome Variation and Complex Genome Analysis (HGV2009) (Tallinn, Estonia) 11-13 September</li>
     <li>ASHG 59th Annual Meeting (ASHG2009) (Honolulu, USA) 20-24 October</li>
 </ul>
+
 <h3>2008</h3>
 <ul>
     <li>Genomic Disorders (Hinxton, UK) 17-20 March</li>
@@ -172,6 +188,7 @@ published: true
     <li>HGM2008 HUGO Human Genome Meeting (Hyderabad, India) 27-30 September</li>
     <li>ASHG2008 (Philadelphia, USA) November 11-15 November</li>
 </ul>
+
 <h3>2007</h3>
 <ul>
     <li>NC-IUPHAR Meeting (Paris, France) 13-14 April</li>
@@ -184,6 +201,7 @@ published: true
     <li>ASHG2007 (San Diego, USA) 23-27 October</li>
     <li>21st IMGC Annual Meeting (Kyoto, Japan) 28 October-1 November</li>
 </ul>
+
 <h3>2006</h3>
 <ul>
     <li>NC-IUPHAR Meeting (Paris, France) 21-23 April</li>
@@ -199,6 +217,7 @@ published: true
     <li>ASHG2006 (New Orleans, USA) 9-13 October</li>
     <li>20th IMGC Annual Meeting (Charleston, South Carolina, USA) 12-15 November</li>
 </ul>
+
 <h3>2005</h3>
 <ul>
     <li>HGM2005 HUGO Human Genome Meeting (Kyoto, Japan) 18-21 April</li>
@@ -210,6 +229,7 @@ published: true
     <li>ASHG2005(Salt Lake City, Utah, USA) 25-29 October</li>
     <li>19th IMGC Annual Meeting(Strasbourg, France) 5-8 November</li>
 </ul>
+
 <h3>2004</h3>
 <ul>
     <li>HGM2004 HUGO Human Genome Meeting (Berlin, Germany) 4-7 April</li>
@@ -222,6 +242,7 @@ published: true
     <li>IMGC International Mouse Genome Conference (Seattle, USA) 18-21 October</li>
     <li>ASHG2004 (Toronto, Canada) 26-30 October</li>
 </ul>
+
 <h3>2003</h3>
 <ul>
     <li>HAWK3 Human Annotation Workshop (Marco Island, USA) 5 February</li>
@@ -234,6 +255,7 @@ published: true
     <li>International Cytokine Society Conference (Dublin, Eire) 20-24 September</li>
     <li>ASHG2003 (Los Angeles, USA) 4-8 November</li>
 </ul>
+
 <h3>2002</h3>
 <ul>
     <li>O'Reilly Bioinformatics Technology Conference (Tucson, Arizona, USA) 28-31 January</li>
@@ -245,6 +267,7 @@ published: true
     <li>YAPC The_Science_of_Perl (Munich, Germany) 18-20 September</li>
     <li>ASHG2002 (Baltimore, Maryland, USA) 15-19 October</li>
 </ul>
+
 <h3>2001</h3>
 <ul>
     <li>Plant &amp; Animal Genome IX Conference  (San Diego, California) 13-17 January</li>
@@ -253,6 +276,7 @@ published: true
     <li>ASHG2001 (San Diego, California) 12-16 Ocotober</li>
     <li>ESF Workshop Information extraction in molecular biology (Twente, Enschede, The Netherlands) 11-14 November</li>
 </ul>
+
 <h3>2000</h3>
 <ul>
     <li>HGM2000 (Vancouver, Canada) 9-12 April</li>
@@ -263,4 +287,3 @@ published: true
     <li>IMAGE Consortium Invitational 2000  (Paris) 10 November</li>
     <li>Gene Ontology (Cold Spring Harbor Laboratory)  10-12 December</li>
 </ul>
-
