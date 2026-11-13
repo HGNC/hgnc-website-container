@@ -84,6 +84,15 @@ angular.module('hgnc.symbolReport').config(srConfig);
 import srCanonicalRun from './canonical.run';
 angular.module('hgnc.symbolReport').run(srCanonicalRun);
 
+// Registered AFTER the canonical run block on purpose: same-criteria
+// $transitions.onSuccess hooks run in registration order, so the canonical
+// href is computed from the pre-conversion URL before the path bridge
+// rewrites the address bar to the F6 path form — the shipped fragment-form
+// canonical byte-form stays intact until Task 3's pre-sanctioned
+// supersession flips it.
+import srPathBridgeRun from './path-bridge.run';
+angular.module('hgnc.symbolReport').run(srPathBridgeRun);
+
 angular.module('hgnc.symbolReport').run(function($transitions, $trace) {
   'ngInject';
   

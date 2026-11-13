@@ -1,0 +1,234 @@
+// Unit spec for the symbol-report path-bridge policy: PURE mappings between
+// the legacy '#!' fragment forms and the F6 path forms (spec
+// f6-gene-report-url-migration.md, D1/D3/D8). No Angular boot, no DOM — the
+// mapping alone is under test here (the $transitions/hashchange glue lives
+// in path-bridge.run.js and is covered by the f6-path-urls.mjs integration
+// tier against :8079). URLs are built ONLY from the base path passed in
+// (C7: never a hard-coded host — a path constant is not a host; the policy
+// never touches location).
+//
+// The route vocabulary mirrors symbol-report.config.js exactly:
+//   iReport  url '/hgnc_id/:hgncId'  ↔  path subpath 'hgnc_id/<id>'
+//   sReport  url '/symbol/:symbol'   ↔  path subpath 'symbol/<sym>'
+// The colon in an id stays literal (D1: byte-matches the site's internal
+// link byte-form; encodeURIComponent would emit '%3A' and break the
+// byte-match — the shipped canonical policy's discipline carries over).
+import pathBridgeDecision, {
+  legacyHashToReportSubpath,
+  reportSubpathToLegacyHash,
+  classifyReportSubpath,
+  reportBasePath,
+  reportPathUrl,
+} from './path-bridge.policy';
+
+describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
+  const BASE = '/data/gene-symbol-report/';
+  const ID_HASH = '#!/hgnc_id/HGNC:5';
+  const ID_SUBPATH = 'hgnc_id/HGNC:5';
+  const SYM_HASH = '#!/symbol/A1BG';
+  const SYM_SUBPATH = 'symbol/A1BG';
+
+  describe('legacyHashToReportSubpath (fragment → subpath)', () => {
+    it('should map the hgnc_id report fragment to its subpath', () => {
+      expect(legacyHashToReportSubpath(ID_HASH)).toBe(ID_SUBPATH);
+    });
+
+    it('should map the symbol report fragment to its subpath (both routes mirror)', () => {
+      expect(legacyHashToReportSubpath(SYM_HASH)).toBe(SYM_SUBPATH);
+    });
+
+    it('should keep the id byte-form un-encoded (literal colon, never %3A)', () => {
+      expect(legacyHashToReportSubpath(ID_HASH)).toContain('HGNC:5');
+      expect(legacyHashToReportSubpath(ID_HASH)).not.toContain('%3A');
+    });
+
+    it('should return null for the root fragment (#!/) — not a report route', () => {
+      // The shell root keeps its shipped behaviour: no conversion, no
+      // seeding (spec scope: the two report routes only).
+      expect(legacyHashToReportSubpath('#!/')).toBe(null);
+    });
+
+    it('should return null for an empty/absent hash', () => {
+      expect(legacyHashToReportSubpath('')).toBe(null);
+      expect(legacyHashToReportSubpath(undefined)).toBe(null);
+      expect(legacyHashToReportSubpath(null)).toBe(null);
+    });
+
+    it('should return null for a fragment outside the report route vocabulary', () => {
+      expect(legacyHashToReportSubpath('#!/not-a-route')).toBe(null);
+      expect(legacyHashToReportSubpath('#!/error/e')).toBe(null);
+    });
+
+    it('should return null for a report fragment missing its param segment', () => {
+      // '/hgnc_id/:hgncId' needs its param: 'hgnc_id/' is not route-shaped.
+      expect(legacyHashToReportSubpath('#!/hgnc_id/')).toBe(null);
+      expect(legacyHashToReportSubpath('#!/symbol/')).toBe(null);
+    });
+
+    it('should return null for a three-segment fragment', () => {
+      expect(legacyHashToReportSubpath('#!/hgnc_id/HGNC:5/extra')).toBe(null);
+    });
+
+    it("should return null for a non-'#!' prefix (the app pins hashPrefix('!'))", () => {
+      expect(legacyHashToReportSubpath('#/hgnc_id/HGNC:5')).toBe(null);
+    });
+  });
+
+  describe('reportSubpathToLegacyHash (subpath → fragment, the inverse)', () => {
+    it('should map both report subpaths to their fragments', () => {
+      expect(reportSubpathToLegacyHash(ID_SUBPATH)).toBe(ID_HASH);
+      expect(reportSubpathToLegacyHash(SYM_SUBPATH)).toBe(SYM_HASH);
+    });
+
+    it('should return null for anything unparseable (mirror of the null family)', () => {
+      expect(reportSubpathToLegacyHash('')).toBe(null);
+      expect(reportSubpathToLegacyHash('not-a-route')).toBe(null);
+      expect(reportSubpathToLegacyHash('hgnc_id/')).toBe(null);
+      expect(reportSubpathToLegacyHash('hgnc_id/HGNC:5/extra')).toBe(null);
+      expect(reportSubpathToLegacyHash(undefined)).toBe(null);
+    });
+
+    it('should round-trip both routes: hash → subpath → hash', () => {
+      // D1: the path form is an exact mirror of the fragment route
+      // vocabulary — the converter is mechanical, and the round-trip pins
+      // that (the mechanism D3 relies on for both directions).
+      for (const hash of [ID_HASH, SYM_HASH]) {
+        expect(reportSubpathToLegacyHash(legacyHashToReportSubpath(hash))).toBe(hash);
+      }
+    });
+
+    it('should round-trip both routes: subpath → hash → subpath', () => {
+      for (const subpath of [ID_SUBPATH, SYM_SUBPATH]) {
+        expect(legacyHashToReportSubpath(reportSubpathToLegacyHash(subpath))).toBe(subpath);
+      }
+    });
+  });
+
+  describe('classifyReportSubpath (the T5 seam)', () => {
+    it('should classify both report-route shapes by their route segment', () => {
+      expect(classifyReportSubpath(ID_SUBPATH)).toBe('report-hgnc-id');
+      expect(classifyReportSubpath(SYM_SUBPATH)).toBe('report-symbol');
+    });
+
+    it('should classify a route-shaped id whose VALUE is invalid as a report route (validity is the app error state’s business)', () => {
+      // 'hgnc_id/HGNC:abc' parses against the URL pattern '/hgnc_id/:hgncId';
+      // the bad value lands the app in its error state (CGI 400) — the
+      // bridge mirrors ROUTES, not data. T5's noindex rides the state, not
+      // this classification.
+      expect(classifyReportSubpath('hgnc_id/HGNC:abc')).toBe('report-hgnc-id');
+    });
+
+    it("should classify the bare remainder as 'base' (the shell itself)", () => {
+      expect(classifyReportSubpath('')).toBe('base');
+    });
+
+    it("should classify everything else as 'unparseable'", () => {
+      // T5's garbage-subpath case rides this class: e.g.
+      // /data/gene-symbol-report/not-a-route must NOT seed a route.
+      expect(classifyReportSubpath('not-a-route')).toBe('unparseable');
+      expect(classifyReportSubpath('hgnc_id/HGNC:5/extra')).toBe('unparseable');
+      expect(classifyReportSubpath('hgnc_id/')).toBe('unparseable');
+      expect(classifyReportSubpath('foo/bar')).toBe('unparseable');
+      expect(classifyReportSubpath(undefined)).toBe('unparseable');
+    });
+  });
+
+  describe('reportBasePath (shell-base derivation)', () => {
+    it('should strip a trailing hgnc_id route pair down to the shell base', () => {
+      expect(reportBasePath(BASE + ID_SUBPATH)).toBe(BASE);
+    });
+
+    it('should strip a trailing symbol route pair down to the shell base', () => {
+      expect(reportBasePath(BASE + SYM_SUBPATH)).toBe(BASE);
+    });
+
+    it('should return null when the pathname carries no report-route suffix', () => {
+      // The bare shell, a garbage subpath, a deeper garbage path — none is
+      // a route pair; the caller's fallback rules apply (fragment loads use
+      // the pathname verbatim; path loads fall back to the subtree base).
+      expect(reportBasePath(BASE)).toBe(null);
+      expect(reportBasePath(BASE + 'not-a-route')).toBe(null);
+      expect(reportBasePath(BASE + 'foo/bar')).toBe(null);
+    });
+  });
+
+  describe('reportPathUrl (path-form byte builder)', () => {
+    it('should join base and subpath with exactly one slash, colon literal', () => {
+      expect(reportPathUrl(BASE, ID_SUBPATH)).toBe('/data/gene-symbol-report/hgnc_id/HGNC:5');
+      expect(reportPathUrl(BASE, SYM_SUBPATH)).toBe('/data/gene-symbol-report/symbol/A1BG');
+    });
+
+    it('should not double a trailing base slash (idempotent join)', () => {
+      expect(reportPathUrl(BASE, ID_SUBPATH)).not.toContain('//');
+    });
+
+    it('should build only a path (never a host — C7)', () => {
+      expect(reportPathUrl(BASE, ID_SUBPATH).startsWith('/')).toBe(true);
+    });
+  });
+
+  describe('pathBridgeDecision (the load decision)', () => {
+    it('direction (a) legacy fragment load: the fragment carries the route — nothing to seed', () => {
+      // UI-Router already routes from the fragment (shipped behaviour); the
+      // run block's transition hook re-flips the address bar from
+      // hashSubpath. The pathname is the shell base verbatim.
+      const d = pathBridgeDecision(BASE, BASE, ID_HASH);
+      expect(d.basePath).toBe(BASE);
+      expect(d.hashSubpath).toBe(ID_SUBPATH);
+      expect(d.pathSubpath).toBe(null);
+      expect(d.seedHash).toBe(null);
+      expect(d.subpathClass).toBe('base');
+    });
+
+    it('direction (b) clean path load, hgnc_id form: seeds the fragment route', () => {
+      const d = pathBridgeDecision(BASE, BASE + ID_SUBPATH, '');
+      expect(d.basePath).toBe(BASE);
+      expect(d.hashSubpath).toBe(null);
+      expect(d.pathSubpath).toBe(ID_SUBPATH);
+      expect(d.seedHash).toBe(ID_HASH);
+      expect(d.subpathClass).toBe('report-hgnc-id');
+    });
+
+    it('direction (b) clean path load, symbol form: seeds the symbol route (both routes mirror)', () => {
+      const d = pathBridgeDecision(BASE, BASE + SYM_SUBPATH, '');
+      expect(d.pathSubpath).toBe(SYM_SUBPATH);
+      expect(d.seedHash).toBe(SYM_HASH);
+      expect(d.subpathClass).toBe('report-symbol');
+    });
+
+    it('bare shell path load with no hash: nothing to seed — root boots as today', () => {
+      const d = pathBridgeDecision(BASE, BASE, '');
+      expect(d.seedHash).toBe(null);
+      expect(d.subpathClass).toBe('base');
+    });
+
+    it('garbage-subpath path load: no seeding, classified unparseable (T5’s seam)', () => {
+      const d = pathBridgeDecision(BASE, BASE + 'not-a-route', '');
+      expect(d.seedHash).toBe(null);
+      expect(d.pathSubpath).toBe(null);
+      expect(d.subpathClass).toBe('unparseable');
+    });
+
+    it('a fragment load wins over a path remainder when both are present (hand-crafted URL)', () => {
+      // e.g. /data/gene-symbol-report/hgnc_id/HGNC:5#!/symbol/A1BG — the
+      // fragment is what UI-Router routes from; the base derives by
+      // stripping the pathname's route suffix, so the re-flip targets the
+      // fragment's route, not a doubled path.
+      const d = pathBridgeDecision(BASE, BASE + ID_SUBPATH, SYM_HASH);
+      expect(d.basePath).toBe(BASE);
+      expect(d.hashSubpath).toBe(SYM_SUBPATH);
+      expect(d.seedHash).toBe(null);
+    });
+
+    it("a root fragment ('#!/') is not a report route: a path remainder still seeds", () => {
+      const d = pathBridgeDecision(BASE, BASE + ID_SUBPATH, '#!/');
+      expect(d.hashSubpath).toBe(null);
+      expect(d.seedHash).toBe(ID_HASH);
+    });
+
+    it('uses the fallback base for a path load under a non-route suffix', () => {
+      const d = pathBridgeDecision(BASE, BASE + 'not-a-route', '');
+      expect(d.basePath).toBe(BASE);
+    });
+  });
+});
