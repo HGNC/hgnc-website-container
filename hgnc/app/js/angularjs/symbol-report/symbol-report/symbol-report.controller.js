@@ -1,3 +1,5 @@
+import symbolReportTitle from './../title.policy';
+
 export default class SReportCtrl {
 
   constructor($window, $exceptionHandler, SymbolReport) {
@@ -65,9 +67,17 @@ export default class SReportCtrl {
       // if (!this.data) {
       //   throw "No results found!";
       // }
-      this.headTitle =
-        this.data.symbol +
-        " gene symbol report | HUGO Gene Nomenclature Committee";
+      // F6 D6 (Task 4): per-record <title>. The dead headTitle seam of
+      // record (never bound — prior project) is revived as the binding
+      // seam: the pure policy composes the pinned byte-form and this is
+      // where it binds to document.title. Null (no id — the null-guard
+      // family) leaves the shell's static title untouched. Error/
+      // notFound/root keep their static titles by construction (D6 pin):
+      // the 204 path early-returns above, never reaching this seam.
+      this.headTitle = symbolReportTitle(this.data);
+      if (this.headTitle) {
+        this._$window.document.title = this.headTitle;
+      }
       this.metaDescription =
         "HUGO Gene Nomenclature Committee (HGNC) approved gene symbol report for " +
         this.data.symbol +
