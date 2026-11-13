@@ -21,7 +21,8 @@ module.exports = function(config) {
       'app/js/angularjs/genegroup/report/report.component.spec.js',
       'app/js/angularjs/symbol-report/canonical.policy.spec.js',
       'app/js/angularjs/symbol-report/path-bridge.policy.spec.js',
-      'app/js/angularjs/symbol-report/title.policy.spec.js'
+      'app/js/angularjs/symbol-report/title.policy.spec.js',
+      'app/js/angularjs/symbol-report/noindex.policy.spec.js'
     ],
 
     // list of files to exclude
@@ -34,7 +35,8 @@ module.exports = function(config) {
       'app/js/angularjs/genegroup/report/report.component.spec.js': ['browserify'],
       'app/js/angularjs/symbol-report/canonical.policy.spec.js': ['browserify'],
       'app/js/angularjs/symbol-report/path-bridge.policy.spec.js': ['browserify'],
-      'app/js/angularjs/symbol-report/title.policy.spec.js': ['browserify']
+      'app/js/angularjs/symbol-report/title.policy.spec.js': ['browserify'],
+      'app/js/angularjs/symbol-report/noindex.policy.spec.js': ['browserify']
     },
 
     browserify: {

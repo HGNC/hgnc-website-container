@@ -93,6 +93,94 @@ angular.module('hgnc.symbolReport').run(srCanonicalRun);
 import srPathBridgeRun from './path-bridge.run';
 angular.module('hgnc.symbolReport').run(srPathBridgeRun);
 
+// F6 D4 (Task 5): unknown-ID noindex wiring. The decision lives in the
+// pure policy (noindex.policy.js); this run block is the glue the Task-5
+// Files list pins into index.js (house style would put it in a
+// noindex.run.js — the Files list is the source of truth for the split).
+// Same $transitions.onSuccess family as the canonical run block: ui-router
+// 1.0.x fires onSuccess on the initial transition too, so one hook covers
+// create-on-first-route-resolution and update/clear-on-every-subsequent-
+// transition. Independent DOM concern from the canonical hook (different
+// tags), so its registration order relative to the two blocks above is
+// immaterial.
+import symbolNoindexDecision from './noindex.policy';
+import pathBridgeDecision from './path-bridge.policy';
+
+// The app's mounted report path — a PATH, not a host (C7); mirrors the
+// constant path-bridge.run.js keeps for the same fallback-base role. Task
+// 1's Apache fallback serves the shell anywhere under it, which is what
+// makes the subtree root the right fallback base for the load decision.
+const REPORT_BASE_PATH = '/data/gene-symbol-report/';
+
+angular.module('hgnc.symbolReport').run(function srNoindexRun($transitions) {
+  'ngInject';
+
+  // Boot-time capture, ONCE: the loaded URL's subpath classification,
+  // CONSUMED from the T2 path-bridge policy (the unparseable-subpath
+  // classification was built there for this seam — never duplicated
+  // here). Re-evaluating the pure decision on the load-time inputs is
+  // deterministic and registration-order-safe: subpathClass is a function
+  // of the pathname remainder alone (a route-shaped suffix strips to the
+  // pair; everything else keys on the hash's mere presence), and the only
+  // synchronous boot-time mutation the path-bridge run block makes —
+  // direction (b)'s fragment seeding — happens exactly when the pathname
+  // already ends in a route pair, i.e. when the class is 'report-*'
+  // either way. The deferred re-flip cannot interleave with run blocks.
+  const bootSubpathClass = pathBridgeDecision(
+    REPORT_BASE_PATH,
+    window.location.pathname,
+    window.location.hash
+  ).subpathClass;
+
+  // Exactly-one-tag semantics by construction — canonical.service's
+  // replace-on-set / remove-on-clear discipline, applied to the robots
+  // meta: inject() first removes every FOREIGN robots tag (defensive
+  // against tags injected elsewhere; the shell ships none), keeps/reuses
+  // our own attached node, and sets the pinned content value; remove()
+  // clears every robots tag and forgets the handle, so absence is
+  // ensured, never merely left stale — the symmetric hard-negative half
+  // of D4 (a valid record must never keep a noindex left over from a
+  // previous notFound/error/garbage view).
+  let robotsMeta = null;
+  const allRobotsMetas = () => document.querySelectorAll('meta[name="robots"]');
+  const injectNoindex = () => {
+    allRobotsMetas().forEach((meta) => {
+      if (meta !== robotsMeta) {
+        meta.remove();
+      }
+    });
+    if (!robotsMeta || !robotsMeta.isConnected) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex');
+  };
+  const removeNoindex = () => {
+    allRobotsMetas().forEach((meta) => meta.remove());
+    robotsMeta = null;
+  };
+
+  // The `response` resolve exists on exactly the two report states, and
+  // @uirouter 1.0.7's UIInjector.get is single-argument (a missing
+  // resolvable falls through to the ng1 $injector, which throws "Unknown
+  // provider") — so the lookup is gated on the report state names, the
+  // same gate canonical.run.js of record uses. On every other state the
+  // response stays undefined and the policy's error/default branches
+  // decide.
+  $transitions.onSuccess({}, (trans) => {
+    const stateName = trans.$to().name;
+    const response = (stateName === 'iReport' || stateName === 'sReport')
+      ? trans.injector().get('response')
+      : undefined;
+    if (symbolNoindexDecision(stateName, response, bootSubpathClass)) {
+      injectNoindex();
+    } else {
+      removeNoindex();
+    }
+  });
+});
+
 angular.module('hgnc.symbolReport').run(function($transitions, $trace) {
   'ngInject';
   
