@@ -33,6 +33,80 @@ describe('symbolCanonicalHref', () => {
     });
   });
 
+  // F6 T5b (D5 amendment of 2026-11-13 — garbage-arrival clears; root
+  // self-canonical applies only at the mounted base): the root branch
+  // consults T2's classifyReportSubpath on the pathname's remainder under
+  // the mounted report base (consumed inside the policy — never
+  // re-implemented here, the noindex precedent). Only class 'base'
+  // (remainder '') self-canonicalizes; EVERY other root arrival returns
+  // null ⇒ the run block clears the tag: a garbage URL is not a record
+  // (R9) and its view is never an indexable contentless 200 (R8). The
+  // 'index.html' case below is the B2 narrowing of the T3-era root
+  // comment's explicit-file blessing — deliberate, ruled by the D5
+  // amendment, posture-consistent with T5's shipped noindex on the same
+  // 'unparseable' class.
+  describe("state 'root' garbage arrivals (F6 T5b, D5 amendment 2026-11-13)", () => {
+    it('should clear (null) a garbage subpath under the mounted base (the D5 near-miss itself)', () => {
+      // The ruled near-miss verbatim: the shell is served at the garbage
+      // subpath, no route seeds, otherwise('/') boots to root with the
+      // address bar still at the garbage pathname — the landed root branch
+      // then returns origin + pathname (the garbage URL self-canonical).
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/not-a-route'))
+        .toBe(null);
+    });
+
+    it('should clear (null) multi-segment garbage under the mounted base', () => {
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/a/b/c'))
+        .toBe(null);
+    });
+
+    it("should clear (null) the empty-param route boundary 'hgnc_id/' under the mounted base", () => {
+      // Two segments but an empty param — T2 classifies this
+      // 'unparseable' (parseReportSubpath rejects the empty param), so the
+      // boundary between garbage and route-shaped is consumed, not
+      // re-drawn here.
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/hgnc_id/'))
+        .toBe(null);
+    });
+
+    it('should clear (null) a route-shaped remainder at root (B3)', () => {
+      // Theoretically unreachable (route-shaped pathnames seed report
+      // states, never root), but degenerate arrivals must never
+      // canonicalize a record-shaped URL onto a root view.
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/hgnc_id/HGNC:5'))
+        .toBe(null);
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/symbol/A1BG'))
+        .toBe(null);
+    });
+
+    it("should clear (null) an 'index.html' arrival (B2 narrowing of the T3-era blessing)", () => {
+      // Remainder 'index.html' ⇒ 'unparseable': the D5 amendment's "only
+      // at the mounted base" plus posture-consistency with T5's shipped
+      // noindex on the identical class. This deliberately narrows the
+      // T3-era root comment's "including any explicit … index.html"
+      // blessing — ruled, not silently narrowed.
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/index.html'))
+        .toBe(null);
+    });
+
+    it('should clear (null) a pathname outside the mounted base', () => {
+      // The no-trailing-slash form is not under the mounted base (Apache
+      // DirectorySlash redirects it anyway); a wholly foreign pathname
+      // never was. Neither carries a root self-canonical.
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report'))
+        .toBe(null);
+      expect(symbolCanonicalHref('root', {}, null, origin, '/some/other/path'))
+        .toBe(null);
+    });
+
+    it('should re-affirm the base pathname self-canonical (byte-identical shipped form)', () => {
+      // The over-narrowing guard: the mounted base itself keeps the
+      // shipped origin + pathname self-canonical, byte-identical.
+      expect(symbolCanonicalHref('root', {}, null, origin, '/data/gene-symbol-report/'))
+        .toBe('http://localhost:8079/data/gene-symbol-report/');
+    });
+  });
+
   describe("states 'iReport' and 'sReport'", () => {
     // The canonical is built from the RESOLVED response (never from URL
     // params), so both entry forms of the same gene must produce

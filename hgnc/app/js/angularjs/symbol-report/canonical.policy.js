@@ -27,12 +27,57 @@
 // 'HGNC%3A…' and break that byte-match. No cohort gate remains: the R6
 // waiver of record (user decision 2026-10-08, "full rollout, no watch")
 // emits for every gene with a resolved truthy hgnc_id.
+
+import { classifyReportSubpath } from './path-bridge.policy';
+
+// The app's mounted report base, made explicit as a PATH constant (C7:
+// a path, never a host — the origin always stays the passed-in one).
+// Single source for both the report href builder below and the T5b
+// root branch's remainder derivation; byte-form identical to the
+// literal the report builder has used since T3.
+const REPORT_BASE_PATH = '/data/gene-symbol-report/';
+
 export default function symbolCanonicalHref(stateName, params, response, origin, pathname) {
   switch (stateName) {
-    case 'root':
-      // Fragment-free shell self-canonical; byte-matches the served URL
-      // including any explicit trailing slash / index.html the visitor used.
-      return origin + pathname;
+    case 'root': {
+      // F6 T5b (D5 amendment of 2026-11-13): garbage-arrival CLEARS; the
+      // root self-canonical applies ONLY at the mounted base. The
+      // remainder of the passed pathname under the mounted report base is
+      // classified by T2's classifyReportSubpath (CONSUMED here, never
+      // re-implemented — the noindex landing-admission precedent), and
+      // only class 'base' (remainder '') keeps the shipped origin +
+      // pathname self-canonical, byte-identical form. Every other class
+      // returns null ⇒ the caller clears the tag: a garbage URL is not a
+      // record (R9) and must never be self-canonicalized alongside T5's
+      // noindex (R8 — the contradictory pair the amendment rejects).
+      //   - 'unparseable' covers garbage subpaths, multi-segment garbage,
+      //     and the 'hgnc_id/' empty-param boundary, PLUS the B2
+      //     narrowing: explicit 'index.html' arrivals now clear too —
+      //     the T3-era root comment once blessed "any explicit …
+      //     index.html", but "only at the mounted base" (the amendment's
+      //     own words) and posture-consistency with T5's shipped noindex
+      //     on the same 'unparseable' class narrow that blessing here,
+      //     deliberately and on the record.
+      //   - 'report-hgnc-id' / 'report-symbol' (B3): route-shaped
+      //     remainders at root (theoretically unreachable — they seed
+      //     report states) never canonicalize a record-shaped URL onto a
+      //     root view.
+      //   - a pathname not under the mounted base (e.g. the no-trailing-
+      //     slash form Apache DirectorySlash redirects anyway) yields a
+      //     null remainder, which classifyReportSubpath itself classifies
+      //     'unparseable' (non-string input) — consumed, not approximated.
+      // Why NOT the full pathBridgeDecision: its basePath derivation
+      // takes the pathname verbatim whenever a hash is present, so a
+      // fragment-carrying garbage pathname would derive remainder '' ⇒
+      // class 'base' and re-enter the near-miss one level deeper.
+      // Classification of the remainder under the MOUNTED base is
+      // hash-independent and keys on exactly the pathname the ruling
+      // names.
+      const mountedRemainder = typeof pathname === 'string' && pathname.indexOf(REPORT_BASE_PATH) === 0
+        ? pathname.slice(REPORT_BASE_PATH.length)
+        : null;
+      return classifyReportSubpath(mountedRemainder) === 'base' ? origin + pathname : null;
+    }
     case 'iReport':
     case 'sReport': {
       // Null-guard family: a report state without its own route param is a
@@ -59,7 +104,7 @@ export default function symbolCanonicalHref(stateName, params, response, origin,
       // deliberately unused here — arrival-form-independent by
       // construction, so the ID-form and symbol-form entries dedupe
       // byte-identically whichever way the visitor landed.
-      return origin + '/data/gene-symbol-report/hgnc_id/' + id;
+      return origin + REPORT_BASE_PATH + 'hgnc_id/' + id;
     }
     default:
       // 'error' and any unknown state: emitting would canonicalize an error
