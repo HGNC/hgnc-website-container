@@ -5,8 +5,19 @@
 //
 // Deliberately free of Angular and of the DOM so the mapping is unit-testable
 // without a boot; the $transitions glue lives in canonical.run.js. URLs are
-// built ONLY from the origin/pathname passed in (C7): never location.href,
-// never a hard-coded host.
+// built ONLY from the origin passed in (plus, for the root self-canonical,
+// the pathname) — C7: never location.href, never a hard-coded host.
+//
+// F6 (spec f6-gene-report-url-migration.md, D5, Task 3): the report href
+// flipped from the legacy fragment form (origin + pathname +
+// '#!/hgnc_id/' + id) to the pinned PATH form (D1 shape) — origin + the
+// app's mounted report path + the resolved uppercase id. The flip is
+// deliberately NOT pathname-derived: the Task-2 path-bridge leaves a
+// path-form load's pathname at the record URL while a fragment load still
+// sits on the shell base at transition time, so only origin + a path
+// constant is byte-stable across every arrival form (ID path, symbol
+// path, legacy fragment). The path constant is a PATH, not a host — C7's
+// host half is untouched.
 //
 // The gene's authoritative id is taken from the RESOLVED response
 // (response.data.hgnc_id), never from URL params, so the ID-form and
@@ -44,7 +55,11 @@ export default function symbolCanonicalHref(stateName, params, response, origin,
         return null;
       }
       const id = String(response.data.hgnc_id).toUpperCase();
-      return origin + pathname + '#!/hgnc_id/' + id;
+      // F6 D5: the pinned path form (see file header). Pathname is
+      // deliberately unused here — arrival-form-independent by
+      // construction, so the ID-form and symbol-form entries dedupe
+      // byte-identically whichever way the visitor landed.
+      return origin + '/data/gene-symbol-report/hgnc_id/' + id;
     }
     default:
       // 'error' and any unknown state: emitting would canonicalize an error

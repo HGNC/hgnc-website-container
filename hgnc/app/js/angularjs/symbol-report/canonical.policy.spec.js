@@ -4,6 +4,17 @@
 // $transitions glue lives in canonical.run.js and is covered by the R5c
 // integration tier). URLs must be built ONLY from the origin/pathname
 // passed in (C7: no hard-coded hosts, no location.href).
+//
+// F6 Task 3 (spec f6-gene-report-url-migration.md, D5) — pre-sanctioned
+// byte-form supersession: every expected report href flipped from the
+// legacy fragment form (…/data/gene-symbol-report/#!/hgnc_id/HGNC:n) to
+// the pinned path form (…/data/gene-symbol-report/hgnc_id/HGNC:n); the
+// loaded/entry forms stay whatever the caller passes. Assertion structure
+// and intent are verbatim (exactly-one, byte-exactness, ID-form-wins,
+// dedupe, clear-on-error); only the byte form changed, plus this file's
+// new D5 dedupe case. The path constant in the report href is the app's
+// mounted report path — a path, not a host; C7 (no location.href, no
+// hard-coded HOST) is preserved, and the origin stays the passed-in one.
 import symbolCanonicalHref from './canonical.policy';
 
 describe('symbolCanonicalHref', () => {
@@ -34,17 +45,32 @@ describe('symbolCanonicalHref', () => {
 
     it("'iReport' should return the ID-form canonical for a resolved gene", () => {
       expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:11998' }, tp53Response, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:11998');
     });
 
     it("'sReport' should return the byte-identical ID-form canonical for the same resolved id", () => {
       expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, tp53Response, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:11998');
+    });
+
+    it('should dedupe the symbol-form entry onto the byte-identical ID path canonical (D5 path form)', () => {
+      // F6 Task 3 (D5): on the pinned path form the dedupe-by-construction
+      // IS the R3 contract carried over — the href is built from the
+      // RESOLVED id plus the app's mounted report path, never from the
+      // entry URL, so the symbol-form entry of a gene must equal the
+      // ID-form entry's href byte-for-byte. The two COMPUTED hrefs are
+      // compared (not just against literals), pinning the same byte-identity
+      // the f6 harness's case D pins against the live stack.
+      const resolved = { data: { hgnc_id: 'HGNC:5' } };
+      const idFormHref = symbolCanonicalHref('iReport', { hgncId: 'HGNC:5' }, resolved, origin, pathname);
+      const symbolFormHref = symbolCanonicalHref('sReport', { symbol: 'A1BG' }, resolved, origin, pathname);
+      expect(symbolFormHref).toBe(idFormHref);
+      expect(symbolFormHref).toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:5');
     });
 
     it('should keep the id byte-form un-encoded (literal colon, never encodeURIComponent)', () => {
       const href = symbolCanonicalHref('iReport', { hgncId: 'HGNC:11998' }, tp53Response, origin, pathname);
-      expect(href).toContain('#!/hgnc_id/HGNC:11998');
+      expect(href).toContain('/data/gene-symbol-report/hgnc_id/HGNC:11998');
       expect(href).not.toContain('%3A');
     });
 
@@ -57,14 +83,14 @@ describe('symbolCanonicalHref', () => {
       // leak raw into the href.
       const lowercaseResponse = { data: { hgnc_id: 'hgnc:11998' } };
       expect(symbolCanonicalHref('iReport', { hgncId: 'hgnc:11998' }, lowercaseResponse, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:11998');
       expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, lowercaseResponse, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:11998');
     });
 
     it('should build only from the passed origin/pathname (no hard-coded host)', () => {
       expect(symbolCanonicalHref('sReport', { symbol: 'TP53' }, tp53Response, 'https://www.genenames.org', '/data/gene-symbol-report/'))
-        .toBe('https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:11998');
+        .toBe('https://www.genenames.org/data/gene-symbol-report/hgnc_id/HGNC:11998');
     });
 
     it('should return the ID-form canonical for a formerly-suppressed gene (R6 waiver: full rollout)', () => {
@@ -74,9 +100,9 @@ describe('symbolCanonicalHref', () => {
       // suppression probe is now an emission probe on BOTH entry forms.
       const resolved = { data: { hgnc_id: 'HGNC:5' } };
       expect(symbolCanonicalHref('iReport', { hgncId: 'HGNC:5' }, resolved, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:5');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:5');
       expect(symbolCanonicalHref('sReport', { symbol: 'A1BG' }, resolved, origin, pathname))
-        .toBe('http://localhost:8079/data/gene-symbol-report/#!/hgnc_id/HGNC:5');
+        .toBe('http://localhost:8079/data/gene-symbol-report/hgnc_id/HGNC:5');
     });
 
     it('should return null when response.data is truthy but lacks hgnc_id (the UNDEFINED guard)', () => {
@@ -85,7 +111,7 @@ describe('symbolCanonicalHref', () => {
       // ABSENT member to the truthy string 'UNDEFINED', which a !id check
       // on the coerced value can never catch — the raw member must be
       // guarded BEFORE the coercion. Naive gate removal would emit
-      // …#!/hgnc_id/UNDEFINED here; this pin is the binding test against
+      // …/hgnc_id/UNDEFINED here; this pin is the binding test against
       // it. DEGENERATE-RED today (F0 P2-2 pin precedent): against the
       // still-gated policy this case passes only because the cohort miss
       // returns null — its red arrives with the naive removal, not before.
