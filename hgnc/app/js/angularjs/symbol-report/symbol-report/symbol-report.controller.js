@@ -62,6 +62,19 @@ export default class SReportCtrl {
       
       if (this.response.status === 204) {
         this.notFound = true;
+        // F6 gate round-1 finding P2-A (D6 unchanged-titles half): this
+        // branch early-returns above the T4 title seam below, so an
+        // in-app transition from a valid record left the notFound view
+        // carrying whatever title the transition produced — the previous
+        // record's per-record <title> (probe 2026-11-16) or a transient
+        // root pass's plural static. Reset explicitly to the shell's
+        // static title (byte-identical to the fresh-boot notFound form,
+        // D6). this.headTitle is the constructor's static literal at
+        // this point — probe-verified 2026-11-16: the sReport component
+        // is re-instantiated on the in-app iReport→iReport transition
+        // (the pre-transition h1 node is detached), so no constant
+        // hoist is needed or allowed.
+        this._$window.document.title = this.headTitle;
         return;
       }
       // if (!this.data) {
@@ -74,6 +87,12 @@ export default class SReportCtrl {
       // family) leaves the shell's static title untouched. Error/
       // notFound/root keep their static titles by construction (D6 pin):
       // the 204 path early-returns above, never reaching this seam.
+      // [annotated 2026-11-16, F6 gate round-1 P2-A remediation,
+      // record-only — the seam claim stays true: the 204 path still
+      // early-returns above and never reaches this seam; that branch now
+      // resets document.title to headTitle explicitly just before its
+      // return (D6 unchanged-titles half), original wording above
+      // verbatim]
       this.headTitle = symbolReportTitle(this.data);
       if (this.headTitle) {
         this._$window.document.title = this.headTitle;
