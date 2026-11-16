@@ -230,5 +230,27 @@ describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
       const d = pathBridgeDecision(BASE, BASE + 'not-a-route', '');
       expect(d.basePath).toBe(BASE);
     });
+
+    it("hash-coupled degenerate: a garbage pathname with a non-report fragment self-derives its base — class 'base'", () => {
+      // GREEN-ON-ARRIVAL pin, labeled per the F1/F3 no-artificial-RED
+      // precedent (the shipped behaviour is asserted as intended, not
+      // fixed). F6 gate round 1 (2026-11-16), P2-B/CR-P3: this IS the
+      // intended bridge semantics — a fragment load carries the shell
+      // path verbatim (basePath = the pathname whenever a hash is
+      // present), so the garbage pathname self-derives its base ⇒
+      // remainder '' ⇒ class 'base'. The gate round-1 seam split lives
+      // OUTSIDE this decision: the noindex boot capture (index.js) and
+      // the canonical root branch (canonical.policy.js) consume
+      // classifyReportSubpath on the mounted-base remainder directly,
+      // hash-independent. CR-P3 (the garbage-prefixed address bar on
+      // hash-present non-base arrivals) is the recorded residual of
+      // exactly this behaviour: fixing it means a basePath-derivation
+      // change INSIDE this policy (wider blast radius — every fragment
+      // load's re-flip target, the hashchange mid-transition
+      // base-restore, seeding), re-disclosed in the F6 runbook, ruled
+      // out this round.
+      const d = pathBridgeDecision(BASE, BASE + 'not-a-route', '#!/foo');
+      expect(d.subpathClass).toBe('base');
+    });
   });
 });

@@ -104,7 +104,7 @@ angular.module('hgnc.symbolReport').run(srPathBridgeRun);
 // tags), so its registration order relative to the two blocks above is
 // immaterial.
 import symbolNoindexDecision from './noindex.policy';
-import pathBridgeDecision from './path-bridge.policy';
+import { classifyReportSubpath } from './path-bridge.policy';
 
 // The app's mounted report path — a PATH, not a host (C7); mirrors the
 // constant path-bridge.run.js keeps for the same fallback-base role. Task
@@ -116,21 +116,37 @@ angular.module('hgnc.symbolReport').run(function srNoindexRun($transitions) {
   'ngInject';
 
   // Boot-time capture, ONCE: the loaded URL's subpath classification,
-  // CONSUMED from the T2 path-bridge policy (the unparseable-subpath
-  // classification was built there for this seam — never duplicated
-  // here). Re-evaluating the pure decision on the load-time inputs is
-  // deterministic and registration-order-safe: subpathClass is a function
-  // of the pathname remainder alone (a route-shaped suffix strips to the
-  // pair; everything else keys on the hash's mere presence), and the only
-  // synchronous boot-time mutation the path-bridge run block makes —
-  // direction (b)'s fragment seeding — happens exactly when the pathname
-  // already ends in a route pair, i.e. when the class is 'report-*'
-  // either way. The deferred re-flip cannot interleave with run blocks.
-  const bootSubpathClass = pathBridgeDecision(
-    REPORT_BASE_PATH,
-    window.location.pathname,
-    window.location.hash
-  ).subpathClass;
+  // CONSUMED from the T2 path-bridge policy (classifyReportSubpath —
+  // the unparseable-subpath classification was built there for this
+  // seam, never duplicated here). [2026-11-16, F6 gate round-1
+  // remediation P2-B] The capture is hash-independent by design: it
+  // reads window.location.pathname ONLY — the remainder of the
+  // pathname under the module's mounted REPORT_BASE_PATH, then
+  // classifyReportSubpath — the same derivation shape as T5b's
+  // canonical root branch (canonical.policy.js). The FULL
+  // pathBridgeDecision is the wrong seam here: its basePath derivation
+  // takes the pathname verbatim whenever a hash is present, so a
+  // hash-carrying garbage arrival (/data/gene-symbol-report/
+  // not-a-route#!/foo) self-derives its base ⇒ remainder '' ⇒ class
+  // 'base' ⇒ no noindex — the D4-forbidden indexable contentless 200
+  // the gate round-1 probe caught. The degenerate itself is intended
+  // BRIDGE semantics (fragment loads carry the shell path verbatim —
+  // pinned in path-bridge.policy.spec.js; CR-P3's garbage-prefixed
+  // address bar is the residual re-disclosed in the F6 runbook).
+  // Disclosed defensive delta: a pathname NOT under the mounted base
+  // yields remainder null, which classifyReportSubpath itself
+  // classifies 'unparseable' (non-string input — consumed, not
+  // approximated) ⇒ noindex-eligible; conservative on an unknown, and
+  // the shell serves only under the report subtree (T1 fallback scope),
+  // so that class cannot boot in practice. Pure function of the
+  // load-time pathname alone: deterministic and registration-order-
+  // safe — the path bridge's boot-time mutation is the fragment
+  // seeding (a hash write only), and the deferred re-flip cannot
+  // interleave with run blocks.
+  const bootRemainder = window.location.pathname.indexOf(REPORT_BASE_PATH) === 0
+    ? window.location.pathname.slice(REPORT_BASE_PATH.length)
+    : null;
+  const bootSubpathClass = classifyReportSubpath(bootRemainder);
 
   // Exactly-one-tag semantics by construction — canonical.service's
   // replace-on-set / remove-on-clear discipline, applied to the robots
