@@ -19,6 +19,7 @@ import pathBridgeDecision, {
   classifyReportSubpath,
   reportBasePath,
   reportPathUrl,
+  pathHrefToReportHybrid,
 } from './path-bridge.policy';
 
 describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
@@ -251,6 +252,143 @@ describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
       // out this round.
       const d = pathBridgeDecision(BASE, BASE + 'not-a-route', '#!/foo');
       expect(d.subpathClass).toBe('base');
+    });
+  });
+
+  // F6 live-race remediation (Task 2, spec f6-live-race-remediation.md as
+  // corrected 2026-11-19 — see its dated Corrections section; site-maps
+  // repo; ledger row 938; runbook §8): the R1 parse-seam guard's pure
+  // seam. pathHrefToReportHybrid(href, baseHref) answers, purely from the
+  // bytes passed in, the two questions the armed guard asks at every
+  // $$parse call: is this a report-route path-form href (hashless,
+  // route-shaped suffix under the subtree base — the degenerate's only
+  // hashless entry shape, runbook §8.2 beat 2), or — per Corrections
+  // 2026-11-19 #2, the no-route-fragment carve-out — one whose pathname
+  // is route-shaped while its fragment carries no report route
+  // ('…/hgnc_id/HGNC:5#!/': leg d's write-class shape); and if so, what
+  // is the equivalent hybrid (baseHref + '#!/' + subpath — baseHref = the
+  // app base captured once at run-block time, which IS Angular's appBase
+  // by construction, angular.js:15354) the parse must be redirected to
+  // BEFORE the original parse runs? Everything else answers null:
+  // fragment-bearing hrefs whose fragment CARRIES a report route (boot
+  // seed, in-app nav — untouched, by pin), non-route-shaped pathnames
+  // (the bare shell base, garbage subpaths, deeper paths — fragment or
+  // no fragment), the non-string family (either argument), and a
+  // baseHref that is not a hashless non-empty string.
+  describe('pathHrefToReportHybrid (path-form href → parse hybrid; the R1 guard seam)', () => {
+    const ORIGIN = 'http://localhost:8079';
+
+    it('should map the ID path-form href to the hybrid under the (a)-regime app base (legacy-link boot)', () => {
+      // The redirect target the armed guard substitutes at the parse seam,
+      // built on the app base captured at run-block time. A legacy
+      // '#!'-fragment boot (direction (a)) carries appBase = the shell
+      // subtree base (angular.js:15354: appBase = stripHash(initialUrl)),
+      // so the parseable hybrid is the subtree base + fragment.
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, `${ORIGIN}${BASE}`))
+        .toBe(`${ORIGIN}${BASE}#!/${ID_SUBPATH}`);
+    });
+
+    it('should map the ID path-form href to the hybrid under the (b)-regime app base (path-URL boot — the case-L load)', () => {
+      // Implementation-proven 2026-11-19 (spec Corrections 2026-11-19): a
+      // clean path-URL load boots with appBase = the loaded RECORD path,
+      // so the parseable hybrid is the record path + fragment (the
+      // CR-P3 byte-family). The subtree-base hybrid does NOT parse under
+      // this regime — $$parse matches neither appBase nor appBaseNoFile
+      // (angular.js:14703/15354/15357) and takes the appBase-mutation
+      // branch at :14726–14728 — the live repro of the corrected-spec
+      // finding (bar '…#!/hgnc_id/HGNC:5#!/').
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, `${ORIGIN}${BASE}${ID_SUBPATH}`))
+        .toBe(`${ORIGIN}${BASE}${ID_SUBPATH}#!/${ID_SUBPATH}`);
+    });
+
+    it('should map the symbol path form identically (both routes mirror)', () => {
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${SYM_SUBPATH}`, `${ORIGIN}${BASE}`))
+        .toBe(`${ORIGIN}${BASE}#!/${SYM_SUBPATH}`);
+    });
+
+    it('should keep a path-only href origin-free in its hybrid (C7 family: only bytes from the href)', () => {
+      expect(pathHrefToReportHybrid(`${BASE}${ID_SUBPATH}`, `${BASE}`))
+        .toBe(`${BASE}#!/${ID_SUBPATH}`);
+    });
+
+    it('should keep the id byte-form un-encoded (literal colon, never %3A)', () => {
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, `${ORIGIN}${BASE}`)).toContain('HGNC:5');
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, `${ORIGIN}${BASE}`)).not.toContain('%3A');
+    });
+
+    it('should return null for a baseHref that is not a hashless non-empty string (defensive: the boot-captured app base is passed verbatim)', () => {
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, undefined)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, '')).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, null)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}`, `${ORIGIN}${BASE}#!/`)).toBe(null);
+    });
+
+    it('should return null for fragment-bearing hrefs whose fragment CARRIES a report route (the untouched family)', () => {
+      // The boot seed's garbage-prefixed hybrid and in-app fragment nav
+      // (case I) — the fragment itself routes the app; the guard leaves
+      // the parse to the shipped machinery, armed or not.
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}#!/${ID_SUBPATH}`, `${ORIGIN}${BASE}${ID_SUBPATH}`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}#!/${ID_SUBPATH}`, `${ORIGIN}${BASE}`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}#!/symbol/A1BG`, `${ORIGIN}${BASE}${ID_SUBPATH}`)).toBe(null);
+    });
+
+    it('should redirect no-route fragments on a route-shaped pathname to the hybrid (the Corrections #2 carve-out)', () => {
+      // Case-L leg d's write-class shape: location.hash = '#!/' on the
+      // settled record page parses '…/hgnc_id/HGNC:5#!/', whose '#!/'
+      // remainder maps to the ROOT route (absUrl === newUrl there, so
+      // the onUrlChange early-return does not rescue) — the model must
+      // be redirected to the record hybrid instead. The plain-hash '#foo'
+      // twin is the same class (fragment carries no report route).
+      // (Spec f6-live-race-remediation.md, Corrections 2026-11-19 #2.)
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}#!/`, `${ORIGIN}${BASE}${ID_SUBPATH}`))
+        .toBe(`${ORIGIN}${BASE}${ID_SUBPATH}#!/${ID_SUBPATH}`);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}#foo`, `${ORIGIN}${BASE}${ID_SUBPATH}`))
+        .toBe(`${ORIGIN}${BASE}${ID_SUBPATH}#!/${ID_SUBPATH}`);
+      // The (a)-regime base mirrors (legacy-link boot: appBase = the
+      // subtree base).
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}#!/`, `${ORIGIN}${BASE}`))
+        .toBe(`${ORIGIN}${BASE}#!/${ID_SUBPATH}`);
+    });
+
+    it('should return null for no-route fragments on NON-route-shaped pathnames (the carve-out does not apply)', () => {
+      // The bare shell base and garbage subpaths are not the degenerate's
+      // entry shape; their parses keep the shipped behaviour.
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}#!/`, `${ORIGIN}${BASE}`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}#foo`, `${ORIGIN}${BASE}`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}not-a-route#!/`, `${ORIGIN}${BASE}`)).toBe(null);
+    });
+
+    it('should return null when the pathname carries no report-route suffix (not route-shaped)', () => {
+      // The bare shell base (class 'base') and garbage subpaths
+      // (class 'unparseable') are not report-route path forms: the guard
+      // must leave their parses to the shipped machinery.
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}not-a-route`)).toBe(null);
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}foo/bar`)).toBe(null);
+    });
+
+    it('should return null for a three-segment path (route-shaped means exactly the route pair)', () => {
+      expect(pathHrefToReportHybrid(`${ORIGIN}${BASE}${ID_SUBPATH}/extra`)).toBe(null);
+    });
+
+    it('should return null for the empty/non-string family', () => {
+      expect(pathHrefToReportHybrid('')).toBe(null);
+      expect(pathHrefToReportHybrid(undefined)).toBe(null);
+      expect(pathHrefToReportHybrid(null)).toBe(null);
+    });
+
+    it('should round-trip with the existing exports: hybrid fragment → subpath → path form', () => {
+      // The guard's redirect target must be the mirror's own vocabulary:
+      // the hybrid's fragment parses back to the same subpath, and the
+      // subpath re-builds the original path form byte-exactly — under
+      // BOTH boot regimes' bases.
+      for (const subpath of [ID_SUBPATH, SYM_SUBPATH]) {
+        for (const base of [`${ORIGIN}${BASE}`, `${ORIGIN}${BASE}${subpath}`]) {
+          const hybrid = pathHrefToReportHybrid(`${ORIGIN}${BASE}${subpath}`, base);
+          expect(legacyHashToReportSubpath(hybrid.slice(hybrid.indexOf('#')))).toBe(subpath);
+        }
+        expect(reportPathUrl(reportBasePath(`${BASE}${subpath}`), subpath)).toBe(`${BASE}${subpath}`);
+      }
     });
   });
 });

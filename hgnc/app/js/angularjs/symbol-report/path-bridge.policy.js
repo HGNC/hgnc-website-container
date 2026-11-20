@@ -108,6 +108,95 @@ export function reportPathUrl(basePath, subpath) {
   return basePath.replace(/\/+$/, '') + '/' + subpath;
 }
 
+// Path-form href → the equivalent hybrid the parse seam can digest — the
+// R1 guard seam (F6 live-race remediation, Task 2; spec
+// f6-live-race-remediation.md as corrected 2026-11-19 — see its dated
+// Corrections section; ledger row 938, runbook §8.2 beat 2). AngularJS's
+// LocationHashbangUrl.$$parse (vendored angular.js:14692–14733) only
+// digests URLs prefixed by the app's closure bases — appBase =
+// stripHash(initialUrl) and appBaseNoFile = stripFile(appBase)
+// (angular.js:15354/15357) — and maps any other hashless remainder to
+// withoutHashUrl = '' (:14720–14726; when not even the prefixes match,
+// the :14726–14728 branch also mutates appBase to the parsed URL). That
+// '' is the degenerate (the model loses its route; $$compose recomposes
+// absUrl() as the bare appBase) — and the hashless path form is the only
+// shape that enters it. The boot regime decides the bases: a legacy
+// '#!'-fragment load (direction (a)) boots with appBase = the shell
+// subtree base; a clean path-URL load (direction (b), case L's load)
+// boots with appBase = the loaded RECORD path — so no single
+// statically-derived hybrid parses under both regimes (implementation-
+// proven 2026-11-19; spec Corrections 2026-11-19). This function answers
+// purely from the bytes passed in, for the armed guard at every $$parse
+// call: (a) is the href in the guard's scope — a route-shaped pathname
+// under the subtree base, either hashless (the path-form href — the
+// degenerate's only hashless entry shape) or carrying a fragment WITHOUT
+// a report route (the no-route-fragment carve-out, spec Corrections
+// 2026-11-19 #2: e.g. '…/hgnc_id/HGNC:5#!/' or '…/hgnc_id/HGNC:5#foo',
+// whose original parse loses the record route — '#!/' parses to the ROOT
+// route and $locationChangeSuccess renders root), and (b) if so, the
+// equivalent hybrid (baseHref + '#!/' + subpath, baseHref = the app base
+// captured once at run-block time, which IS Angular's appBase by
+// construction) the parse must be redirected to BEFORE the original parse
+// runs, so the model lands route-shaped and the poison cannot form.
+// Everything else is null:
+//   fragment-bearing hrefs whose fragment CARRIES a report route (boot
+//     seed, in-app nav — every such parse passes through untouched, by
+//     pin);
+//   non-route-shaped pathnames (the bare shell base, garbage subpaths,
+//     deeper/three-segment paths — not the degenerate's entry shape),
+//     fragment or no fragment;
+//   the empty/non-string family (either argument);
+//   a baseHref that is not a hashless non-empty string (defensive — the
+//     run block passes the boot-captured app base verbatim).
+// A query on the href, if present, rides into the fragment's subpath
+// unchanged (the route vocabulary's byte-form — see parseReportSubpath).
+export function pathHrefToReportHybrid(href, baseHref) {
+  if (typeof href !== 'string' || href === '') {
+    return null;
+  }
+  // Split off the fragment (after the first '#') and the query (after the
+  // first '?' of the pre-fragment part), then strip the origin when
+  // present: everything up to the first '/' after '://'. A scheme-carrying
+  // href with no path at all is not path-shaped.
+  const hashIndex = href.indexOf('#');
+  const fragment = hashIndex === -1 ? '' : href.slice(hashIndex + 1);
+  const pathAndQuery = hashIndex === -1 ? href : href.slice(0, hashIndex);
+  let pathStart = 0;
+  const schemeIndex = pathAndQuery.indexOf('://');
+  if (schemeIndex !== -1) {
+    pathStart = pathAndQuery.indexOf('/', schemeIndex + 3);
+    if (pathStart === -1) {
+      return null;
+    }
+  }
+  // Split off a query so route-shape is judged on the path alone; the
+  // query rides into the hybrid's subpath unchanged.
+  const queryIndex = pathAndQuery.indexOf('?');
+  const pathname = queryIndex === -1 ? pathAndQuery : pathAndQuery.slice(0, queryIndex);
+  const query = queryIndex === -1 ? '' : pathAndQuery.slice(queryIndex);
+  // Route-shaped suffix under the subtree base, derived exactly as the
+  // boot decision derives it (reportBasePath strips the trailing route
+  // pair; null = not route-shaped).
+  const basePath = reportBasePath(pathname);
+  if (basePath === null) {
+    return null;
+  }
+  const subpath = pathname.slice(basePath.length);
+  // The no-route-fragment carve-out's complement: a fragment that CARRIES
+  // a report route is the pin's untouched family (boot seed, in-app nav).
+  if (fragment !== '' && legacyHashToReportSubpath('#' + fragment) !== null) {
+    return null;
+  }
+  if (typeof baseHref !== 'string' || baseHref === '' || baseHref.indexOf('#') !== -1) {
+    return null;
+  }
+  const legacyHash = reportSubpathToLegacyHash(subpath);
+  if (legacyHash === null) {
+    return null;
+  }
+  return baseHref + legacyHash + query;
+}
+
 // The load decision the run block executes once at boot,
 // pathBridgeDecision(fallbackBasePath, pathname, hash). Returns:
 //   basePath     — the shell base for all URL building (derived: a

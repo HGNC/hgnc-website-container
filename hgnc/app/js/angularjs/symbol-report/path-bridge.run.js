@@ -71,6 +71,59 @@
 // D3 pins load + hashchange handling only. The path-urls.mjs harness does
 // not exercise history traversal.
 //
+// > **Post-settle re-entry hardening — R1 parse-seam guard + R2 traversal
+// > re-seed (record-only addendum, 2026-11-19; spec
+// > f6-live-race-remediation.md, site-maps repo; ledger row 938 — the F6
+// > live-deploy incident; every paragraph above is verbatim-untouched,
+// > including the residual disclosure this addendum supersedes for the
+// > popstate half).** The shipped re-flip is a raw window.history
+// > replaceState: it bypasses AngularJS's $browser URL cache, so
+// > lastBrowserUrl (vendored angular.js:6628–6630) keeps holding the
+// > pre-flip fragment form while location.href holds the path form — a
+// > standing cache/URL delta that ANY later hashchange/popstate observes
+// > (fireStateOrUrlChange, :6760–6777, driven by the window listeners at
+// > :6800–6812) and pushes into $location.$$parse. In non-html5 mode a
+// > hashless path-form remainder parses to withoutHashUrl = ''
+// > (:14720–14726) — the model loses its route, $$compose recomposes
+// > absUrl() as the bare appBase (:14854–14859, :14770–14775), and the
+// > digest's write plus the router's otherwise('/') land the app at the
+// > '#!/' bare-base degenerate — the live incident (probe-reproduced in
+// > the dev harness at :8079, runbook §8; deterministic ≤18ms
+// > post-trigger). The onUrlChange callback runs $$parse BEFORE
+// > broadcasting $locationChangeStart and its `absUrl() !== newUrl`
+// > early-return (:15458–15466) bypasses the defaultPrevented restore, so
+// > a $locationChangeStart veto is structurally too late; flipping
+// > through $browser.url() would take the sameBase location.replace
+// > branch (:6680–6705) — a full-document reload. The one seam that
+// > closes it is the parse itself:
+// >
+// >   R1 — armed parse-seam guard: wrap the $location instance's $$parse
+// >   ONCE (run-block time; marker property makes double-wrap structurally
+// >   impossible), arming with firstFlipLanded (set synchronously with the
+// >   flip's replaceState — no arming gap). Armed, any $$parse(url) whose
+// >   url is a report-route path-form href — hashless, route-shaped under
+// >   the subtree base, determined purely via pathHrefToReportHybrid() —
+// >   is redirected to the equivalent hybrid BEFORE the original parse
+// >   runs, so the model lands route-shaped and the '' poison cannot
+// >   form. Guards ONLY report-route path-form URLs; every
+// >   fragment-bearing parse (boot seed, in-app nav, hashchange restore)
+// >   passes through untouched. DISCLOSED: this relies on one $$-private
+// >   method of the EOL-frozen, vendored AngularJS 1.8.3 (ADR 0003 pin —
+// >   no upgrade path exists); the guard is version-locked to the vendored
+// >   source and cites it.
+// >
+// >   R2 — traversal re-seed (closes TE-P3-4's popstate gap, the residual
+// >   disclosed above): a popstate listener beside the existing
+// >   hashchange listener; post-firstFlipLanded, when the document URL is
+// >   a report-route path-form whose route differs from the app's rendered
+// >   route, re-seed the fragment exactly as boot direction (b) does —
+// >   the seeded hashchange assimilates a fragment URL (clean parse),
+// >   UI-Router routes, and the existing re-flip lands the bar back at
+// >   the byte-exact path form. No new machinery class: the shipped
+// >   boot-seed + re-flip pair, reused. Ordering: Angular's own handlers
+// >   (registered at $location instantiation) run first — R1 makes their
+// >   beat harmless — then R2 routes.
+//
 // C7 note: no host is ever hard-coded — replaceState targets are paths
 // resolved against the current origin by construction, and the REPORT_BASE_PATH
 // constant below is the app's mounted path (a path, not a host; identical
@@ -78,6 +131,9 @@
 import pathBridgeDecision, {
   legacyHashToReportSubpath,
   reportPathUrl,
+  reportBasePath,
+  reportSubpathToLegacyHash,
+  pathHrefToReportHybrid,
 } from './path-bridge.policy';
 
 const REPORT_BASE_PATH = '/data/gene-symbol-report/';
@@ -88,7 +144,7 @@ const REPORT_BASE_PATH = '/data/gene-symbol-report/';
 // would register as a delay.
 const URL_SETTLE_DEBOUNCE_MS = 250;
 
-function srPathBridgeRun($transitions, $rootScope) {
+function srPathBridgeRun($transitions, $rootScope, $location) {
   'ngInject';
 
   // Capture the load decision ONCE, before any conversion rewrites the
@@ -102,6 +158,19 @@ function srPathBridgeRun($transitions, $rootScope) {
     window.location.hash
   );
   const basePath = decision.basePath;
+
+  // The app base AngularJS's $location booted with — stripHash of the
+  // load-time href (vendored angular.js:15354; appBaseNoFile = stripFile
+  // thereof, :15357). Captured ONCE here, BEFORE the boot seed below
+  // rewrites the hash: at this instant window.location.href IS the
+  // initialUrl $location was constructed from, so this string equals the
+  // parse-seam's appBase closure by construction. The boot regime decides
+  // its shape (spec f6-live-race-remediation.md, Corrections 2026-11-19):
+  // a legacy '#!'-fragment load (direction (a)) → the shell subtree base;
+  // a clean path-URL load (direction (b)) → the loaded RECORD path. The
+  // R1 guard below builds its redirect hybrid on exactly this base — the
+  // one byte-shape $$parse digests under THIS boot (angular.js:14703).
+  const appBaseHref = window.location.href.split('#')[0];
 
   // Direction (b): seed the SPA route from the path so the report renders
   // at the clean URL. Setting the hash is the UI-Router-native way to
@@ -148,6 +217,68 @@ function srPathBridgeRun($transitions, $rootScope) {
 
   $transitions.onSuccess({}, flipOnFragment);
   $rootScope.$on('$locationChangeSuccess', flipOnFragment);
+  $transitions.onSuccess({}, flipOnFragment);
+  $rootScope.$on('$locationChangeSuccess', flipOnFragment);
+
+  // R1 — the armed parse-seam guard (2026-11-19; spec
+  // f6-live-race-remediation.md as corrected 2026-11-19 — see its dated
+  // Corrections section; ledger 938; the header addendum above is the
+  // full mechanism record). Installed ONCE here, at run-block time; the
+  // marker property makes a second wrap structurally impossible (a
+  // re-executed run block finds its own guard and leaves it in place).
+  // Arming is firstFlipLanded — read live at every call, and set
+  // synchronously with the flip's replaceState inside flipTo — so there
+  // is no window in which the settled path form is unguarded. Armed, a
+  // $$parse(url) whose url is a report-route path-form href (hashless,
+  // route-shaped under the subtree base — determined purely, via
+  // pathHrefToReportHybrid) is redirected to the equivalent hybrid BEFORE
+  // the original parse runs. The hybrid is built on appBaseHref above —
+  // the app base THIS boot constructed (angular.js:15354/:15357) —
+  // because $$parse only digests URLs prefixed by appBase/appBaseNoFile
+  // (:14703): under a legacy '#!'-fragment boot that is the subtree base
+  // + fragment; under a path-URL boot it is the record path + fragment.
+  // A statically-derived subtree-base hybrid does NOT parse under a
+  // path-URL boot (it falls into the :14726–14728 appBase-mutation branch
+  // — implementation-proven 2026-11-19, spec Corrections 2026-11-19; live
+  // repro bar '…#!/hgnc_id/HGNC:5#!/'). The redirected parse lands the
+  // model route-shaped (the '#!'-prefixed remainder parses; the branch at
+  // :14720–14726 — the '' poison — is exactly what is being dodged), and
+  // the onUrlChange early-return (`absUrl() !== newUrl`, :15466) quiesces
+  // the event with no router sync and no browser write from this beat,
+  // while lastBrowserUrl has already synced to the path form
+  // (fireStateOrUrlChange, :6760–6777) so the event class goes quiet
+  // after the first observation. Fragment-bearing parses redirect ONLY
+  // under the no-route-fragment carve-out (spec Corrections 2026-11-19
+  // #2, user-approved): when the parsed url's pathname is route-shaped
+  // under the subtree base while its fragment carries NO report route
+  // (e.g. '…/hgnc_id/HGNC:5#!/' — case-L leg d's write-class shape), the
+  // same appBase-hybrid redirect keeps the model on the record route (the
+  // original parse of '#!/' would yield the ROOT route and
+  // $locationChangeSuccess would render root — no early-return rescue:
+  // absUrl === newUrl there). Every OTHER fragment-bearing parse — the
+  // boot seed, in-app fragment navigation, the hashchange restore's
+  // outputs (all report-route fragments) — passes through untouched
+  // (pathHrefToReportHybrid answers null for them). The carve-out pairs
+  // with the restore-branch exception below: this half protects the
+  // MODEL, that half lands the BAR. $$-private reliance disclosed:
+  // $$parse is an
+  // instance property of the vendored, version-locked AngularJS 1.8.3
+  // (EOL-frozen, ADR 0003 — no upgrade path exists); this wrap cites and
+  // is locked to that source.
+  const originalParse = $location.$$parse;
+  if (typeof originalParse === 'function' && !originalParse.$$srParseGuard) {
+    const guardedParse = function (url) {
+      if (firstFlipLanded) {
+        const hybrid = pathHrefToReportHybrid(url, appBaseHref);
+        if (hybrid !== null) {
+          return originalParse.call(this, hybrid);
+        }
+      }
+      return originalParse.apply(this, arguments);
+    };
+    guardedParse.$$srParseGuard = true;
+    $location.$$parse = guardedParse;
+  }
 
   window.addEventListener(
     'hashchange',
@@ -156,18 +287,76 @@ function srPathBridgeRun($transitions, $rootScope) {
       // to its root/error states) invalidates any pending rewrite for a
       // subpath that no longer applies — the bridge never writes a report
       // path the app is not showing.
-      if (legacyHashToReportSubpath(window.location.hash) === null) {
+      const hashSubpath = legacyHashToReportSubpath(window.location.hash);
+      if (hashSubpath === null) {
         if (pendingFlip !== null) {
           window.clearTimeout(pendingFlip);
           pendingFlip = null;
         }
       }
       if (firstFlipLanded && window.location.pathname !== basePath) {
+        // No-route-fragment carve-out (spec Corrections 2026-11-19 #2,
+        // user-approved; see the R2 comment below for the pairing): a
+        // post-settle hashchange whose fragment carries NO report route
+        // while the pathname IS route-shaped (e.g. location.hash = '#!/'
+        // on the settled record page — case-L leg d, the write-class
+        // trigger of ledger 938) must NOT rewrite basePath + fragment —
+        // that rewrite IS the degenerate bar form. Re-seed the fragment
+        // from the pathname instead — the shipped boot-seed semantics:
+        // the seeded hashchange assimilates a report-route fragment (a
+        // clean parse — R1 passes report-route fragments through by
+        // pin), UI-Router routes the record it is already showing, and
+        // the existing re-flip lands the bar back at the byte-exact path
+        // form. Every other restore behaviour below is unchanged.
+        const routeBasePath = reportBasePath(window.location.pathname);
+        if (routeBasePath !== null && hashSubpath === null) {
+          window.location.hash = reportSubpathToLegacyHash(
+            window.location.pathname.slice(routeBasePath.length)
+          );
+          return;
+        }
         window.history.replaceState(null, '', basePath + window.location.hash);
       }
     },
     true
   );
+
+  // R2 — the traversal re-seed (2026-11-19; closes TE-P3-4's popstate gap
+  // — the back/forward residual disclosed in the header, which the
+  // addendum there supersedes for this half; the hashchange listener's
+  // restore-branch exception above is this mechanism's write-class twin
+  // under spec Corrections 2026-11-19 #2). Registered beside the
+  // hashchange listener above; at-target registration order runs
+  // Angular's own popstate handler (bound at $location instantiation,
+  // vendored angular.js:6809) FIRST — its beat observes the standing
+  // cache/URL delta and parses the path form, which the R1 guard above
+  // redirects harmlessly — and then this listener routes.
+  // Post-firstFlipLanded, when the document URL is a report-route
+  // path-form (hashless, route-shaped — the same pure determination R1
+  // uses) whose route DIFFERS from the app's rendered route, re-seed the
+  // fragment exactly as boot direction (b) does: the seeded hashchange
+  // assimilates a fragment URL (a clean, fragment-bearing parse —
+  // untouched by R1 by design), UI-Router routes from it, and the
+  // existing re-flip (flipOnFragment above) lands the bar back at the
+  // byte-exact path form of the traversed-to entry. No new machinery
+  // class — the shipped boot-seed + re-flip pair, reused. The same-route
+  // early return keeps ordinary same-record popstates inert (no redundant
+  // seed → re-flip churn); the boot itself is covered by the
+  // firstFlipLanded gate.
+  window.addEventListener('popstate', () => {
+    if (!firstFlipLanded) {
+      return;
+    }
+    if (pathHrefToReportHybrid(window.location.href) === null) {
+      return;
+    }
+    const traversedBasePath = reportBasePath(window.location.pathname);
+    const pathSubpath = window.location.pathname.slice(traversedBasePath.length);
+    if ('/' + pathSubpath === $location.url()) {
+      return;
+    }
+    window.location.hash = reportSubpathToLegacyHash(pathSubpath);
+  });
 }
 
 export default srPathBridgeRun;
