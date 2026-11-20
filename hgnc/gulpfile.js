@@ -250,11 +250,21 @@ gulp.task("copyAdmDev", function () {
     .pipe(gulp.dest("dev"));
 });
 
+// copyAdmDist: img non-raster statics ride here, extension-scoped. copyAdmDev
+// ships app/img wholesale (dev tree), but in build-dist the extension-scoped
+// jpgCompress/pngCompress/svgCompress were the only img path into the chain, so
+// non-raster statics never reached dist: site.webmanifest (linked by every
+// shell layout) 404ed live; favicon.ico, the same-class sibling referenced by
+// app/_includes/meta-tags.html:5, is copied with it. Scoped to the two
+// extensions deliberately: a wholesale app/img copy would race the parallel
+// compressors on same-name files, and .DS_Store (present in app/img/hgnc/) is
+// excluded by construction. F6 live-race remediation, ledger row 938 (2026-11-19).
 gulp.task("copyAdmDist", function () {
   return gulp
     .src(
       [
         "app/cpan/**/*",
+        "app/img/**/*.{ico,webmanifest}",
         "app/fonts/**/*",
         "app/json/**/*",
         "app/lib/**/*",
