@@ -343,11 +343,35 @@ function srPathBridgeRun($transitions, $rootScope, $location) {
   // early return keeps ordinary same-record popstates inert (no redundant
   // seed → re-flip churn); the boot itself is covered by the
   // firstFlipLanded gate.
+  // [Record-only fix annotation, 2026-11-19 — Task 3's contingent R2 fix
+  // (F6 live-race remediation Task 3; found by case N's walk — the first
+  // exercise of R2; user-ratified same day; ledger 938). The guard below
+  // originally read pathHrefToReportHybrid(window.location.href) — ONE
+  // argument. The pure policy returns null for EVERY href when baseHref is
+  // absent (its defensive baseHref check), so the guard was always true and
+  // this listener always early-returned: R2's pinned re-seed was
+  // unreachable. The two-argument form is R1's guardedParse call of record
+  // (above). Empirical caveat, recorded so the runbook's TE-P3-4 closure
+  // cites the ACTUAL carrying mechanism: instrumented walk (Task 3, /tmp
+  // scratch) shows that at every stop the commissioned walk constructs,
+  // Angular's own earlier popstate beat (registered at $location
+  // instantiation, vendored angular.js:6809) has already synced
+  // $location.url() to the traversed route via R1's parse redirect AND
+  // synchronously rewritten the bar to the hybrid form before this
+  // listener observes it (location.hash writes update location.href
+  // in-dispatch) — so the guard here correctly evaluates a
+  // fragment-bearing-with-report-route URL and passes it through (the
+  // pinned untouched family); the same-route early return below is
+  // reachable only on a no-write popstate whose bar is still the clean
+  // path form at listener time. The walk's carrier is therefore R1 +
+  // Angular's own sync + the shipped hashchange restore + re-flip; R2 is
+  // the live belt for the no-cache-delta + stale-model popstate class
+  // (bfcache-restore shaped), not the walk's carrier.]
   window.addEventListener('popstate', () => {
     if (!firstFlipLanded) {
       return;
     }
-    if (pathHrefToReportHybrid(window.location.href) === null) {
+    if (pathHrefToReportHybrid(window.location.href, appBaseHref) === null) {
       return;
     }
     const traversedBasePath = reportBasePath(window.location.pathname);
