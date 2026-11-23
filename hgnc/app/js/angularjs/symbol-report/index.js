@@ -105,6 +105,12 @@ angular.module('hgnc.symbolReport').run(srPathBridgeRun);
 // immaterial.
 import symbolNoindexDecision from './noindex.policy';
 import { classifyReportSubpath } from './path-bridge.policy';
+// W2 consumption-site import (F6 post-redeploy live-defects hotfix, Task 3;
+// spec f6-post-redeploy-live-defects-hotfix.md, Pin W2; runbook §10.2/§10.4):
+// the benign-vs-hard transition-rejection triage the onError hook's
+// first-line filter and the defaultErrorHandler registration below both
+// consume. Pure policy — no Angular, no DOM (house pattern).
+import { isHardTransitionError } from './transition-error.policy';
 
 // The app's mounted report path — a PATH, not a host (C7); mirrors the
 // constant path-bridge.run.js keeps for the same fallback-base role. Task
@@ -202,12 +208,52 @@ angular.module('hgnc.symbolReport').run(function($transitions, $trace) {
   
   $transitions.onError({ }, function(trans) {
     const err = trans.error();
+    // [2026-11-23, F6 post-redeploy live-defects hotfix Task 3 — spec Pin
+    // W2 consumption site (i); runbook §10.2 pathway classification]
+    // First-line filter: ui-router's benign control-flow rejection
+    // classes (RejectType 2 SUPERSEDED incl. redirected, 3 ABORTED,
+    // 5 IGNORED — vendored rejectFactory.js:9–16) are not errors — the
+    // superseding/ignored transition carries the page — so they return
+    // here, BEFORE any error-state redirect. This blanket hook (blame
+    // d5109d6, 2023) fed T#1's SameAsPending IGNORE into the redirect,
+    // rendering the error page mid-boot on slow networks and spinning
+    // the unbounded error→error IGNORED cascade (§10.2 trace); type-6/4
+    // Rejections and non-Rejection throwables (the CGI 500/400
+    // resolve-failure class) keep redirecting — the error state's
+    // legitimate purpose, pinned true by transition-error.policy.spec.js.
+    if (!isHardTransitionError(err)) return;
     const errorState = trans.router.stateService.get('error');
     errorState.data = {error: err};
     const hello = trans.router.stateService.go(errorState);
     return hello;
   });
 
+});
+
+// [2026-11-23, F6 post-redeploy live-defects hotfix Task 3 — spec Pin W2
+// consumption site (ii); runbook §10.2] The filtered defaultErrorHandler:
+// ui-router routes every transitionTo/go rejection that is neither
+// IGNORED nor redirected-SUPERSEDED to defaultErrorHandler()
+// (vendored stateService.js:342–365, rejectedTransitionHandler), whose
+// default logs every Rejection's toString (stateService.js:33–37) — the
+// verbatim live false-alarm console line (`Transition Rejection($id: …
+// type: 2, … detail: "null")`, rejectFactory.js:25–32). This
+// registration keeps HARD errors logging exactly as before (delegate to
+// the captured original handler) and silences only the benign
+// control-flow classes the same policy filters at the hook above —
+// benign classes are control flow, not errors. defaultErrorHandler()
+// with no argument returns the current handler unchanged
+// (stateService.js:537–538 — public StateService API), which is the
+// capture here; nothing else in this app overrides it.
+angular.module('hgnc.symbolReport').run(function srTransitionErrorPolicyRun($state) {
+  'ngInject';
+
+  const originalDefaultErrorHandler = $state.defaultErrorHandler();
+  $state.defaultErrorHandler(function(error) {
+    if (isHardTransitionError(error)) {
+      originalDefaultErrorHandler(error);
+    }
+  });
 });
 
 export default srModule;
