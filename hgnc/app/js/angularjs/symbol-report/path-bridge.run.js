@@ -134,6 +134,7 @@ import pathBridgeDecision, {
   reportBasePath,
   reportSubpathToLegacyHash,
   pathHrefToReportHybrid,
+  isStandingMismatchWrite,
 } from './path-bridge.policy';
 
 const REPORT_BASE_PATH = '/data/gene-symbol-report/';
@@ -144,7 +145,7 @@ const REPORT_BASE_PATH = '/data/gene-symbol-report/';
 // would register as a delay.
 const URL_SETTLE_DEBOUNCE_MS = 250;
 
-function srPathBridgeRun($transitions, $rootScope, $location) {
+function srPathBridgeRun($transitions, $rootScope, $location, $browser) {
   'ngInject';
 
   // Capture the load decision ONCE, before any conversion rewrites the
@@ -217,8 +218,16 @@ function srPathBridgeRun($transitions, $rootScope, $location) {
 
   $transitions.onSuccess({}, flipOnFragment);
   $rootScope.$on('$locationChangeSuccess', flipOnFragment);
-  $transitions.onSuccess({}, flipOnFragment);
-  $rootScope.$on('$locationChangeSuccess', flipOnFragment);
+  // [Record-only annotation, 2026-11-23 — gate-round-4 carry-in #1
+  // (ledger row 949's carry-in register; landed with this Task-2 touch
+  // per spec f6-post-redeploy-live-defects-hotfix.md Task-2 acceptance,
+  // pm-ratified): the two lines deleted here re-registered the SAME
+  // flipOnFragment pair literally — every report-route transition
+  // success and every $locationChangeSuccess fired the handler twice.
+  // Behaviorally inert by coalescing (flipTo cancels any pending flip
+  // before rescheduling), but the duplicate registration is dead weight
+  // and a double-scheduling hazard; this dedupe is this round's ONLY
+  // sanctioned server-repo deletion.]
 
   // R1 — the armed parse-seam guard (2026-11-19; spec
   // f6-live-race-remediation.md as corrected 2026-11-19 — see its dated
@@ -278,6 +287,80 @@ function srPathBridgeRun($transitions, $rootScope, $location) {
     };
     guardedParse.$$srParseGuard = true;
     $location.$$parse = guardedParse;
+  }
+
+  // W1 — the armed $browser.url write guard (2026-11-23; spec
+  // f6-post-redeploy-live-defects-hotfix.md, Track 1 / Pin W1 as
+  // corrected by Corrections 2026-11-23 #3 — see its dated Corrections
+  // section; the fired Corrections-2026-11-19-#3 disposition rule of
+  // f6-live-race-remediation.md, runbook §9.4; ledger row 950; runbook
+  // §8.2/§10.3). The transient the live re-probe held: every re-flip
+  // leaves a standing cache/URL delta (the raw replaceState bypasses
+  // $browser's cache — lastBrowserUrl, vendored angular.js:6628–6630),
+  // and any later hashchange/popstate beat that re-observes it
+  // (fireStateOrUrlChange → the onUrlChange digest's $locationWatch)
+  // commits the model's hybrid through the ONE write every Angular
+  // browser-channel URL change passes through — $browser.url()'s setter
+  // (:6694–6712), whose sameBase hash branch writes
+  // location.hash = getHash(url) (:6708): the bar flicker + history
+  // push + real hashchange → the GA beacon (§9.2 row-8 twin: 1
+  // excursion, 1 beacon, +1 history entry). This guard sits on that one
+  // choke point and swallows exactly that write. Installed ONCE here,
+  // at run-block time (marker property — R1's wrap-once pattern; a
+  // re-executed run block finds its own guard and leaves it in place),
+  // armed by firstFlipLanded — read live at every call, set
+  // synchronously with the flip's replaceState inside flipTo, so there
+  // is no window in which the settled path form is unguarded. Armed
+  // and called as a SETTER whose url is exactly the equivalent hybrid
+  // of the CURRENT document URL — isStandingMismatchWrite, the pure
+  // policy mirror of this decision (document href captured at CALL
+  // time, not install time — the mismatch is defined against the bar
+  // as it stands when the write is attempted; appBaseHref = the
+  // pre-boot-seed capture above, the base this boot's parse seam
+  // digests under, angular.js:14703) — the guard returns this and
+  // nothing else happens: no cache update, no bar write, no hashchange
+  // → no beacon (0/0/0 by construction at the choke point). The
+  // swallow mirrors the original's own early-return shape
+  // (angular.js:6686–6688, the converged-cache branch — same `return
+  // self`, same no-op), and the beat's $locationChangeStart/
+  // $locationChangeSuccess broadcasts still fire around it
+  // (setBrowserUrlWithFallback's caller emits them, :15495–15503) —
+  // deliberately NOT suppressed; Task 1 confirmed them instrumentally
+  // inert at the choke point (runbook §10.3). Everything else passes
+  // through untouched via originalUrl.apply(this, arguments): getter
+  // calls (arguments.length === 0); unarmed boot-time writes —
+  // including the initial $browser.url($location.absUrl(), true) boot
+  // commit at :15440, which fires during injector instantiation before
+  // run blocks and is unarmed anyway — and writes to any other URL
+  // (different-record in-app navs, the dead defaultPrevented restore
+  // path alike — predicate-scoped, replace-flag-agnostic). The standing
+  // delta itself is NOT eliminated (truthfully: cache = bar = path
+  // form, model = hybrid — the incoherence class R1 keeps
+  // coherent-in-the-model, now unobservable at the bar). The bridge's
+  // own raw writes (seed, restore, re-seed, re-flip) never pass
+  // through $browser.url at all and are untouched by construction;
+  // R1/R2 byte-preserved; D8 semantics unchanged. Version-locked to
+  // the vendored AngularJS 1.8.3 (EOL-frozen, ADR 0003), citing the
+  // lines it defends against: :6628–6630 (the cache the raw re-flip
+  // bypasses), :6694–6712 (the one write / the setter; :6708 the
+  // sameBase hash branch), :14735/:14858 (the arming beats —
+  // $$parse→$$compose sets $$urlUpdatedByLocation), :15489
+  // (urlOrStateChanged — the digest commit that attempts the write),
+  // :15440 (the initial boot write).
+  const originalUrl = $browser.url;
+  if (typeof originalUrl === 'function' && !originalUrl.$$srUrlWriteGuard) {
+    const guardedUrl = function (url) {
+      if (
+        firstFlipLanded &&
+        arguments.length > 0 &&
+        isStandingMismatchWrite(String(url), window.location.href, appBaseHref)
+      ) {
+        return this;
+      }
+      return originalUrl.apply(this, arguments);
+    };
+    guardedUrl.$$srUrlWriteGuard = true;
+    $browser.url = guardedUrl;
   }
 
   window.addEventListener(
@@ -375,6 +458,17 @@ function srPathBridgeRun($transitions, $rootScope, $location) {
       return;
     }
     const traversedBasePath = reportBasePath(window.location.pathname);
+    // [Record-only annotation, 2026-11-23 — gate-round-4 carry-in #4
+    // (ledger row 949's carry-in register; landed with this Task-2 touch
+    // per spec f6-post-redeploy-live-defects-hotfix.md Task-2 acceptance,
+    // pm-ratified): reportBasePath answers null for a non-route-shaped
+    // pathname, and .length on null is a TypeError. Unreachable today by
+    // construction (the pathHrefToReportHybrid guard above already
+    // returned for every href whose pathname is not route-shaped, and
+    // the two reads are synchronous with each other), but the belt is
+    // one line and removes the latent crash class for any future edit
+    // that widens the guard above.]
+    if (traversedBasePath === null) return;
     const pathSubpath = window.location.pathname.slice(traversedBasePath.length);
     if ('/' + pathSubpath === $location.url()) {
       return;

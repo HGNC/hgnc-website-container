@@ -20,6 +20,7 @@ import pathBridgeDecision, {
   reportBasePath,
   reportPathUrl,
   pathHrefToReportHybrid,
+  isStandingMismatchWrite,
 } from './path-bridge.policy';
 
 describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
@@ -388,6 +389,135 @@ describe('path-bridge policy (legacy #! fragment ↔ path URL)', () => {
           expect(legacyHashToReportSubpath(hybrid.slice(hybrid.indexOf('#')))).toBe(subpath);
         }
         expect(reportPathUrl(reportBasePath(`${BASE}${subpath}`), subpath)).toBe(`${BASE}${subpath}`);
+      }
+    });
+  });
+
+  // F6 post-redeploy live-defects hotfix (Task 2, W1; spec
+  // f6-post-redeploy-live-defects-hotfix.md, site-maps repo; runbook §10;
+  // ledger row 950 — the fired Corrections-2026-11-19-#3 disposition rule)
+  // — the armed $browser.url write-guard's pure seam.
+  // isStandingMismatchWrite(writeUrl, documentHref, baseHref) answers,
+  // purely from the bytes passed in, the ONE question the armed guard
+  // asks at every $browser.url setter call (the W1 pin): is this write
+  // EXACTLY the equivalent hybrid of the CURRENT document URL —
+  // writeUrl === pathHrefToReportHybrid(documentHref, baseHref),
+  // non-null? That equality is the standing model-vs-bar mismatch's
+  // flush shape (runbook §9.2/§10.3): the settled page's document URL
+  // at the byte-exact path form, the $location model at its hybrid,
+  // committed by $locationWatch's beat (vendored angular.js:15489)
+  // through $browser.url()'s setter — the one write (:6694–6712). The
+  // armed glue (path-bridge.run.js) swallows exactly that call (no
+  // cache update, no bar write → no flicker, no history push, no
+  // hashchange → no GTM beacon). Everything else answers false and
+  // passes through untouched: getter calls, unarmed boot-time writes,
+  // writes to any other URL (different-record in-app navs, the dead
+  // defaultPrevented restore path alike — predicate-scoped,
+  // replace-flag-agnostic). The documentHref/baseHref boot-regime
+  // shapes mirror pathHrefToReportHybrid's rows above: direction (a)
+  // legacy-fragment boot → appBase = the shell subtree base; direction
+  // (b) path-URL boot → appBase = the loaded record path (spec
+  // Corrections 2026-11-19; angular.js:15354).
+  describe('isStandingMismatchWrite (write url ↔ current document URL; the W1 guard seam)', () => {
+    const ORIGIN = 'http://localhost:8079';
+
+    it('should answer true for the (b)-regime flush: the write is the equivalent hybrid of the path-form document URL (path-URL boot)', () => {
+      // Direction (b) — case L/O's settled shape: the document URL at the
+      // byte-exact path form, appBase = the loaded RECORD path, so the
+      // standing mismatch's flush writes the record-path hybrid (the
+      // sameBase hash branch writes location.hash = getHash(url),
+      // angular.js:6708 — the transient's one write).
+      const documentHref = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const appBase = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const flushUrl = `${ORIGIN}${BASE}${ID_SUBPATH}#!/${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(flushUrl, documentHref, appBase)).toBe(true);
+    });
+
+    it('should answer true for the (a)-regime flush (legacy-fragment boot: appBase = the shell subtree base)', () => {
+      const documentHref = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const appBase = `${ORIGIN}${BASE}`;
+      const flushUrl = `${ORIGIN}${BASE}#!/${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(flushUrl, documentHref, appBase)).toBe(true);
+    });
+
+    it('should answer true for the symbol route under both boot regimes (both routes mirror)', () => {
+      for (const appBase of [`${ORIGIN}${BASE}`, `${ORIGIN}${BASE}${SYM_SUBPATH}`]) {
+        const documentHref = `${ORIGIN}${BASE}${SYM_SUBPATH}`;
+        const flushUrl = pathHrefToReportHybrid(documentHref, appBase);
+        expect(flushUrl).not.toBe(null);
+        expect(isStandingMismatchWrite(flushUrl, documentHref, appBase)).toBe(true);
+      }
+    });
+
+    it('should treat the no-route-fragment document shapes as in-scope (the Corrections-2026-11-19-#2 carve-out family)', () => {
+      // Case-L leg d's write-class shape and its plain-hash twin: the
+      // document URL '…HGNC:5#!/' has an equivalent hybrid (the R1
+      // carve-out redirects its parse there), so a standing-mismatch
+      // write of that hybrid is the flush — swallowed, armed.
+      const appBase = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const flushUrl = `${appBase}#!/${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(flushUrl, `${appBase}#!/`, appBase)).toBe(true);
+      expect(isStandingMismatchWrite(flushUrl, `${appBase}#foo`, appBase)).toBe(true);
+    });
+
+    it('should answer false for any other write url (byte-exact equality only)', () => {
+      // Different-record in-app navs, the subtree-base hybrid under a
+      // record-path appBase, the path form itself, the bare-base
+      // degenerate, a near-miss query — none is the standing mismatch's
+      // flush; all pass through untouched (predicate-scoped).
+      const documentHref = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const appBase = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(`${ORIGIN}${BASE}#!/${ID_SUBPATH}`, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(`${appBase}#!/${SYM_SUBPATH}`, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(documentHref, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(`${appBase}#!/`, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(`${appBase}#!/${ID_SUBPATH}?x=1`, documentHref, appBase)).toBe(false);
+    });
+
+    it('should answer false when the document URL has no equivalent hybrid (pathHrefToReportHybrid null)', () => {
+      // A document URL whose fragment CARRIES a report route (in-app
+      // nav), the bare shell base, a garbage subpath, the non-string
+      // family, an invalid baseHref — no hybrid exists, so no write can
+      // equal it; the guard passes everything through.
+      const appBase = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const flushUrl = `${appBase}#!/${ID_SUBPATH}`;
+      const documentHref = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(flushUrl, `${appBase}#!/${ID_SUBPATH}`, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, `${ORIGIN}${BASE}`, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, `${ORIGIN}${BASE}not-a-route`, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, undefined, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, null, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, '', appBase)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, documentHref, undefined)).toBe(false);
+      expect(isStandingMismatchWrite(flushUrl, documentHref, `${appBase}#!/`)).toBe(false);
+    });
+
+    it('should answer false for getter-shaped and empty writes (read paths and unarmed boot shapes)', () => {
+      // The guard must never swallow a getter call ($browser.url() with
+      // no url, angular.js:15485's oldUrl read) nor an absent/empty
+      // write — the predicate's strict equality handles them; pinned
+      // here so the pass-through is a tested property, not an accident.
+      const documentHref = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      const appBase = `${ORIGIN}${BASE}${ID_SUBPATH}`;
+      expect(isStandingMismatchWrite(undefined, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite(null, documentHref, appBase)).toBe(false);
+      expect(isStandingMismatchWrite('', documentHref, appBase)).toBe(false);
+    });
+
+    it('should round-trip with the existing exports over both boot-regime shapes', () => {
+      // The predicate is exactly writeUrl === pathHrefToReportHybrid(...):
+      // for every scope-shaped document URL, the mirror's own hybrid
+      // answers true, and the path form the re-flip restores the bar to
+      // answers false — the swallow's vocabulary is never a new URL
+      // form, under either boot regime's app base.
+      for (const subpath of [ID_SUBPATH, SYM_SUBPATH]) {
+        for (const base of [`${ORIGIN}${BASE}`, `${ORIGIN}${BASE}${subpath}`]) {
+          const documentHref = `${ORIGIN}${BASE}${subpath}`;
+          const hybrid = pathHrefToReportHybrid(documentHref, base);
+          expect(isStandingMismatchWrite(hybrid, documentHref, base)).toBe(true);
+          const pathForm = reportPathUrl(reportBasePath(`${BASE}${subpath}`), subpath);
+          expect(isStandingMismatchWrite(pathForm, documentHref, base)).toBe(false);
+        }
       }
     });
   });

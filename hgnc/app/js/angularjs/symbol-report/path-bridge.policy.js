@@ -158,6 +158,18 @@ export function pathHrefToReportHybrid(href, baseHref) {
   // first '?' of the pre-fragment part), then strip the origin when
   // present: everything up to the first '/' after '://'. A scheme-carrying
   // href with no path at all is not path-shaped.
+  // [Record-only annotation, 2026-11-23 — gate-round-4 SA-P3-1 carry-in #3
+  // (pm-ratified, ledger row 954): the comment above says "then strip
+  // the origin when present", but pathStart below is never applied to
+  // pathname — it serves only the no-path-after-scheme null check the
+  // comment's last sentence names ('http://x' is not path-shaped). The
+  // derivation is dead by design-retention: every caller passes an
+  // absolute document/$browser URL, and reportBasePath's route-pair
+  // suffix match below is origin-agnostic by construction, so applying
+  // pathStart would change nothing. Comment corrected here in record;
+  // behavior unchanged — the dead local and the null check stay
+  // byte-untouched (server-repo deletions are sanctioned only for the
+  // carry-in #1 dedupe this round).]
   const hashIndex = href.indexOf('#');
   const fragment = hashIndex === -1 ? '' : href.slice(hashIndex + 1);
   const pathAndQuery = hashIndex === -1 ? href : href.slice(0, hashIndex);
@@ -177,6 +189,18 @@ export function pathHrefToReportHybrid(href, baseHref) {
   // Route-shaped suffix under the subtree base, derived exactly as the
   // boot decision derives it (reportBasePath strips the trailing route
   // pair; null = not route-shaped).
+  // [Record-only annotation, 2026-11-23 — gate-round-4 CR-P3-3 carry-in
+  // #3 (pm-ratified, ledger row 954): the comment above says "under the
+  // subtree base", but reportBasePath keys off the TRAILING route pair
+  // only — it does not verify the literal subtree-base prefix (any
+  // pathname ending in a route pair derives a base: '/x/hgnc_id/HGNC:5'
+  // → '/x/'). On the report app the two readings are equivalent by
+  // construction (this module only ever sees pathnames under its own
+  // mounted report subtree); the comment-vs-letter nuance is recorded
+  // here, behavior unchanged — CR-P3's basePath-derivation change
+  // remains ruled out (wider blast radius: every fragment load's
+  // re-flip target, the hashchange mid-transition base-restore,
+  // seeding).]
   const basePath = reportBasePath(pathname);
   if (basePath === null) {
     return null;
@@ -195,6 +219,33 @@ export function pathHrefToReportHybrid(href, baseHref) {
     return null;
   }
   return baseHref + legacyHash + query;
+}
+
+// The W1 write-guard predicate (F6 post-redeploy live-defects hotfix,
+// Track 1; spec f6-post-redeploy-live-defects-hotfix.md, site-maps repo;
+// runbook §10; ledger row 950 — the fired Corrections-2026-11-19-#3
+// disposition rule). Purely from the bytes passed in: is writeUrl
+// EXACTLY the equivalent hybrid of the CURRENT document URL —
+// pathHrefToReportHybrid(documentHref, baseHref), non-null? That
+// equality is the standing model-vs-bar mismatch's flush shape
+// (runbook §9.2/§10.3): the settled page's document URL at the
+// byte-exact path form, the $location model at its hybrid, committed by
+// $locationWatch's beat (urlOrStateChanged, vendored angular.js:15489)
+// through $browser.url()'s setter — the ONE write (:6694–6712; the
+// sameBase hash branch's location.hash = getHash(url) at :6708 is the
+// bar flicker + history push + real hashchange → the GTM beacon). The
+// armed run-block guard (path-bridge.run.js, W1) swallows exactly that
+// call and nothing else; everything else answers false and passes
+// through untouched — getter calls, unarmed boot-time writes, writes to
+// any other URL (different-record in-app navs, the dead
+// defaultPrevented restore path alike — predicate-scoped,
+// replace-flag-agnostic). The standing delta itself is NOT eliminated
+// (truthfully: cache = bar = path form, model = hybrid — the
+// incoherence class R1 keeps coherent-in-the-model, now unobservable;
+// spec Pin W1).
+export function isStandingMismatchWrite(writeUrl, documentHref, baseHref) {
+  const equivalentHybrid = pathHrefToReportHybrid(documentHref, baseHref);
+  return equivalentHybrid !== null && writeUrl === equivalentHybrid;
 }
 
 // The load decision the run block executes once at boot,
