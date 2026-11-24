@@ -20,6 +20,10 @@
 // stateService.js:342–365 — rejectedTransitionHandler routes every
 // transitionTo/go rejection that is neither IGNORED (:345–349) nor
 // redirected-SUPERSEDED (:351–356) to defaultErrorHandler() (:362–364),
+// (NB: in this vendored tree ABORTED is also diverted pre-handler —
+// rejectedTransitionHandler's isLatest && urlRouter.update() branch —
+// reaching neither defaultErrorHandler nor this policy's console half;
+// it stays classed benign here.) [amended 2026-11-24, gate P3-6]
 // whose default logs each Rejection's toString (:33–37) — the verbatim
 // live false-alarm line. defaultErrorHandler(handler) is public
 // StateService API (:537–538) — the registration seam.

@@ -301,7 +301,7 @@ function srPathBridgeRun($transitions, $rootScope, $location, $browser) {
   // (fireStateOrUrlChange → the onUrlChange digest's $locationWatch)
   // commits the model's hybrid through the ONE write every Angular
   // browser-channel URL change passes through — $browser.url()'s setter
-  // (:6694–6712), whose sameBase hash branch writes
+  // (:6696–6713), whose sameBase hash branch writes
   // location.hash = getHash(url) (:6708): the bar flicker + history
   // push + real hashchange → the GA beacon (§9.2 row-8 twin: 1
   // excursion, 1 beacon, +1 history entry). This guard sits on that one
@@ -328,7 +328,13 @@ function srPathBridgeRun($transitions, $rootScope, $location, $browser) {
   // deliberately NOT suppressed; Task 1 confirmed them instrumentally
   // inert at the choke point (runbook §10.3). Everything else passes
   // through untouched via originalUrl.apply(this, arguments): getter
-  // calls (arguments.length === 0); unarmed boot-time writes —
+  // calls (no-argument; NB the vendored setter itself decides
+  // getter-vs-setter by url truthiness — angular.js:6670 — so
+  // url(undefined)/url('') take the original's getter branch while
+  // arguments.length classes them setter-shaped here; behaviorally moot:
+  // they can never equal a non-empty hybrid, and the predicate passes
+  // them through) [amended 2026-11-24, gate P3-2]; unarmed boot-time
+  // writes —
   // including the initial $browser.url($location.absUrl(), true) boot
   // commit at :15440, which fires during injector instantiation before
   // run blocks and is unarmed anyway — and writes to any other URL
@@ -342,8 +348,9 @@ function srPathBridgeRun($transitions, $rootScope, $location, $browser) {
   // R1/R2 byte-preserved; D8 semantics unchanged. Version-locked to
   // the vendored AngularJS 1.8.3 (EOL-frozen, ADR 0003), citing the
   // lines it defends against: :6628–6630 (the cache the raw re-flip
-  // bypasses), :6694–6712 (the one write / the setter; :6708 the
-  // sameBase hash branch), :14735/:14858 (the arming beats —
+  // bypasses), :6696–6713 (the one write / the setter; :6708 the
+  // sameBase hash branch) [amended 2026-11-24, gate P3-7], :14735/:14858
+  // (the arming beats —
   // $$parse→$$compose sets $$urlUpdatedByLocation), :15489
   // (urlOrStateChanged — the digest commit that attempts the write),
   // :15440 (the initial boot write).
