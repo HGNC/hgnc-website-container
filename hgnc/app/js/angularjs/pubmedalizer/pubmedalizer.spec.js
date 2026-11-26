@@ -8,10 +8,15 @@ import './index.js';
 const jasmine = window.jasmine;
 describe('Pubmedalizer', () => {
   describe('pubmedalizer.service', () => {
-    let Service, $httpBackend, $q, $http, $sce, $exceptionHandler;
+    let Service, $httpBackend, $q, $http, $sce, $exceptionHandler, $rootScope;
     beforeEach(angular.mock.module('hgnc.pubmedalizer'));
     beforeEach(angular.mock.module(($exceptionHandlerProvider) => {
       $exceptionHandlerProvider.mode('log');
+    }));
+    // Spy on the handler so spec E1 rows can count deliberate-abort
+    // suppression without depending on ngMock's log-mode internals.
+    beforeEach(angular.mock.module(($provide) => {
+      $provide.decorator('$exceptionHandler', () => jasmine.createSpy('$exceptionHandler'));
     }));
     beforeEach(angular.mock.inject((EuropePMC, $injector) => {
       Service = EuropePMC;
@@ -20,6 +25,7 @@ describe('Pubmedalizer', () => {
       $http = $injector.get('$http');
       $exceptionHandler = $injector.get('$exceptionHandler');
       $sce = $injector.get('$sce');
+      $rootScope = $injector.get('$rootScope');
     }));
 
     afterEach(() => {
@@ -93,6 +99,26 @@ describe('Pubmedalizer', () => {
         $httpBackend.flush();
         expect(rejection).toBeDefined();
       });
+
+      it('should report a genuine EuropePMC failure to $exceptionHandler (spec E1)', () => {
+        requestHandler.respond(500, 'server error');
+        Service.getReference(pmids).catch(() => {});
+        $httpBackend.flush();
+        expect($exceptionHandler).toHaveBeenCalledTimes(1);
+      });
+
+      it('should accept a canceller promise and abort without reporting a deliberate cancellation (spec E1)', () => {
+        const canceller = $q.defer();
+        requestHandler.respond(500, 'server error');
+        let rejection;
+        Service.getReference(pmids, canceller.promise).catch((error) => { rejection = error; });
+        canceller.resolve();
+        // Resolving the canceller aborts the request (ngMock models the
+        // $http timeout-promise abort as a -1 status) — nothing left to flush.
+        $rootScope.$apply();
+        expect(rejection).toBeDefined();
+        expect($exceptionHandler).not.toHaveBeenCalled();
+      });
       it('should throw an error if there is a problem with Europe PMC', () => {
         expect(Service.getReference).toThrowError('pmids is undefined');
       });
@@ -104,12 +130,13 @@ describe('Pubmedalizer', () => {
     beforeEach(angular.mock.module('templates'));
     beforeEach(angular.mock.module('hgnc.pubmedalizer'));
     describe('controller', () => {
-      let $componentController, $rootScope, $compile, $q, ctrl;
+      let $componentController, $rootScope, $compile, $q, $timeout, ctrl;
       beforeEach(angular.mock.inject(($injector) => {
         $componentController = $injector.get('$componentController');
         $rootScope = $injector.get('$rootScope');
         $compile = $injector.get('$compile');
         $q = $injector.get('$q');
+        $timeout = $injector.get('$timeout');
       }));
 
       beforeEach(() => {
@@ -119,12 +146,8 @@ describe('Pubmedalizer', () => {
       it('should exists', () => expect(ctrl).toBeDefined());
       describe('.constructor()',() => {
         it('should have a Europe PMC service', () => expect(ctrl._EuropePMC.constructor.name).toBe('EuropePMC'));
-        it('should have a spinner container style object', () => expect(ctrl.spinnerContainerStyle).toEqual({
-          position: 'relative',
-          margin: 'auto',
-          width: '100%',
-          height: '150px'
-        }));
+        // Superseded pin of record (spec E1): the 150px spinner-container
+        // style was replaced by the inline .pubmed-loading hint.
         it('should have a boolean called loading, set to true', () => expect(ctrl.loading).toBe(true));
         it('should call .getReferences()', () => {
           spyOn(ctrl, 'getReferences');
@@ -179,6 +202,78 @@ describe('Pubmedalizer', () => {
         });
       });
 
+      describe('.getReferences() progressive fallback (spec E1)', () => {
+        let deferred;
+        beforeEach(() => {
+          deferred = $q.defer();
+          spyOn(ctrl._EuropePMC, 'getReference').and.returnValue(deferred.promise);
+          ctrl.pubmedIds = '1565476, 2284096';
+        });
+
+        it('should render the plain PMID fallback immediately, before Europe PMC resolves', () => {
+          ctrl.getReferences();
+          $rootScope.$apply();
+          expect(ctrl.loading).toBe(true);
+          expect(ctrl.data).toEqual([
+            jasmine.objectContaining({pmid: 'PMID: 1565476', pmidInt: '1565476', fallback: true, showLess: true}),
+            jasmine.objectContaining({pmid: 'PMID: 2284096', pmidInt: '2284096', fallback: true, showLess: true})
+          ]);
+        });
+
+        it('should swap the fallback for enriched references when Europe PMC resolves', () => {
+          ctrl.getReferences();
+          deferred.resolve([{pmid: 'PMID: 1565476', title: 'The Lorum and Ipsum show'}]);
+          $rootScope.$apply();
+          expect(ctrl.loading).toBe(false);
+          expect(ctrl.data.length).toBe(1);
+          expect(ctrl.data[0].title).toBe('The Lorum and Ipsum show');
+          expect(ctrl.data[0].showLess).toBe(true);
+          expect(ctrl.data[0].fallback).toBeFalsy();
+        });
+
+        it('should ignore a stale response after pubmedIds changes', () => {
+          ctrl.getReferences();
+          const stale = deferred;
+          const fresh = $q.defer();
+          ctrl._EuropePMC.getReference.and.returnValue(fresh.promise);
+          ctrl.pubmedIds = '1565476';
+          ctrl.getReferences();
+          stale.resolve([{pmid: 'PMID: 2284096', title: 'STALE'}]);
+          $rootScope.$apply();
+          expect(ctrl.data.length).toBe(1);
+          expect(ctrl.data[0].pmidInt).toBe('1565476');
+          expect(ctrl.data[0].fallback).toBe(true);
+        });
+
+        it('should give up on enrichment after the deadline and ignore a late response', () => {
+          ctrl.getReferences();
+          $timeout.flush(8001);
+          expect(ctrl.loading).toBe(false);
+          expect(ctrl.data[0].fallback).toBe(true);
+          deferred.resolve([{pmid: 'PMID: 1565476', title: 'LATE'}]);
+          $rootScope.$apply();
+          expect(ctrl.data[0].fallback).toBe(true);
+        });
+
+        it('should pass a canceller promise to EuropePMC.getReference for the deadline abort', () => {
+          ctrl.getReferences();
+          const canceller = ctrl._EuropePMC.getReference.calls.argsFor(0)[1];
+          expect(canceller).toBeDefined();
+          expect(typeof canceller.then).toBe('function');
+        });
+      });
+
+      describe('$onDestroy() (spec E1)', () => {
+        it('should cancel the pending enrichment deadline timer and not throw', () => {
+          const deferred = $q.defer();
+          spyOn(ctrl._EuropePMC, 'getReference').and.returnValue(deferred.promise);
+          ctrl.pubmedIds = '1565476';
+          ctrl.getReferences();
+          expect(() => ctrl.$onDestroy()).not.toThrow();
+          expect(() => $timeout.verifyNoPendingTasks()).not.toThrow();
+        });
+      });
+
       describe('.toggleView()', () => {
         it('should toggle showLess in the provided object', () => {
           const testObj = {showLess: false};
@@ -201,7 +296,23 @@ describe('Pubmedalizer', () => {
         scope.$digest();
         expect(element.children()[0]).toBeDefined();
       });
-      it('should render plain PMID links instead of the spinner when EuropePMC fails', () => {
+      it('should render the fallback PMID links immediately with a visible loading hint (spec E1)', () => {
+        let EuropePMC, $q;
+        angular.mock.inject(($injector) => {
+          EuropePMC = $injector.get('EuropePMC');
+          $q = $injector.get('$q');
+        });
+        const deferred = $q.defer();
+        spyOn(EuropePMC, 'getReference').and.returnValue(deferred.promise);
+        scope.pmidString = '1565476, 2284096';
+        const element = compile(angular.element('<pubmedalizer pubmed-ids="pmidString"></pubmedalizer>'))(scope);
+        scope.$digest();
+        expect(angular.element(element[0].querySelector('.pubmed-loading')).hasClass('ng-hide')).toBe(false);
+        expect(element[0].querySelectorAll('.links').length).toBe(2);
+        expect(element[0].querySelector('.links a[href="https://europepmc.org/abstract/MED/1565476"]')).not.toBeNull();
+      });
+
+      it('should hide the loading hint and keep plain PMID links when EuropePMC fails (spec E1)', () => {
         let EuropePMC, $q;
         angular.mock.inject(($injector) => {
           EuropePMC = $injector.get('EuropePMC');
@@ -214,7 +325,7 @@ describe('Pubmedalizer', () => {
         scope.$digest();
         deferred.reject(new Error('EuropePMC unavailable'));
         scope.$digest();
-        expect(angular.element(element[0].querySelector('[us-spinner]')).hasClass('ng-hide')).toBe(true);
+        expect(angular.element(element[0].querySelector('.pubmed-loading')).hasClass('ng-hide')).toBe(true);
         expect(element[0].querySelectorAll('.links').length).toBe(2);
         expect(element[0].querySelector('.links a[href="https://europepmc.org/abstract/MED/1565476"]')).not.toBeNull();
         expect(element[0].querySelector('.links a[href="https://www.ncbi.nlm.nih.gov/pubmed/2284096"]')).not.toBeNull();

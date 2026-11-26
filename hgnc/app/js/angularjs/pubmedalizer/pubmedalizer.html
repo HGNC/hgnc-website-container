@@ -1,4 +1,6 @@
-<div us-spinner ng-style="$ctrl.spinnerContainerStyle" spinner-on="$ctrl.loading" ng-show="$ctrl.loading"></div>
+<div class="pubmed-loading" ng-show="$ctrl.loading" aria-live="polite">
+  <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading reference details from Europe PMC&hellip;
+</div>
 <div id="article-{{refObj.pmidInt}}" class="article" ng-repeat="refObj in $ctrl.data">
   <div class="title">
     <strong ng-bind-html="refObj.title"></strong>

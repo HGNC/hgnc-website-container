@@ -19,7 +19,11 @@ export default class EuropePMC {
     return textarea.value;
   }
 
-  getReference(pmids){
+  // Spec E1: getReference(pmids, canceller) — an optional caller-provided
+  // promise, wired into $http's `timeout` config, whose resolution aborts
+  // the in-flight request. A deliberate abort is expected behaviour, not an
+  // error, so it is never reported to $exceptionHandler.
+  getReference(pmids, canceller){
     const re = /\s*,\s*/;
     const query = pmids.split(re)
                      .map((pmid) => `ext_id:${pmid}`)
@@ -28,8 +32,15 @@ export default class EuropePMC {
       'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=',
       query,
       '&resulttype=core&format=json'].join('');
-    
-    return this._$http.get(url)
+
+    let deliberatelyCancelled = false;
+    const requestConfig = {};
+    if(canceller){
+      requestConfig.timeout = canceller;
+      canceller.then(() => { deliberatelyCancelled = true; });
+    }
+
+    return this._$http.get(url, requestConfig)
                 .then((response) => {
                   const data = [];
                   if(response.data.errCode){
@@ -84,7 +95,9 @@ export default class EuropePMC {
                   }
                 })
                 .catch((error) => {
-                  this._$exceptionHandler(error);
+                  if(!deliberatelyCancelled){
+                    this._$exceptionHandler(error);
+                  }
                   return this._$q.reject(error);
                 });
   }

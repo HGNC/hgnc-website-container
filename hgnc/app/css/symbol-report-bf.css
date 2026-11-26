@@ -93,6 +93,17 @@ div.tab-content {
 .article i.fa:hover {
   color: #fab700;
 }
+.article i.fa:hover {
+  color: #fab700;
+}
+
+/* Spec E1: inline enrichment hint shown while Europe PMC details load
+   behind the already-rendered plain PMID fallback list. */
+.pubmed-loading {
+  color: #777;
+  font-style: italic;
+  margin-bottom: 10px;
+}
 
 .panel-body > .col {
   padding-left: 0;

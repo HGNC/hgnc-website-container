@@ -170,6 +170,19 @@
 .genegroup-report .value-container .field-value:first-child {
   margin-top: 0;
 }
+.genegroup-report .value-container .article:nth-of-type(2),
+.genegroup-report .value-container .field-value:first-child {
+  margin-top: 0;
+}
+
+/* Spec E1: inline enrichment hint shown while Europe PMC details load
+   behind the already-rendered plain PMID fallback list (pubmedalizer
+   is shared with the symbol-report app; same rule there). */
+.genegroup-report .value-container .pubmed-loading {
+  color: #777;
+  font-style: italic;
+  margin: 4px 0;
+}
 
 .genegroup-report .section {
   margin-bottom: 20px;
