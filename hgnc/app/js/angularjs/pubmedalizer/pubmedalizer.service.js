@@ -4,13 +4,14 @@
 // file/module/service register as pubmedalizer / hgnc.pubmedalizer; it is
 // consumed by the genegroup and symbol-report apps.
 export default class EuropePMC {
-  constructor($q, $http, $exceptionHandler, $sce){
+  constructor($q, $http, $exceptionHandler, $sce, $sanitize){
     'ngInject';
 
     this._$q = $q;
     this._$http = $http;
     this._$exceptionHandler = $exceptionHandler;
     this._$sce = $sce;
+    this._$sanitize = $sanitize;
   }
 
   decodeHtmlEntities(text) {
@@ -51,7 +52,10 @@ export default class EuropePMC {
                       const refObj = {
                         pmid: 'PMID: '+rawRef.pmid,
                         pmidInt: rawRef.pmid,
-                        title: this._$sce.trustAsHtml(this.decodeHtmlEntities(rawRef.title)),
+                        // Backlog item 11 discharge (spec E1): Europe PMC
+                        // titles are third-party content — $sanitize before
+                        // the $sce trust, so hostile markup never renders.
+                        title: this._$sce.trustAsHtml(this._$sanitize(this.decodeHtmlEntities(rawRef.title))),
                         authorString: 'Unknown',
                         firstAuthor: 'Unknown',
                         journal: 'Unknown'

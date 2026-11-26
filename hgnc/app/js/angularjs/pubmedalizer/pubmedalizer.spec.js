@@ -40,6 +40,7 @@ describe('Pubmedalizer', () => {
       it('should have a $http', () => expect(Service._$http).toBeDefined());
       it('should have a $sce', () => expect(Service._$sce).toBeDefined());
       it('should have a $exceptionHandler', () => expect(Service._$exceptionHandler).toBeDefined());
+      it('should have a $sanitize (spec E1)', () => expect(Service._$sanitize).toBeDefined());
     });
 
     describe('.getReference()', () => {
@@ -91,6 +92,18 @@ describe('Pubmedalizer', () => {
           expect(res.map((ref) => Object.assign({}, ref, {title: $sce.valueOf(ref.title)}))).toEqual(expResult);
         });
         $httpBackend.flush();
+      });
+      it('should sanitize hostile markup out of the title before trusting it (spec E1)', () => {
+        fakeJSONP.resultList.result[0].title = 'Legit title <img src=x onerror=alert(1)> <script>evil()</script>';
+        requestHandler.respond(200, fakeJSONP);
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $httpBackend.flush();
+        const title = $sce.valueOf(res[0].title);
+        expect(title).toContain('Legit title');
+        expect(title).not.toContain('onerror');
+        expect(title).not.toContain('<script');
+        expect(title).not.toContain('evil()');
       });
       it('should reject instead of swallowing it when the EuropePMC request fails', () => {
         requestHandler.respond(500, 'server error');
