@@ -18,6 +18,11 @@ describe('Pubmedalizer', () => {
     beforeEach(angular.mock.module(($provide) => {
       $provide.decorator('$exceptionHandler', () => jasmine.createSpy('$exceptionHandler'));
     }));
+    // Test-environment amendment of record (spec E1): once the response
+    // cache exists, the shared PMID fixture makes these tests
+    // order-dependent — one test's cache write would feed the next test's
+    // request. Storage isolation, not assertion weakening.
+    beforeEach(() => sessionStorage.clear());
     beforeEach(angular.mock.inject((EuropePMC, $injector) => {
       Service = EuropePMC;
       $httpBackend = $injector.get('$httpBackend');
@@ -134,6 +139,121 @@ describe('Pubmedalizer', () => {
       });
       it('should throw an error if there is a problem with Europe PMC', () => {
         expect(Service.getReference).toThrowError('pmids is undefined');
+      });
+    });
+
+    describe('.getReference() sessionStorage cache (spec E1)', () => {
+      let requestHandler, pmids, fakeJSONP;
+      beforeEach(() => {
+        pmids = '1565476, 2284096';
+        requestHandler = $httpBackend.whenGET(
+          'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:1565476 OR ext_id:2284096&resulttype=core&format=json'
+        );
+        fakeJSONP = {
+          resultList: {
+            result: [{
+              abstractText: 'Lorum Ipsum',
+              authorString: 'Ipsum L.',
+              journalInfo: {
+                dateOfPublication: '1992 Apr',
+                journal: { isoabbreviation: 'Oncogene' },
+                volume: '7',
+                issue: '4'
+              },
+              pageInfo: '795-799',
+              pmid: '1565476',
+              title: 'The Lorum and Ipsum show'
+            }]
+          }
+        };
+      });
+
+      it('should write a fresh cache entry after a successful fetch (spec E1)', () => {
+        requestHandler.respond(200, fakeJSONP);
+        Service.getReference(pmids);
+        $httpBackend.flush();
+        const raw = sessionStorage.getItem('hgnc:epmc:1565476,2284096');
+        expect(raw).not.toBeNull();
+        const entry = JSON.parse(raw);
+        expect(entry.ts).toBeGreaterThan(Date.now() - 60000);
+        expect(entry.result).toEqual(fakeJSONP.resultList.result);
+      });
+
+      it('should serve a second call from the cache without re-requesting Europe PMC (spec E1)', () => {
+        requestHandler.respond(200, fakeJSONP);
+        let first;
+        Service.getReference(pmids).then((data) => { first = data; });
+        $httpBackend.flush();
+        // Permuted order + different whitespace must hit the same key.
+        let second;
+        Service.getReference('2284096, 1565476').then((data) => { second = data; });
+        $rootScope.$apply();
+        expect(second).toBeDefined();
+        expect($sce.valueOf(second[0].title)).toBe($sce.valueOf(first[0].title));
+        expect(second[0].pmidInt).toBe('1565476');
+      });
+
+      it('should serve a pre-seeded fresh cache entry without any HTTP request (spec E1)', () => {
+        sessionStorage.setItem('hgnc:epmc:1565476,2284096', JSON.stringify({
+          ts: Date.now(),
+          result: fakeJSONP.resultList.result
+        }));
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $rootScope.$apply();
+        expect(res).toBeDefined();
+        expect(res[0].pmidInt).toBe('1565476');
+        expect(res[0].journal).toBe('Oncogene 1992 Apr;7(4)795-799');
+      });
+
+      it('should re-run sanitization when hydrating from the cache (spec E1)', () => {
+        const hostile = JSON.parse(JSON.stringify(fakeJSONP));
+        hostile.resultList.result[0].title = 'Cached <script>evil()</script> title';
+        sessionStorage.setItem('hgnc:epmc:1565476,2284096', JSON.stringify({
+          ts: Date.now(),
+          result: hostile.resultList.result
+        }));
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $rootScope.$apply();
+        const title = $sce.valueOf(res[0].title);
+        expect(title).not.toContain('<script');
+        expect(title).not.toContain('evil()');
+      });
+
+      it('should bypass a stale (TTL-expired) cache entry and refetch (spec E1)', () => {
+        sessionStorage.setItem('hgnc:epmc:1565476,2284096', JSON.stringify({
+          ts: Date.now() - (25 * 60 * 60 * 1000),
+          result: fakeJSONP.resultList.result
+        }));
+        requestHandler.respond(200, fakeJSONP);
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $httpBackend.flush();
+        expect(res).toBeDefined();
+        expect(res[0].pmidInt).toBe('1565476');
+        const stored = JSON.parse(sessionStorage.getItem('hgnc:epmc:1565476,2284096'));
+        expect(stored.ts).toBeGreaterThan(Date.now() - 60000);
+      });
+
+      it('should treat a corrupt cache entry as a miss and refetch (spec E1)', () => {
+        sessionStorage.setItem('hgnc:epmc:1565476,2284096', '}{ not json');
+        requestHandler.respond(200, fakeJSONP);
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $httpBackend.flush();
+        expect(res).toBeDefined();
+        expect(res[0].pmidInt).toBe('1565476');
+      });
+
+      it('should survive sessionStorage write failures (quota/privacy) (spec E1)', () => {
+        spyOn(sessionStorage, 'setItem').and.throwError(new Error('quota exceeded'));
+        requestHandler.respond(200, fakeJSONP);
+        let res;
+        Service.getReference(pmids).then((data) => { res = data; });
+        $httpBackend.flush();
+        expect(res).toBeDefined();
+        expect(res[0].pmidInt).toBe('1565476');
       });
     });
 
