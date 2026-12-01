@@ -32,6 +32,16 @@ angular.module('hgnc.genegroup').config(ggConfig);
 import ggCanonicalRun from './canonical.run';
 angular.module('hgnc.genegroup').run(ggCanonicalRun);
 
+// Registered AFTER the canonical run block on purpose: same-criteria
+// $transitions.onSuccess hooks run in registration order, so the canonical
+// href is computed from the pre-conversion URL before the path bridge
+// rewrites the address bar to the F11 path form — the shipped
+// fragment-form canonical byte-form stays intact until Task 4's
+// pre-sanctioned supersession flips it (the symbol-report index.js
+// ordering-comment precedent, carried).
+import ggPathBridgeRun from './path-bridge.run';
+angular.module('hgnc.genegroup').run(ggPathBridgeRun);
+
 angular.module('hgnc.genegroup').run(function($transitions, $trace) {
   'ngInject';
   
