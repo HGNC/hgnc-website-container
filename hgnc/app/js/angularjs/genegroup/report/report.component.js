@@ -1,3 +1,5 @@
+import groupReportTitle, { GENEGROUP_SHELL_TITLE } from '../title.policy';
+
 class ReportCtrl {
   constructor($window, $exceptionHandler, HelpModal, Canonical) {
     "ngInject";
@@ -28,6 +30,17 @@ class ReportCtrl {
         } else {
           this.notFound = true;
           this.groupMessage = "Group not found";
+          // F11 Task 5 (spec f11-genegroup-path-urls.md, D6, the P2-A
+          // analog — the F6 symbol-report setReport 204-branch precedent,
+          // gate round-1 P2-A): an in-app valid→204 transition lands here
+          // with the PREVIOUS record's title still standing (this branch
+          // previously never touched it — the known-defect class). Reset
+          // to the shell's static title, byte-pinned (the served
+          // /data/genegroup/ index <title>; exported by the title policy
+          // so the byte-form has one source, the D8 named-export shape) —
+          // byte-identical to what a fresh 204 deep-link shows, where the
+          // shell's own static title never changed under it.
+          this._$window.document.title = GENEGROUP_SHELL_TITLE;
           // A nonexistent-int id resolves successfully (CGI 204) but renders
           // a soft-404 inside the `report` state — the transition-time
           // canonical policy will already have self-canonicalized this URL.
@@ -36,8 +49,18 @@ class ReportCtrl {
           this._Canonical.clear();
         }
       } else {
-        this._$window.document.title =
-          this.group.groupName + " | HUGO Gene Nomenclature Committee";
+        // F11 Task 5 (spec f11-genegroup-path-urls.md, D6): per-record
+        // <title> at this, the site's only per-record title binding (the
+        // existing live seam — the shipped name-only literal becomes the
+        // pure policy's composition; the F6 symbol-report title.policy
+        // precedent, group-route edition). The policy embeds the resolved
+        // id parenthetical — the uniqueness guarantee (family_new.id is
+        // an int PK; groupName alone is not unique: family_new.name is a
+        // non-unique KEY) — and its null-guard family is unreachable
+        // here by construction (this branch is the else of
+        // !this.group.groupID), so the direct assignment is the whole
+        // seam.
+        this._$window.document.title = groupReportTitle(this.group);
 
         let genesInFamily = 0;
         if (this.group.genes) {
