@@ -129,6 +129,7 @@
 // constant below is the app's mounted path (a path, not a host; identical
 // on the dev stack and live).
 import pathBridgeDecision, {
+  REPORT_BASE_PATH,
   legacyHashToReportSubpath,
   reportPathUrl,
   reportBasePath,
@@ -137,7 +138,6 @@ import pathBridgeDecision, {
   isStandingMismatchWrite,
 } from './path-bridge.policy';
 
-const REPORT_BASE_PATH = '/data/gene-symbol-report/';
 // Debounce between the last report-route sighting (transition-success
 // digest / $locationChangeSuccess commit) and the address-bar rewrite —
 // sized well above the observed ~100ms load-churn tail (success digest →

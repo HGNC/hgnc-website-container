@@ -28,14 +28,15 @@
 // waiver of record (user decision 2026-10-08, "full rollout, no watch")
 // emits for every gene with a resolved truthy hgnc_id.
 
-import { classifyReportSubpath } from './path-bridge.policy';
+import { classifyReportSubpath, REPORT_BASE_PATH } from './path-bridge.policy';
 
-// The app's mounted report base, made explicit as a PATH constant (C7:
-// a path, never a host — the origin always stays the passed-in one).
-// Single source for both the report href builder below and the T5b
-// root branch's remainder derivation; byte-form identical to the
-// literal the report builder has used since T3.
-const REPORT_BASE_PATH = '/data/gene-symbol-report/';
+// The app's mounted report base — imported from the path-bridge policy,
+// never re-declared (the D8 named-export shape; the F11 Task 7 CR-3
+// carry-in discharge: no module-local base-path literal remains here). A
+// PATH, not a host (C7: a path, never a host — the origin always stays
+// the passed-in one). Single source for both the report href builder
+// below and the T5b root branch's remainder derivation; byte-form
+// identical to the literal the report builder has used since T3.
 
 export default function symbolCanonicalHref(stateName, params, response, origin, pathname) {
   switch (stateName) {
