@@ -18,6 +18,7 @@ module.exports = function(config) {
       'node_modules/jquery/dist/jquery.js',
       'app/js/angularjs/components/canonical/*.spec.js',
       'app/js/angularjs/genegroup/canonical.policy.spec.js',
+      'app/js/angularjs/genegroup/noindex.policy.spec.js',
       'app/js/angularjs/genegroup/path-bridge.policy.spec.js',
       'app/js/angularjs/genegroup/report/report.component.spec.js',
       'app/js/angularjs/genegroup/title.policy.spec.js',
@@ -36,6 +37,7 @@ module.exports = function(config) {
     preprocessors: {
       'app/js/angularjs/components/canonical/*.spec.js': ['browserify'],
       'app/js/angularjs/genegroup/canonical.policy.spec.js': ['browserify'],
+      'app/js/angularjs/genegroup/noindex.policy.spec.js': ['browserify'],
       'app/js/angularjs/genegroup/path-bridge.policy.spec.js': ['browserify'],
       'app/js/angularjs/genegroup/report/report.component.spec.js': ['browserify'],
       'app/js/angularjs/genegroup/title.policy.spec.js': ['browserify'],
