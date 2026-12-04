@@ -104,7 +104,7 @@ angular.module('hgnc.symbolReport').run(srPathBridgeRun);
 // tags), so its registration order relative to the two blocks above is
 // immaterial.
 import symbolNoindexDecision from './noindex.policy';
-import { classifyReportSubpath } from './path-bridge.policy';
+import { classifyReportSubpath, REPORT_BASE_PATH } from './path-bridge.policy';
 // W2 consumption-site import (F6 post-redeploy live-defects hotfix, Task 3;
 // spec f6-post-redeploy-live-defects-hotfix.md, Pin W2; runbook §10.2/§10.4):
 // the benign-vs-hard transition-rejection triage the onError hook's
@@ -112,11 +112,12 @@ import { classifyReportSubpath } from './path-bridge.policy';
 // consume. Pure policy — no Angular, no DOM (house pattern).
 import { isHardTransitionError } from './transition-error.policy';
 
-// The app's mounted report path — a PATH, not a host (C7); mirrors the
-// constant path-bridge.run.js keeps for the same fallback-base role. Task
-// 1's Apache fallback serves the shell anywhere under it, which is what
-// makes the subtree root the right fallback base for the load decision.
-const REPORT_BASE_PATH = '/data/gene-symbol-report/';
+// The app's mounted report path — a PATH, not a host (C7); imported from
+// the path-bridge policy, never re-declared (the D8 named-export shape,
+// the F11 Task 7 CR-3 carry-in discharge — the same single source
+// path-bridge.run.js and the canonical policy import). Task 1's Apache
+// fallback serves the shell anywhere under it, which is what makes the
+// subtree root the right fallback base for the load decision.
 
 angular.module('hgnc.symbolReport').run(function srNoindexRun($transitions) {
   'ngInject';

@@ -24,6 +24,16 @@
 // rides (garbage under the report subtree must not seed a route and must
 // be recognisable as noindex-worthy without touching the router).
 
+// D8's named-export shape (genegroup had it from day one; applied here
+// retroactively as the F11 Task 7 CR-3 carry-in discharge): the app's
+// mounted report base path — a PATH, not a host (C7). Exported so the
+// carriers (canonical.policy, the noindex wiring in index.js,
+// path-bridge.run) IMPORT it rather than re-declaring module-local
+// literals — the single source for the report subtree base. Mirrors the
+// mounted subtree F6 Task 1's Apache fallback serves, which is what
+// makes the subtree root the right fallback base for the load decision.
+export const REPORT_BASE_PATH = '/data/gene-symbol-report/';
+
 const REPORT_ROUTE_PREFIXES = ['hgnc_id', 'symbol'];
 
 // Route-shaped iff exactly two segments, a known route segment plus a
