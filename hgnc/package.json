@@ -29,6 +29,7 @@
     "superfish": "1.7.9"
   },
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
     "@babel/core": "^7.20.2",
     "@babel/preset-env": "^7.20.2",
     "@realfavicongenerator/gulp-real-favicon": "^0.4.16",
@@ -70,6 +71,8 @@
     "karma-ng-html2js-preprocessor": "^1.0.0",
     "karma-spec-reporter": "0.0.32",
     "lodash": "^4.17.21",
+    "markdown-it": "^14.3.3",
+    "markdown-it-anchor": "^9.2.1",
     "marked": "^0.6.1",
     "path": "^0.12.7",
     "pump": "^3.0.0",
