@@ -187,9 +187,26 @@ function eleventyBuild(base, cb, args) {
 
   eleventy.stdout.on("data", eleventyLogger);
   eleventy.stderr.on("data", eleventyLogger);
-  eleventy.on("exit", function (code) {
-    cb(code === 0 ? null : "ERROR: Eleventy process exited with code: " + code);
-  });
+
+  // A spawn failure (ENOENT - the binary missing) emits 'error' on the
+  // child, never 'exit' (Node documents that 'exit' "may or may not fire
+  // after an error"), so the 'error' listener fails the task through the
+  // designed message instead of gulp's internal interception of the
+  // listenerless throw (async-done's domain). The settled guard is
+  // one-shot: the callback fires exactly once regardless of event order.
+  let settled = false;
+  const fail = (msg) => {
+    if (!settled) {
+      settled = true;
+      cb(msg);
+    }
+  };
+  eleventy.on("error", (err) =>
+    fail("ERROR: failed to spawn Eleventy: " + err.message)
+  );
+  eleventy.on("exit", (code) =>
+    fail(code === 0 ? null : "ERROR: Eleventy process exited with code: " + code)
+  );
 }
 
 gulp.task("eleventyDev", function (cb) {
