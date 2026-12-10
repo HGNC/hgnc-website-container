@@ -16,7 +16,6 @@ var colors = require("ansi-colors");
 var log = require("fancy-log");
 var child = require("child_process");
 var path = require("path");
-var os = require("os");
 var fs = require("fs-extra");
 const cleanCSS = require("gulp-clean-css");
 var cachebust = require("gulp-cache-bust");
@@ -138,19 +137,19 @@ gulp.task("cleanDist", function () {
 });
 
 // Canonical base provenance (C7): the absolute base for every emitted
-// canonical href comes from the environment via a generated Jekyll config
-// file appended to --config. Fail loud before spawning jekyll - never bake
-// silently-wrong canonicals (Risk-1).
+// canonical href comes from the environment, passed to the spawned Eleventy
+// child as ELEVENTY_CANONICAL_BASE_URL. Fail loud before spawning eleventy -
+// never bake silently-wrong canonicals (Risk-1).
 // Strict shape (scheme + host[:port] only): anything looser lets values
 // containing quotes, userinfo, whitespace or newlines through, and those
-// break out of the YAML scalar below. JSON.stringify then quotes the value
-// so it can only ever be read as a scalar, never re-interpreted as raw
-// YAML keys (e.g. a smuggled include:) - defence in depth (SA-P2).
+// break out of the canonical href attribute. .eleventy.js re-validates the
+// child's ELEVENTY_CANONICAL_BASE_URL against this same pattern - defence
+// in depth (SA-P2).
 const CANONICAL_BASE_PATTERN = /^https?:\/\/[A-Za-z0-9.-]+(:[0-9]+)?$/;
 // Production default for the dist chain: build-dist must never be able to
 // inherit the dev-container literal (http://localhost:8079). The 2026-10-15
 // dist rebuild (cloud-live 392d404e) baked localhost canonicals into 180
-// production pages precisely because build-dist shared jekyllDev's env
+// production pages precisely because build-dist shared eleventyDev's env
 // source and the runbook's operator-typed env prefix was omitted.
 const CANONICAL_BASE_DEFAULT_PROD = "https://www.genenames.org";
 
@@ -167,38 +166,33 @@ function canonicalBaseError(envVar, base) {
   return null;
 }
 
-function jekyllBuild(base, cb) {
-  const tmpConfig = path.join(
-    os.tmpdir(),
-    "_config.canonical." + process.pid + ".yml"
-  );
-  fs.writeFileSync(tmpConfig, "url: " + JSON.stringify(base) + "\n");
-  const jekyll = child.spawn("jekyll", [
-    "build",
-    "--config",
-    "_config.yml,_config.build.yml," + tmpConfig,
-    "--source",
-    "app",
-    "--destination",
-    "dev",
-  ]);
+function eleventyBuild(base, cb) {
+  // The spawned CLI resolves .eleventy.js (dir input app / output dev) from
+  // its cwd, so no --config/--input/--output flags are needed. The base
+  // travels to the child as ELEVENTY_CANONICAL_BASE_URL - .eleventy.js
+  // reads only that var and never CANONICAL_BASE_URL (the 2026-10-15
+  // provenance firewall), so the dev literal can never leak into a
+  // dist-staged build.
+  const eleventy = child.spawn("node_modules/.bin/eleventy", [], {
+    cwd: "/var/www/hgnc",
+    env: { ...process.env, ELEVENTY_CANONICAL_BASE_URL: base },
+  });
 
-  const jekyllLogger = (buffer) => {
+  const eleventyLogger = (buffer) => {
     buffer
       .toString()
       .split(/\n/)
-      .forEach((message) => log("Jekyll: " + message));
+      .forEach((message) => log("Eleventy: " + message));
   };
 
-  jekyll.stdout.on("data", jekyllLogger);
-  jekyll.stderr.on("data", jekyllLogger);
-  jekyll.on("exit", function (code) {
-    fs.unlinkSync(tmpConfig);
-    cb(code === 0 ? null : "ERROR: Jekyll process exited with code: " + code);
+  eleventy.stdout.on("data", eleventyLogger);
+  eleventy.stderr.on("data", eleventyLogger);
+  eleventy.on("exit", function (code) {
+    cb(code === 0 ? null : "ERROR: Eleventy process exited with code: " + code);
   });
 }
 
-gulp.task("jekyllDev", function (cb) {
+gulp.task("eleventyDev", function (cb) {
   // Dev chain: env-driven via CANONICAL_BASE_URL (dev compose literal
   // http://localhost:8079), fail-loud on missing/invalid.
   const base = process.env.CANONICAL_BASE_URL;
@@ -207,10 +201,10 @@ gulp.task("jekyllDev", function (cb) {
     cb(err);
     return;
   }
-  jekyllBuild(base, cb);
+  eleventyBuild(base, cb);
 });
 
-gulp.task("jekyllDist", function (cb) {
+gulp.task("eleventyDist", function (cb) {
   // Production chain: defaults to the production origin and reads ONLY
   // CANONICAL_BASE_URL_PROD as an explicit override. It must never read
   // CANONICAL_BASE_URL - that is the dev-container literal, and its
@@ -222,7 +216,7 @@ gulp.task("jekyllDist", function (cb) {
     cb(err);
     return;
   }
-  jekyllBuild(base, cb);
+  eleventyBuild(base, cb);
 });
 
 gulp.task("dev2dist", function () {
@@ -457,7 +451,7 @@ gulp.task(
   gulp.series(
     "apacheDown",
     "cleanDev",
-    "jekyllDev",
+    "eleventyDev",
     gulp.parallel("copyAdmDev", gulp.series("views", "browserify")),
     "jsCopyDev",
     "apacheUp"
@@ -467,14 +461,14 @@ gulp.task(
 // build-dist deliberately chains through the dev tree: copyAdmDist and jsCopyDev
 // both dest dev because the dev tree is the staging ground - dev2dist then copies
 // dev/** -> dist (a task named copyAdmDist writing to dev looks like a bug until
-// this is known). jekyllDist leaves dev/ carrying production canonicals until the
+// this is known). eleventyDist leaves dev/ carrying production canonicals until the
 // dev rebuild - see the superproject README rebuild runbook (R6W.4 lesson).
 gulp.task(
   "build-dist",
   gulp.series(
     "apacheDown",
     "cleanDev",
-    "jekyllDist",
+    "eleventyDist",
     gulp.parallel(
       "copyAdmDist",
       "jpgCompress",
