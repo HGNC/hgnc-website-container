@@ -20,4 +20,3 @@ hgnc/app/js/angularjs/config/app.templates.js
 # Do not ignore #
 #################
 !hgnc/app/lib/perl5/VGNC
-.gitleaksignore

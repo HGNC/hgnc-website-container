@@ -1,0 +1,49 @@
+# .gitleaksignore — gitleaks findings reviewed and confirmed as false positives.
+# Triaged 2026-12-08 with gitleaks 8.30.1 (full git-history scan).
+# Fingerprint format: <commit>:<path>:<rule>:<line>. Delete a line to re-enable its finding.
+#
+# aws-access-token hits in README.md (old commits, gone from HEAD):
+# GitHub auto-generated private-user-images.githubusercontent.com signed JWT
+# image URLs in pasted screenshots — scoped to a single image, self-expiring,
+# not project credentials.
+#
+# generic-api-key hits in hgnc|vgnc app.constants.js: reCAPTCHA *site* keys,
+# public by design; server-side verification uses HGNC_RECAPTCHA_*/VGNC_RECAPTCHA_*
+# environment variables.
+#
+# generic-api-key hit in hgnc/app/lib/perl5/HGNC/CaptchaForm.pm:50 (commit
+# d5109d60): a legacy reCAPTCHA v2 *secret* key hardcoded in git history.
+# Kept visible until the keypair was rotated — rotation confirmed in the
+# Google reCAPTCHA admin console on 2026-12-08, so the value in history is
+# now dead and is ignored here. Delete this line to audit it again.
+
+12d23e48333d2895876309d24c2f73f4f822af3b:README.md:aws-access-token:20
+12d23e48333d2895876309d24c2f73f4f822af3b:README.md:aws-access-token:21
+1c77665d38426a2242766a425284bf502abb3ece:README.md:aws-access-token:20
+1c77665d38426a2242766a425284bf502abb3ece:README.md:aws-access-token:21
+203f5ac53395b3c97c75aedf08e4f2db1356f452:README.md:aws-access-token:19
+2b41716c7c250b993e13879283ad61dcc3a3812c:README.md:aws-access-token:19
+2b41716c7c250b993e13879283ad61dcc3a3812c:README.md:aws-access-token:20
+2b41716c7c250b993e13879283ad61dcc3a3812c:README.md:aws-access-token:21
+498c0c1f346b8192863794242e863ba2253bd997:README.md:aws-access-token:19
+498c0c1f346b8192863794242e863ba2253bd997:README.md:aws-access-token:20
+498c0c1f346b8192863794242e863ba2253bd997:README.md:aws-access-token:21
+519de0deee8e01c0b89fd1ed9e75d5de8ec37416:README.md:aws-access-token:27
+53c7c77a416f7beaede295ba306ed1f73ed2d2c9:README.md:aws-access-token:21
+56e84d5d210216a83d82efc1ac9901ff24cc9337:README.md:aws-access-token:28
+56e84d5d210216a83d82efc1ac9901ff24cc9337:README.md:aws-access-token:29
+8eb0ffb0ffcd39317c638952b6e87c5641631fd1:README.md:aws-access-token:19
+a9e088e4ceb7b4795be79ca10c993c00d40298d1:README.md:aws-access-token:27
+a9e088e4ceb7b4795be79ca10c993c00d40298d1:README.md:aws-access-token:28
+a9e088e4ceb7b4795be79ca10c993c00d40298d1:README.md:aws-access-token:29
+b835799427de3bb69dfafd53f319ae3636747917:hgnc/app/js/angularjs/config/app.constants.js:generic-api-key:5
+c3781988f95cabfb814b616a6cde2f8883c8487e:README.md:aws-access-token:28
+c3781988f95cabfb814b616a6cde2f8883c8487e:README.md:aws-access-token:29
+c5c8c736ab27909456183a39f55640e46113e271:README.md:aws-access-token:27
+cbbf824fdd53a93b0552a3f5057bba0dae94ed57:README.md:aws-access-token:27
+cbbf824fdd53a93b0552a3f5057bba0dae94ed57:README.md:aws-access-token:28
+cbbf824fdd53a93b0552a3f5057bba0dae94ed57:README.md:aws-access-token:29
+d5109d604d827a7fd2a02bf48ee414b71daf8468:hgnc/app/js/angularjs/config/app.constants.js:generic-api-key:2
+eb5535baa525eff612a0549314cbf89de2e9a2b1:vgnc/app/js/angularjs/config/app.constants.js:generic-api-key:7
+ee2377e460befd5adafd5fecab18aad1c5aa5904:README.md:aws-access-token:21
+d5109d604d827a7fd2a02bf48ee414b71daf8468:hgnc/app/lib/perl5/HGNC/CaptchaForm.pm:generic-api-key:50
