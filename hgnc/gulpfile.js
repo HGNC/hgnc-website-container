@@ -166,14 +166,14 @@ function canonicalBaseError(envVar, base) {
   return null;
 }
 
-function eleventyBuild(base, cb) {
+function eleventyBuild(base, cb, args) {
   // The spawned CLI resolves .eleventy.js (dir input app / output dev) from
   // its cwd, so no --config/--input/--output flags are needed. The base
   // travels to the child as ELEVENTY_CANONICAL_BASE_URL - .eleventy.js
   // reads only that var and never CANONICAL_BASE_URL (the 2026-10-15
   // provenance firewall), so the dev literal can never leak into a
   // dist-staged build.
-  const eleventy = child.spawn("node_modules/.bin/eleventy", [], {
+  const eleventy = child.spawn("node_modules/.bin/eleventy", args || [], {
     cwd: "/var/www/hgnc",
     env: { ...process.env, ELEVENTY_CANONICAL_BASE_URL: base },
   });
@@ -217,6 +217,23 @@ gulp.task("eleventyDist", function (cb) {
     return;
   }
   eleventyBuild(base, cb);
+});
+
+gulp.task("eleventyWatch", function (cb) {
+  // R1a watch/regeneration wiring: Eleventy's native incremental watcher.
+  // Apache on :8079 already serves dev/, so no Eleventy dev-server is
+  // started (C5 topology unchanged) and Apache stays up - only the HTML
+  // surface regenerates on source/partial edits. Long-running:
+  // eleventyBuild calls back only when the child exits, so this task never
+  // completes while the watch lives. Same dev base resolution as
+  // eleventyDev: CANONICAL_BASE_URL, fail-loud before the spawn.
+  const base = process.env.CANONICAL_BASE_URL;
+  const err = canonicalBaseError("CANONICAL_BASE_URL", base);
+  if (err) {
+    cb(err);
+    return;
+  }
+  eleventyBuild(base, cb, ["--watch"]);
 });
 
 gulp.task("dev2dist", function () {
