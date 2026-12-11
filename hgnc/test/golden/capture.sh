@@ -12,15 +12,25 @@
 #           then publish the real corpora:
 #             test/fixtures/markdown/<source path>/source.md|expected.html
 #             test/fixtures/toc/<url path>/input.html|expected.html
-#   cases   Build a scratch app containing only the authored synthetic
-#           kramdown case inputs (test/golden/cases/kramdown/*.md as
-#           _cases/*.md — a Jekyll collection is the config-level way to
-#           make Jekyll run authored .md files through the same markdown
-#           converter hook) and publish:
-#             test/fixtures/kramdown-cases/<case>.source.md|expected.html
-#           Zero authored cases: exit 0 and change nothing (the fixture
-#           dir stays absent). The nokogiri/toc synthetic suites and
-#           oracle.rb are Task 2's (2026-12-11 P2-1 amendment).
+#   cases   Run the three synthetic-case suites over the authored inputs
+#           under test/golden/cases/ and publish their expected files:
+#             kramdown    test/golden/cases/kramdown/*.md -> a scratch app
+#                         (_cases/*.md, a Jekyll collection is the
+#                         config-level way to make Jekyll run authored .md
+#                         files through the same markdown converter hook)
+#                         -> test/fixtures/kramdown-cases/
+#                         <case>.source.md|expected.html
+#             nokogiri    test/golden/cases/nokogiri/*.in.html ->
+#                         test/golden/oracle.rb (the exact tocGenerator.rb
+#                         expression, Nokogiri 1.19.6 / libxml2 2.13.9) ->
+#                         test/fixtures/nokogiri-cases/<case>.expected.html
+#             toc         test/golden/cases/toc/*.in.html -> the UNMODIFIED
+#                         app/_plugins/tocGenerator.rb under a stub Liquid
+#                         @context (also oracle.rb) ->
+#                         test/fixtures/toc-cases/<case>.expected.html
+#           (nokogiri/toc suites: 2026-12-11 P2-1 amendment, Task 2.)
+#           A suite with zero authored cases wipes its stale fixture dir
+#           and keeps it absent (no error); the manifest is still rewritten.
 #
 # Both modes rewrite test/fixtures/MANIFEST.tsv (path <TAB> bytes <TAB>
 # sha256, sorted, lowercase hex — the F1 TSV convention): the walk covers
@@ -40,6 +50,8 @@
 #       front matter prepended in the scratch copy (Jekyll reads only
 #       front-matter files as collection documents), so the captured
 #       source is the file body either way.
+#   nokogiri-cases/ and toc-cases/ — flat, <case>.expected.html only (the
+#       authored .in.html input lives under test/golden/cases/).
 #
 # Determinism: scratch is /tmp/f2b-golden (in-container, never the bind
 # mount), wiped at the start of every run; no timestamps, no scratch or
@@ -72,7 +84,7 @@ MODE=${1:-}
 usage() {
   echo "usage: sh test/golden/capture.sh <real|cases>" >&2
   echo "  real   capture the real corpora (markdown pairs, toc pairs) from a scratch Jekyll build" >&2
-  echo "  cases  capture the authored synthetic kramdown cases (zero authored cases: no-op)" >&2
+  echo "  cases  capture the authored synthetic cases (kramdown via a scratch Jekyll build; nokogiri + toc via oracle.rb; zero authored cases per suite: no-op)" >&2
   exit 2
 }
 
@@ -170,17 +182,14 @@ mode_real() {
   echo "manifest: $manifest_rows rows over test/fixtures/ (incl. the comment header)"
 }
 
-mode_cases() {
+cases_kramdown() {
   cases_src=$ROOT/test/golden/cases/kramdown
 
   # Zero authored cases: nothing to build; the kramdown-cases fixture dir
-  # must stay absent (stale fixtures from removed cases are wiped); the
-  # manifest is still rewritten — byte-identically, since nothing under
-  # test/fixtures/ changed.
+  # must stay absent (stale fixtures from removed cases are wiped).
   if [ ! -d "$cases_src" ] || [ -z "$(ls "$cases_src"/*.md 2>/dev/null)" ]; then
     echo "kramdown cases: none authored - nothing to capture (test/fixtures/kramdown-cases stays absent)"
     rm -rf "$FIXTURES/kramdown-cases"
-    write_manifest
     return 0
   fi
 
@@ -228,8 +237,34 @@ mode_cases() {
   done
 
   n_cases=$(find "$FIXTURES/kramdown-cases" -type f -name '*.expected.html' | wc -l | tr -d ' ')
-  write_manifest
   echo "kramdown cases: $n_cases captured (source.md + expected.html per authored case)"
+}
+
+# The nokogiri and toc suites are standalone Ruby (oracle.rb) — no Jekyll
+# build, no scratch app. Stale fixtures for removed cases are wiped before
+# each run; a zero-case suite keeps its fixture dir absent.
+cases_oracle() {
+  suite=$1
+  cases_src=$ROOT/test/golden/cases/$suite
+  fixtures_dst=$FIXTURES/$suite-cases
+
+  if [ ! -d "$cases_src" ] || [ -z "$(ls "$cases_src"/*.in.html 2>/dev/null)" ]; then
+    echo "$suite cases: none authored - nothing to capture (test/fixtures/$suite-cases stays absent)"
+    rm -rf "$fixtures_dst"
+    return 0
+  fi
+
+  rm -rf "$fixtures_dst"
+  ruby "$ROOT/test/golden/oracle.rb" "$suite" "$cases_src" "$fixtures_dst"
+}
+
+mode_cases() {
+  cases_kramdown
+  cases_oracle nokogiri
+  cases_oracle toc
+  # The single manifest rewrite of this mode: covers every fixture of every
+  # suite (plus the real corpora if an earlier `real` run captured them).
+  write_manifest
 }
 
 if [ "$MODE" = "real" ]; then
