@@ -8,7 +8,9 @@
 //     the input is never re-serialized, so identity is byte-exact.
 //   - Otherwise: parse the whole content (the Nokogiri 1.19.6 /
 //     libxml2 2.13.9 HTML round trip, via the Task-2 layer
-//     eleventy/nokogiri-html.js), set id="tocAnchor-<level>-<section>[-<n>]"
+//     eleventy/nokogiri-html.js — a pure consumer of that parser: the
+//     libxml2 name→id mirror is part of the parse there, not a walk here),
+//     set id="tocAnchor-<level>-<section>[-<n>]"
 //     on every h2 and each h2's following-sibling h3s of the same parent
 //     before the next h2 sibling (replacing an existing id in place),
 //     build the TOC list with the Ruby's exact markup strings, parse the
@@ -72,27 +74,6 @@ const ANCHOR_PREFIX = "tocAnchor-";
 const CONTENTS_LABEL = "Contents";
 const MIN_ITEMS_TO_SHOW_TOC = 0;
 
-// libxml2 2.13.9 parse-time quirk, probed in-container on the toolchain of
-// record (Nokogiri 1.19.6): a start tag with a `name` attribute and no `id`
-// gets a mirrored `id` attribute (same value, appended after the LAST
-// attribute — probed: <a class="c" name="X"> → <a class="c" name="X"
-// id="X">), on exactly these elements: the HTML 4 named-anchor set (a,
-// applet, form, frame, iframe, img, map) plus div and p. Form-control
-// names (input, button, select, textarea, object, param) and every other
-// element (span, h2, li, …) are NOT mirrored; an existing id on any
-// element suppresses the mirror. The corpus of record exercises this only
-// via <a name="…"> (210 occurrences across the 30 changed inputs, e.g. the
-// <a name="FILTER-…"> definition rows of help/biomart and the
-// <a name="gd_…"> field headings of help/custom-downloads). This rule is
-// missing from the Task-2 parse layer eleventy/nokogiri-html.js (outside
-// this task's Files list — it stays untouched); the port reproduces the
-// Ruby's observable round trip by mirroring right after the parse, before
-// the TOC rewrite (result-equivalent: the mirror never lands on an h2/h3,
-// so it cannot interact with the TOC's own id assignment).
-const NAME_ID_MIRROR_ELEMENTS = new Set([
-  "a", "applet", "div", "form", "frame", "iframe", "img", "map", "p",
-]);
-
 // Nokogiri's Node#text: the concatenation of every text node in the
 // subtree, in document order (comments contribute nothing; a script/style
 // element's raw text is a text node and counts).
@@ -121,31 +102,6 @@ function setNodeId(node, value) {
     }
   }
   node.attrs.push(["id", value]);
-}
-
-// The name→id mirror above, as a post-parse tree walk (depth-first, in
-// document order — order is not observable, but the walk mirrors the parse
-// it stands in for). Only the elements of the pinned set with a name and no
-// id are touched.
-function mirrorNameToId(nodes) {
-  for (const node of nodes) {
-    if (node.type !== "element") {
-      continue;
-    }
-    let nameValue = null;
-    let hasId = false;
-    for (const [name, value] of node.attrs) {
-      if (name === "name") {
-        nameValue = value; // first occurrence wins (libxml2 keeps the first)
-      } else if (name === "id") {
-        hasId = true;
-      }
-    }
-    if (nameValue !== null && !hasId && NAME_ID_MIRROR_ELEMENTS.has(node.name)) {
-      node.attrs.push(["id", nameValue]);
-    }
-    mirrorNameToId(node.children);
-  }
 }
 
 // doc.css('h2') equivalent: every h2 element in document (pre-)order, with
@@ -221,7 +177,6 @@ function tocGenerate(html) {
   }
 
   const bodyChildren = parseBodyChildren(html);
-  mirrorNameToId(bodyChildren);
   const h2Entries = findH2Entries(bodyChildren);
 
   let tocHtml = "";

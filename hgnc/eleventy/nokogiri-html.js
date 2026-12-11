@@ -6,10 +6,11 @@
 //
 //   parseBodyChildren(html) — the parse side of
 //     Nokogiri::HTML(html): a tokenizer plus libxml2's auto-close table,
-//     the html/head/body routing (head-ish elements at a fragment's start
-//     land in <head> and never reach body children), the blank-text-node
-//     drops at html/head/body level, and the implied <p> for leading
-//     body-level text. Returns the <body> element's children.
+//     the name→id attribute mirror at start-tag parse time (the pinned
+//     set below), the html/head/body routing (head-ish elements at a
+//     fragment's start land in <head> and never reach body children), the
+//     blank-text-node drops at html/head/body level, and the implied <p>
+//     for leading body-level text. Returns the <body> element's children.
 //
 //   serializeXhtmlChildren(nodes) — the serialization side of
 //     doc.css('body').children.to_xhtml(indent:3, indent_text:" ")
@@ -29,7 +30,7 @@
 // rewrites, and re-serializes through this pair).
 //
 // Pinned by test/nokogiri-html.test.js over the Ruby-oracle-generated
-// goldens under test/fixtures/nokogiri-cases/ (81 authored cases; every
+// goldens under test/fixtures/nokogiri-cases/ (82 authored cases; every
 // expected byte is Nokogiri's own output — captured by
 // `sh test/golden/capture.sh cases`, never hand-edited).
 //
@@ -120,6 +121,20 @@ const HEAD_ELEMENTS = new Set([
 const BOOLEAN_ATTRS = new Set([
   "checked", "compact", "declare", "defer", "disabled", "ismap", "multiple",
   "nohref", "noresize", "noshade", "nowrap", "readonly", "selected",
+]);
+
+// libxml2 2.13.9 parse-time behavior, probed in-container on the toolchain
+// of record (Nokogiri 1.19.6): a start tag carrying a `name` attribute and
+// no `id` receives a mirrored `id` attribute (same value, appended after
+// the last attribute) on exactly these elements — the HTML 4 named-anchor
+// set (a, applet, form, frame, iframe, img, map) plus div and p. Form
+// controls (input, button, select, textarea, object, param) and every
+// other element are NOT mirrored, and an existing id on any element
+// suppresses the mirror. Pinned by cases/nokogiri/name-id-mirror.in.html
+// (relocated from toc-generator.js's post-parse walk, Task F2b.3b — the
+// mirror belongs to the parse, where libxml2 performs it).
+const NAME_ID_MIRROR_ELEMENTS = new Set([
+  "a", "applet", "div", "form", "frame", "iframe", "img", "map", "p",
 ]);
 
 // Start tags that close an open <p> (libxml2's implied-end rule for p;
@@ -366,6 +381,29 @@ function parseAttrs(input, i) {
   return { attrs, selfClosing, pos: i };
 }
 
+// The name→id mirror (NAME_ID_MIRROR_ELEMENTS above), applied where
+// libxml2 applies it: while the start tag's attribute list is finalized,
+// before the element enters the tree and before any auto-close. First
+// occurrence wins for a duplicated name (libxml2 keeps the first); the
+// mirrored id is appended after the last attribute.
+function mirrorNameId(name, attrs) {
+  if (!NAME_ID_MIRROR_ELEMENTS.has(name)) {
+    return;
+  }
+  let nameValue = null;
+  let hasId = false;
+  for (const [attrName, value] of attrs) {
+    if (attrName === "name") {
+      nameValue = value;
+    } else if (attrName === "id") {
+      hasId = true;
+    }
+  }
+  if (nameValue !== null && !hasId) {
+    attrs.push(["id", nameValue]);
+  }
+}
+
 // Tokenize the fragment. Tokens:
 //   { kind: "start", name, attrs, rawText? }  (rawText present for
 //       script/style — their end tag is consumed by the tokenizer)
@@ -408,6 +446,7 @@ function tokenize(input) {
         continue;
       }
       const { attrs, selfClosing, pos: afterTag } = parseAttrs(input, i);
+      mirrorNameId(name, attrs);
       pos = afterTag;
       if (RAW_TEXT_ELEMENTS.has(name) && !selfClosing) {
         const { content, pos: afterRaw } = scanRawText(input, pos, name);
