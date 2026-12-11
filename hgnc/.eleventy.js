@@ -3,7 +3,7 @@
 // Config-only Jekyll compatibility: the app/ template tree renders unmodified
 // (zero app/ source edits); every Jekyll → Eleventy compat gap the 2026-12-08
 // spec-time probe surfaced is closed here, at config level. F2b owns the
-// byte-exact port of the three shims marked [F2b] below — F2a only needs the
+// byte-exact port of the shims marked [F2b] below — F2a only needs the
 // page set, the URLs and the canonicals right.
 //
 // Eleventy resolves this file from its cwd (/var/www/hgnc — the gulp cwd), so
@@ -13,6 +13,11 @@
 
 const markdownIt = require("markdown-it");
 const anchor = require("markdown-it-anchor");
+
+// F2b Task 3: the toc_generate filter — port of app/_plugins/tocGenerator.rb
+// (pinned by test/toc-generator.test.js). See the module header for the
+// port's fidelity notes.
+const { tocGenerate } = require("./eleventy/toc-generator");
 
 // Canonical base provenance (C2): the absolute base for every emitted
 // canonical href. Strict shape (scheme + host[:port] only) — anything looser
@@ -165,16 +170,14 @@ module.exports = function (eleventyConfig) {
   // false makes every existing include work verbatim.
   eleventyConfig.setLiquidOptions({ dynamicPartials: false });
 
-  // [F2b] toc_generate identity stub: default.html pipes every non-no_toc
-  // page (plus three newsletter layouts) through
-  // {{ content | toc_generate }} — Jekyll's site.plugin tocGenerator.rb.
-  // Eleventy's Liquid runs strictFilters, so a missing filter is fatal (0
-  // files written); this identity stub keeps the build alive. Content passes
-  // through unchanged at F2a — pages render without the TOC panel and without
-  // tocAnchor-* ids; the degradation is confined to the already-red parity
-  // diff. F2b ports the real generator byte-exact, with its standalone
-  // equivalence test.
-  eleventyConfig.addLiquidFilter("toc_generate", (content) => content);
+  // toc_generate: port of app/_plugins/tocGenerator.rb (Jekyll 4.4.1's site
+  // plugin; the Nokogiri 1.19.6 / libxml2 2.13.9 round trip runs through
+  // eleventy/nokogiri-html.js), pinned by test/toc-generator.test.js over
+  // the 141 captured filter invocations (30 changed byte-identical, 111
+  // identity) and the synthetic toc cases. default.html pipes every
+  // non-no_toc page (plus three newsletter layouts) through
+  // {{ content | toc_generate }}.
+  eleventyConfig.addLiquidFilter("toc_generate", (content) => tocGenerate(content));
 
   // Markdown of record (R6): markdown-it with html: true (Jekyll/kramdown
   // passed raw HTML through; linkify/typographer stay off — markdown-it
@@ -190,7 +193,15 @@ module.exports = function (eleventyConfig) {
   // page.layout, and without the shim the guard never fires — the two report
   // shells and two error pages would carry baked canonicals (R5a red + R5c
   // pre-JS zero-canonical red). Key set is the grep-derived page.* census —
-  // no speculative keys. The permalink shim: jekyllPostsPermalink above.
+  // no speculative keys — plus no_toc (added at F2b Task 3): the F2a census
+  // missed it, and it is the layout-level gate of the toc_generate layer —
+  // default.html's {% if page.no_toc %} picks the {{ content }} branch for
+  // the 31 no_toc front-matter sources. It must be a boolean function, NOT a
+  // "{{ no_toc }}" Liquid string: liquidjs renders "" as TRUTHY in an {% if
+  // %} (verified in-container), so the string form would also eat the three
+  // no_toc: false sources' TOCs ("false" is a truthy string too) —
+  // Boolean(data.no_toc) maps true/false/absent exactly as Jekyll does. The
+  // permalink shim: jekyllPostsPermalink above.
   eleventyConfig.addGlobalData("eleventyComputed", {
     page: {
       title: "{{ title }}",
@@ -199,6 +210,7 @@ module.exports = function (eleventyConfig) {
       season: "{{ season }}",
       code: "{{ code }}",
       pdf: "{{ pdf }}",
+      no_toc: (data) => Boolean(data.no_toc),
     },
     permalink: jekyllPostsPermalink,
   });
