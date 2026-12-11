@@ -2,9 +2,7 @@
 //
 // Config-only Jekyll compatibility: the app/ template tree renders unmodified
 // (zero app/ source edits); every Jekyll → Eleventy compat gap the 2026-12-08
-// spec-time probe surfaced is closed here, at config level. F2b owns the
-// byte-exact port of the shims marked [F2b] below — F2a only needs the
-// page set, the URLs and the canonicals right.
+// spec-time probe surfaced is closed here, at config level.
 //
 // Eleventy resolves this file from its cwd (/var/www/hgnc — the gulp cwd), so
 // the spawned CLI needs no --config flag. Beware the glob root: ignore and
@@ -19,33 +17,24 @@ const anchor = require("markdown-it-anchor");
 // port's fidelity notes.
 const { tocGenerate } = require("./eleventy/toc-generator");
 
-// Canonical base provenance (C2): the absolute base for every emitted
-// canonical href. Strict shape (scheme + host[:port] only) — anything looser
-// lets values containing quotes, userinfo, whitespace or newlines through,
-// and those break out of the href attribute. Deliberately duplicated from
-// gulpfile.js (defence in depth, SA-P2 lineage): the gulp task validates
-// before spawning, this config re-validates the spawned child's environment.
-const CANONICAL_BASE_PATTERN = /^https?:\/\/[A-Za-z0-9.-]+(:[0-9]+)?$/;
+// F2b Task 4: the canonical-base guard, moved behaviour-identical (port of
+// the F2a inline guard; pinned by test/config-guards.test.js).
+const {
+  CANONICAL_BASE_ENV_VAR,
+  canonicalBaseError,
+} = require("./eleventy/config-guards");
 
-// Provenance firewall (the 2026-10-15 lesson): the Eleventy child reads ONLY
-// ELEVENTY_CANONICAL_BASE_URL — never CANONICAL_BASE_URL (the dev-container
-// literal http://localhost:8079) — so even a bare `node_modules/.bin/eleventy`
-// run outside the gulp wrapper cannot silently inherit the dev base and bake
-// localhost canonicals into a dist-staged build.
-const CANONICAL_BASE_ENV_VAR = "ELEVENTY_CANONICAL_BASE_URL";
-
-function canonicalBaseError(envVar, base) {
-  if (!base || !CANONICAL_BASE_PATTERN.test(base)) {
-    return (
-      "ERROR: " +
-      envVar +
-      " is missing or invalid - expected scheme + host[:port] only, no path, query, userinfo, whitespace or quotes (e.g. https://example.org or http://localhost:8079); got: '" +
-      base +
-      "'"
-    );
-  }
-  return null;
-}
+// F2b Task 4: Jekyll 4.4.1's post data model — the posts permalink shim
+// (moved behaviour-identical from this file), the category collections
+// comparator/membership rules (document.rb:342-348, 426-446; site.rb
+// post_attr_hash) and the site.categories drop factory with lazy
+// content/excerpt (excerpt.rb; Eleventy 3.1.8's templateContent population
+// order). Pinned by test/jekyll-data.test.js.
+const {
+  jekyllPostsPermalink,
+  createCategories,
+  jekyllPostCollection,
+} = require("./eleventy/jekyll-data");
 
 // dir.input of record — ignore/passthrough entries are project-root-relative,
 // so they carry this prefix (a bare "img" would silently match nothing).
@@ -83,55 +72,6 @@ const JEKYLL_EXCLUDE_IMAGE_EXTENSIONS = [
 const JEKYLL_PASSTHROUGH_FILES = ["robots.txt", "BingSiteAuth.xml"];
 const JEKYLL_PASSTHROUGH_DIRS = ["files", "t"];
 
-// Jekyll's posts permalink /:categories/:year/:month/:day/:title/ — for the
-// 111 posts under news/{announcements,newsletters}/_posts/, :categories is
-// the input path above _posts and :title is the filename slug after the
-// date prefix. The trailing $ anchor keeps non-post pages out.
-const JEKYLL_POST_PATH = /(.+)\/_posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.(?:md|html)$/;
-const INPUT_DIR_PREFIX = /^(?:\.\/)?app\//;
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-// [F2b] posts permalink shim: reproduces Jekyll's /:categories/:year/:month/
-// :day/:title/ from page.inputPath + the front-matter date. Jekyll's rule: a
-// front-matter date: wins over the filename date (2018-11-12-new-website-to-
-// be-released.md carries date: 2018-05-30 and serves at 2018/05/30/) — which
-// is exactly what Eleventy's data.date gives (front matter overrides; the
-// filename date only when absent). Timezone-safe by construction: the date
-// parts are derived from a toISOString() slice — a UTC render — never from
-// local-time Date getters; both sources are UTC-midnight by construction
-// (js-yaml builds date-only scalars with Date.UTC, Eleventy parses filename
-// dates with luxon { zone: "utc" }), so the slice is exact in any container
-// timezone. Non-post pages return undefined and fall through to Eleventy's
-// default permalink behaviour unchanged.
-function jekyllPostsPermalink(data) {
-  const inputPath =
-    data.page && typeof data.page.inputPath === "string"
-      ? data.page.inputPath
-      : "";
-  const match = JEKYLL_POST_PATH.exec(inputPath);
-  if (!match) {
-    return undefined;
-  }
-
-  let isoDate = match[2] + "-" + match[3] + "-" + match[4]; // filename date
-  const date = data.date; // front-matter date wins (Jekyll rule)
-  if (typeof date === "string" && ISO_DATE.test(date)) {
-    isoDate = date;
-  } else if (date instanceof Date && !Number.isNaN(date.getTime())) {
-    const iso = date.toISOString().slice(0, 10); // UTC — see comment above
-    if (ISO_DATE.test(iso)) {
-      isoDate = iso;
-    }
-  }
-
-  const categories = match[1].replace(INPUT_DIR_PREFIX, "");
-  const slug = match[5];
-
-  // :year/:month/:day/ — Jekyll's permalink slashes the date apart; the
-  // regex-derived parts stay verbatim otherwise.
-  return "/" + categories + "/" + isoDate.replace(/-/g, "/") + "/" + slug + "/";
-}
-
 module.exports = function (eleventyConfig) {
   // Canonical base: validate and fail loud before anything renders — a
   // missing/invalid ELEVENTY_CANONICAL_BASE_URL aborts the build rather than
@@ -144,7 +84,9 @@ module.exports = function (eleventyConfig) {
 
   // site.* census across all template sources: site.url only. Jekyll fed it
   // from _config.yml plus the gulp-generated canonical override config; here
-  // the firewall env var is the single source.
+  // the firewall env var is the single source. F2b Task 4 adds
+  // site.categories via eleventyComputed (below) — the deep merge keeps this
+  // site.url intact on every page.
   eleventyConfig.addGlobalData("site", { url: canonicalBase });
 
   // Jekyll exclude set → ignores (project-root-relative — see INPUT_DIR).
@@ -184,9 +126,27 @@ module.exports = function (eleventyConfig) {
   // defaults) + markdown-it-anchor with its defaults (default slugify, no
   // permalink links) as the kramdown auto_ids analog. No footnote/deflist
   // plugins: zero content usage today; F2b's diff decides if that changes.
-  eleventyConfig.setLibrary("md", markdownIt({ html: true }).use(anchor));
+  // The instance is shared with eleventy/jekyll-data.js (the excerpt rule
+  // re-renders the excerpt head through the same pipeline — Jekyll's
+  // converter of record).
+  const markdown = markdownIt({ html: true }).use(anchor);
+  eleventyConfig.setLibrary("md", markdown);
 
-  // [F2b] computed shims. The page shim: Jekyll's page.* namespace exposes
+  // F2b Task 4: the two Jekyll post collections. site.categories is
+  // posts-only and path-shaped (site.rb post_attr_hash over posts.docs;
+  // document.rb:426-446): announcements = app/news/announcements/_posts/*,
+  // newsletters = app/news/newsletters/_posts/* (all 79 newsletters also
+  // declare front-matter categories: newsletters — union'd per Jekyll).
+  // Sorted by the Jekyll comparator (date desc, path desc — the 2018-05-30
+  // tie), pinned by test/jekyll-data.test.js.
+  eleventyConfig.addCollection("announcements", (collectionApi) =>
+    jekyllPostCollection(collectionApi, "announcements"),
+  );
+  eleventyConfig.addCollection("newsletters", (collectionApi) =>
+    jekyllPostCollection(collectionApi, "newsletters"),
+  );
+
+  // Computed shims. The page shim: Jekyll's page.* namespace exposes
   // front-matter keys; Eleventy's built-in page object lacks them (page.url
   // and page.date survive as built-ins and merge with these). The layout key
   // is load-bearing: meta-tags.html's canonical-exclusion guard reads
@@ -200,8 +160,22 @@ module.exports = function (eleventyConfig) {
   // "{{ no_toc }}" Liquid string: liquidjs renders "" as TRUTHY in an {% if
   // %} (verified in-container), so the string form would also eat the three
   // no_toc: false sources' TOCs ("false" is a truthy string too) —
-  // Boolean(data.no_toc) maps true/false/absent exactly as Jekyll does. The
-  // permalink shim: jekyllPostsPermalink above.
+  // Boolean(data.no_toc) maps true/false/absent exactly as Jekyll does.
+  // Pinned by test/config-guards.test.js (key set + no_toc mapping — the F2a
+  // coverage carve-out of record).
+  // The permalink shim: jekyllPostsPermalink, moved from this file (port of
+  // Jekyll's /:categories/:year/:month/:day/:title/ with the front-matter
+  // date override; pinned by test/jekyll-data.test.js).
+  // The site shim (F2b Task 4): eleventyComputed.site.categories — a
+  // computed-data function nested under eleventyComputed receives the page's
+  // data (including collections), unlike a top-level
+  // addGlobalData("eleventyComputed.x", fn) function (observed: called with
+  // no argument). Eleventy resolves it in the deferred computed pass
+  // (resolveRemainingComputedData, after collections populate) and
+  // lodashSets it into this page's site object, leaving site.url above
+  // intact. The drop objects' content/excerpt are lazy getters — reading
+  // templateContent during computed data would throw
+  // TemplateContentPrematureUseError.
   eleventyConfig.addGlobalData("eleventyComputed", {
     page: {
       title: "{{ title }}",
@@ -213,6 +187,9 @@ module.exports = function (eleventyConfig) {
       no_toc: (data) => Boolean(data.no_toc),
     },
     permalink: jekyllPostsPermalink,
+    site: {
+      categories: (data) => createCategories(data.collections, markdown),
+    },
   });
 
   return {
