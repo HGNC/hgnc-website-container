@@ -1,0 +1,1 @@
+<bucket-list data-bucket-name="'public-download-files'" data-prefix="'hgnc/archive/archive/quarterly/json'"></bucket-list>

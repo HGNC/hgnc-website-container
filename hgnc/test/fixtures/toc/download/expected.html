@@ -1,0 +1,207 @@
+<div id="toc-container" class="panel panel-default">
+   <div class="panel-heading">
+      <div id="toctitle"><a role="button" href="" class="title toctoggle">
+      <i class="far ng-scope fa-caret-square-up"></i>
+      Contents
+    </a> </div>
+   </div>
+   <div class="panel-body toctoggle">
+      <ol>
+         <li class="toc_level-1 toc_section-1">
+            <a data-ng-anchor="#tocAnchor-1-1"><span class="tocnumber"></span> <span class="toctext">Statistics &amp; download files</span></a>
+         </li>
+         <li class="toc_level-1 toc_section-2">
+            <a data-ng-anchor="#tocAnchor-1-2"><span class="tocnumber"></span> <span class="toctext">Gene group data files</span></a>
+         </li>
+         <li class="toc_level-1 toc_section-3">
+            <a data-ng-anchor="#tocAnchor-1-3"><span class="tocnumber"></span> <span class="toctext">Archived data files</span></a>
+         </li>
+         <li class="toc_level-1 toc_section-4">
+            <a data-ng-anchor="#tocAnchor-1-4"><span class="tocnumber"></span> <span class="toctext">Other download methods</span></a>
+         </li>
+      </ol>
+   </div>
+</div><p>The HGNC host all of their data files on our Google Cloud Storage Bucket. The data files are available in both tab separated and JSON formats.</p>
+
+<h2 id="tocAnchor-1-1">Statistics &amp; download files</h2>
+
+<p>The files found in the <a href="/download/statistics-and-files/">Statistics &amp; download files</a> page are updated on each Tuesday and Friday. The page itself displays the current counts of each locus types and locus groups as well as the total number of approved gene symbols. Each category has a JSON and TSV file associated containing the current data found in our database. The page also contains links to download the complete HGNC dataset in both tab separated and JSON formats.</p>
+
+<p>The root path changes from the old FTP server to the new Google Cloud Storage Bucket are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>File Type</th>
+      <th>Path</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Complete set old TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/hgnc_complete_set.txt</td>
+    </tr>
+    <tr>
+      <td>Complete set new TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Withdrawn old TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/withdrawn.txt</td>
+    </tr>
+    <tr>
+      <td>Withdrawn new TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/tsv/tsv/withdrawn.txt</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old locus group TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_groups/&lt;GROUP&gt;.txt</td>
+    </tr>
+    <tr>
+      <td>New locus group TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_groups/&lt;GROUP&gt;.txt</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old locus type TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/tsv/locus_types/&lt;TYPE&gt;.txt</td>
+    </tr>
+    <tr>
+      <td>New locus type TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/tsv/tsv/locus_types/&lt;TYPE&gt;.txt</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Complete set old JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/hgnc_complete_set.json</td>
+    </tr>
+    <tr>
+      <td>Complete set new JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/json/json/hgnc_complete_set.json</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Withdrawn old JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/withdrawn.json</td>
+    </tr>
+    <tr>
+      <td>Withdrawn new JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/json/json/withdrawn.json</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old locus group JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_groups/&lt;GROUP&gt;.json</td>
+    </tr>
+    <tr>
+      <td>New locus group JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/json/json/locus_groups/&lt;GROUP&gt;.json</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old locus type JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/json/locus_types/&lt;TYPE&gt;.json</td>
+    </tr>
+    <tr>
+      <td>New locus type JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/json/json/locus_types/&lt;TYPE&gt;.json</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="tocAnchor-1-2">Gene group data files</h2>
+
+<p>Like the statistics &amp; download files, the gene group data files are updated on each Tuesday and Friday. The files for the gene groups are database table dumps in a CSV format. For more information about these files, please see the <a href="/download/gene-groups/">Gene group DB table files</a>.</p>
+
+<h2 id="tocAnchor-1-3">Archived data files</h2>
+<p>The archive data files are updated on the first week of the month on a Tuesday or Friday, which ever comes first. If a monthly file is over 365 days old, the file will be deleted for us to save disk space however, the quarterly files are not deleted currently so for snapshots older than 365 days please use the quarterly files.</p>
+
+<p>For more information about our archived data files, please see the <a href="/download/archive/">HGNC data archive help</a>.</p>
+
+<p>The root path changes from the old FTP server to the new Google Cloud Storage Bucket are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>File Type</th>
+      <th>Path</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Old monthly TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/tsv/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td>New monthly TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old quarterly TSV</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/tsv/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td>New quarterly TSV</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/tsv/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old monthly JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/monthly/json/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td>New monthly JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/json/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Old quarterly JSON</td>
+      <td>  ftp.ebi.ac.uk/pub/databases/genenames/hgnc/archive/quarterly/json/&lt;FILE&gt;</td>
+    </tr>
+    <tr>
+      <td>New quarterly JSON</td>
+      <td>  storage.googleapis.com/public-download-files/hgnc/archive/archive/quarterly/json/&lt;FILE&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="tocAnchor-1-4">Other download methods</h2>
+
+<ul>
+  <li><a href="/download/custom">Custom Downloads</a></li>
+  <li><a href="https://biomart.genenames.org/">BioMart</a></li>
+  <li><a href="/help/rest">REST API</a></li>
+</ul>

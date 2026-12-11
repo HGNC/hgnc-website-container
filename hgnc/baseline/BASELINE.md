@@ -147,7 +147,7 @@ zlib (default: 3.1.1)
 
 ## Regeneration protocol (summary)
 
-A regeneration is its own single commit on the effort branch — `chore(baseline): regenerate Jekyll baseline (<trigger>)` — touching only `baseline/` files; the gate file is never touched by a regen. Triggers: Jekyll-side drift (live `jekyll -v` / `gem list` / container image ID diverging from this file) or content landing on the effort branch. Regen procedure: re-run the build command of record in-container (exit 0), then from `server/hgnc`: `perl baseline/capture-manifest.pl dev baseline/dev-pages.tsv --regen` (the tool refuses to overwrite without `--regen`), re-verify the double-build determinism `cmp`, and update this file's rows to the new as-found values in the same commit.
+A regeneration is its own single commit on the effort branch — `chore(baseline): regenerate Jekyll baseline (<trigger>)` — touching only `baseline/` files; the gate file is never touched by a regen. Triggers: Jekyll-side drift (live `jekyll -v` / `gem list` / container image ID diverging from this file) or content landing on the effort branch. Regen procedure: re-run the build command of record in-container (exit 0), then from `server/hgnc`: `perl baseline/capture-manifest.pl dev baseline/dev-pages.tsv --regen` (the tool refuses to overwrite without `--regen`), re-verify the double-build determinism `cmp`, and update this file's rows to the new as-found values in the same commit. A regeneration must also re-run the F2b golden capture in-container (`sh test/golden/capture.sh real`) so `test/fixtures/` and its manifest stay in lockstep with the regenerated baseline.
 
 ## Dist baseline — captured 2026-12-08 (F1 Task 3)
 
