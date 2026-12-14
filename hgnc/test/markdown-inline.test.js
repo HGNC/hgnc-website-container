@@ -91,9 +91,17 @@ describe("kramdown-cases: inline-*", () => {
       cases.length >= 1,
       `expected at least 1 authored inline-* case, found ${cases.length}`
     );
+    // The fixtures dir is shared by every kramdown case prefix (inline-*
+    // from Task 5a, typo-*/escape-* from Task 5b and the later tasks):
+    // each test file owns its own prefix, so this 1:1 check enumerates
+    // only this file's expected files. (2026-12-14 Task 5b amendment,
+    // user decision of record.)
     const expectedNames = existsSync(FIXTURES_DIR)
       ? readdirSync(FIXTURES_DIR)
-          .filter((name) => name.endsWith(EXPECTED_SUFFIX))
+          .filter(
+            (name) =>
+              name.startsWith(PREFIX) && name.endsWith(EXPECTED_SUFFIX)
+          )
           .map((name) => name.slice(0, -EXPECTED_SUFFIX.length))
           .sort()
       : [];

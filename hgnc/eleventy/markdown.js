@@ -6,13 +6,21 @@
 // reproduced by a markdown-it 14.3.3 + markdown-it-anchor 9.2.1 instance
 // (the F2a pins, R6 — no new dependencies, spec F2b D-A). Pinned by
 // test/markdown-inline.test.js (the Ruby-generated inline-* cases) and
-// extended class by class by Tasks 5b-8 (K3/K4 typography+escaping, K6-K8
-// blocks, K9/K10 raw HTML).
+// test/markdown-typography.test.js (the typo-*/escape-* cases), and
+// extended class by class by Tasks 5b-8 (K3/K4 typography+escaping done
+// in Task 5b; K6-K8 blocks, K9/K10 raw HTML still to come).
 //
-// This task's classes (the option/renderer-level ones):
+// The classes covered so far (Task 5a's option/renderer-level ones,
+// then Task 5b's):
 //   K1  blank-only source -> "\n"
 //   K2  header auto-ids: kramdown-parser-gfm's slug algorithm, no
 //       tabindex attribute
+//   K3  smart quotes + typographic symbols — the smart_quotes.rb +
+//       typographic_symbol.rb port (eleventy/kramdown-typography.js,
+//       a core rule before text_join; NOT markdown-it's typographer)
+//   K4  text escaping: & < > only, never " (renderer.rules.text), and
+//       kramdown-parser-gfm's escaped-char set — no '%' (the escape
+//       inline rule override) so '\%22' stays literal
 //   K5  raw inline <br>/<img> tag forms -> the void " />" form
 //   K13 markdown hard breaks -> "<br />\n"  (xhtmlOut)
 //   K14 markdown image syntax -> "<img src alt title />"  (xhtmlOut)
@@ -26,6 +34,10 @@
 
 const markdownIt = require("markdown-it");
 const anchor = require("markdown-it-anchor");
+
+// K3 — the smart-quote/typographic-symbol port (see
+// eleventy/kramdown-typography.js).
+const { applyKramdownTypography } = require("./kramdown-typography");
 
 // K2 — kramdown's header-id algorithm. The slug of record is
 // kramdown-parser-gfm 1.1.0's generate_gfm_header_id (parser/gfm.rb:108),
@@ -97,6 +109,146 @@ function renderHtmlInline(tokens, idx) {
   return content;
 }
 
+// K4 — kramdown's text escaping. kramdown 2.5.2's converter
+// (converter/html.rb convert_text) runs text through
+// utils/html.rb escape_html(str, :text), whose set is <, > and & ONLY —
+// a quotation mark is never escaped as text (:attribute, used for
+// attribute values, is the only escaping that includes it). markdown-it
+// 14.3.3's default_rules.text (renderer.mjs:98) runs every text
+// character through common/utils.mjs escapeHtml, whose set is
+// [&<>"] — a literal '"' (a backslash-escaped \" or a decoded
+// &quot;) would come out as &quot;. Every path a text character takes
+// to the output ends in this rule — plain text, the entity rule's
+// decoded characters (entity.mjs text_special tokens become text in
+// core text_join) and the escape rule's unescaped characters alike —
+// so overriding it restores the parity on all of them at once.
+// Entities are unaffected: &nbsp; arrives as the U+00A0 character and
+// is not re-escaped, &lt; arrives as '<' and re-escapes to &lt;,
+// &amp; as '&' to &amp;. Attribute values (link/image hrefs, titles)
+// keep markdown-it's own escapeHtml — kramdown escapes '"' there too
+// (escape_html :attribute), already parity, pinned by escape-link-amp.
+// Pinned by escape-amp-bare/escape-entity/escape-lt-space/
+// escape-quote-literal.
+const TEXT_ESCAPE_TEST_RE = /[&<>]/;
+const TEXT_ESCAPE_REPLACE_RE = /[&<>]/g;
+const TEXT_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
+
+function renderText(tokens, idx) {
+  const content = tokens[idx].content;
+  if (!TEXT_ESCAPE_TEST_RE.test(content)) {
+    return content;
+  }
+  return content.replace(TEXT_ESCAPE_REPLACE_RE, (ch) => TEXT_ESCAPES[ch]);
+}
+
+// K4 — kramdown's escaped-char set. Jekyll 4.4.1 runs the GFM parser, so
+// the set of record is kramdown-parser-gfm 1.1.0's ESCAPED_CHARS_GFM
+// (parser/gfm.rb:190) — kramdown 2.5.2's own ESCAPED_CHARS
+// (escaped_chars.rb) plus '~' — and it does NOT include '%': '\%' is
+// not an escape, the backslash stays literal ('\%22' stays '\%22'; the
+// single real occurrence, help/rest source line 136, sits inside a
+// <dd> raw-HTML context where neither parser applies). markdown-it
+// 14.3.3's escape rule (rules_inline/escape.mjs) uses a wider set that
+// does include '%' (also ^ ? ; , / & @), so '\%22' would lose its
+// backslash. The rule is replaced wholesale via
+// md.inline.ruler.at("escape", ...) with escape.mjs's own algorithm
+// and kramdown's set: the hard '\'+'\n' break and the '\'+' '
+// literal-backslash form are markdown-it plumbing kept as-is (kramdown
+// GFM produces the same <br /> through its update_elements pass,
+// gfm.rb:52), and a backslash before a character OUTSIDE kramdown's
+// set now returns false so the parser's single-character fallback
+// takes '\' and the character as plain pending text — kramdown's getch
+// path — which also keeps a following quote's one-character-back
+// dispatch ('a\%' + quote behaves like '%' did). Pinned by
+// escape-percent-escape.
+const KRAMDOWN_ESCAPE_CHARS = "\\.*_+`<>()[]{}#!:|\"'$=-~";
+const KRAMDOWN_ESCAPE_SET = new Set(KRAMDOWN_ESCAPE_CHARS.split(""));
+
+// markdown-it's isSpace (common/utils.mjs) — the escape rule's
+// whitespace check.
+function isSpace(code) {
+  switch (code) {
+    case 0x09:
+    case 0x0a:
+    case 0x0b:
+    case 0x0c:
+    case 0x0d:
+    case 0x20:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// Port of markdown-it 14.3.3's rules_inline/escape.mjs with
+// KRAMDOWN_ESCAPE_SET in place of its ESCAPED set (the set is this
+// rule's only divergence — see the K4 comment above).
+function kramdownEscape(state, silent) {
+  const pos = state.pos;
+  const max = state.posMax;
+
+  if (state.src.charCodeAt(pos) !== 0x5c /* \ */) {
+    return false;
+  }
+  const next = pos + 1;
+
+  // '\' at the end of the inline block: no escape — the parser fallback
+  // emits the literal backslash, as kramdown's getch does.
+  if (next >= max) {
+    return false;
+  }
+
+  const ch1 = state.src.charCodeAt(next);
+
+  // '\' + '\n' -> hard break — markdown-it's own handling, kept as-is.
+  if (ch1 === 0x0a /* \n */) {
+    if (!silent) {
+      state.push("hardbreak", "br", 0);
+    }
+    let p = next + 1;
+    while (p < max && isSpace(state.src.charCodeAt(p))) {
+      p += 1;
+    }
+    state.pos = p;
+    return true;
+  }
+
+  // '\' before a space is a literal backslash. Don't consume the space,
+  // so a trailing two-space hard line break is still detected by the
+  // newline rule (markdown-it plumbing, unchanged).
+  if (ch1 === 0x20 /* space */) {
+    if (!silent) {
+      const token = state.push("text_special", "", 0);
+      token.content = "\\";
+      token.markup = "\\";
+      token.info = "escape";
+    }
+    state.pos = next;
+    return true;
+  }
+
+  const ch = state.src[next];
+
+  // Inside kramdown's set: the escape applies, the backslash is dropped
+  // and the character becomes finished text (never re-scanned for
+  // quotes — kramdown's parse_escaped_chars add_text).
+  if (KRAMDOWN_ESCAPE_SET.has(ch)) {
+    if (!silent) {
+      const token = state.push("text_special", "", 0);
+      token.content = ch;
+      token.markup = "\\" + ch;
+      token.info = "escape";
+    }
+    state.pos = next + 1;
+    return true;
+  }
+
+  // Outside kramdown's set ('\%', '\^', '\?' ...): no escape — return
+  // false so the parser fallback takes '\' as pending text and the
+  // character after it joins the same text token.
+  return false;
+}
+
 // K1 — blank-only source. kramdown 2.5.2 converts every blank-only
 // document (the real corpus form is the 0-byte source; whitespace-only
 // collapses to it through Jekyll's front-matter reader) to exactly one
@@ -144,6 +296,26 @@ function createMarkdown() {
 
   // K5 — the raw inline tag-form rewrite (see renderHtmlInline).
   md.renderer.rules.html_inline = renderHtmlInline;
+
+  // K3 — the smart-quote/typographic-symbol core rule (see
+  // eleventy/kramdown-typography.js). before("text_join"): escaped
+  // chars and entities are still text_special tokens there (kramdown
+  // never re-scans them for quotes), and markdown-it-anchor — pushed
+  // last, after text_join — reads the header text after this rewrite,
+  // so header ids are built from the curly-quote characters the way
+  // kramdown's update_raw_text does.
+  md.core.ruler.before(
+    "text_join",
+    "kramdown_typography",
+    applyKramdownTypography
+  );
+
+  // K4 — kramdown's escaped-char set in the escape rule (see
+  // kramdownEscape).
+  md.inline.ruler.at("escape", kramdownEscape);
+
+  // K4 — text escaping: & < > only, never " (see renderText).
+  md.renderer.rules.text = renderText;
 
   // K1 — the blank-only override (see BLANK_SOURCE_RE). Bound before the
   // override so it refers to markdown-it's own render.
