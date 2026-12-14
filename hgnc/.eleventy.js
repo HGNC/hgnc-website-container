@@ -9,8 +9,7 @@
 // passthrough entries are matched from the Eleventy project root (the cwd),
 // NOT from dir.input — see the ignore block below.
 
-const markdownIt = require("markdown-it");
-const anchor = require("markdown-it-anchor");
+const { createMarkdown } = require("./eleventy/markdown");
 
 // F2b Task 3: the toc_generate filter — port of app/_plugins/tocGenerator.rb
 // (pinned by test/toc-generator.test.js). See the module header for the
@@ -121,15 +120,18 @@ module.exports = function (eleventyConfig) {
   // {{ content | toc_generate }}.
   eleventyConfig.addLiquidFilter("toc_generate", (content) => tocGenerate(content));
 
-  // Markdown of record (R6): markdown-it with html: true (Jekyll/kramdown
-  // passed raw HTML through; linkify/typographer stay off — markdown-it
-  // defaults) + markdown-it-anchor with its defaults (default slugify, no
-  // permalink links) as the kramdown auto_ids analog. No footnote/deflist
-  // plugins: zero content usage today; F2b's diff decides if that changes.
-  // The instance is shared with eleventy/jekyll-data.js (the excerpt rule
-  // re-renders the excerpt head through the same pipeline — Jekyll's
-  // converter of record).
-  const markdown = markdownIt({ html: true }).use(anchor);
+  // Markdown of record (R6): eleventy/markdown.js — the port of Jekyll
+  // 4.4.1's converter (kramdown 2.5.2 with the GFM parser, Jekyll's
+  // default input), pinned by the F2b markdown unit tests (Task 5a:
+  // test/markdown-inline.test.js).
+  // markdown-it 14.3.3 + markdown-it-anchor 9.2.1 (the F2a pins, R6) with
+  // html: true (Jekyll/kramdown passed raw HTML through; linkify and
+  // typographer stay off — markdown-it defaults, not kramdown behavior).
+  // No footnote/deflist plugins: zero content usage today; F2b's diff
+  // decides if that changes. The instance is shared with
+  // eleventy/jekyll-data.js (the excerpt rule re-renders the excerpt head
+  // through the same pipeline — Jekyll's converter of record).
+  const markdown = createMarkdown();
   eleventyConfig.setLibrary("md", markdown);
 
   // F2b Task 4: the two Jekyll post collections. site.categories is
