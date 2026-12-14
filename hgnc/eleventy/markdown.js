@@ -5,10 +5,10 @@
 // `input: "GFM"`, jekyll-4.4.1/lib/jekyll/configuration.rb:72), as
 // reproduced by a markdown-it 14.3.3 + markdown-it-anchor 9.2.1 instance
 // (the F2a pins, R6 — no new dependencies, spec F2b D-A). Pinned by
-// test/markdown-inline.test.js (the Ruby-generated inline-* cases) and
-// test/markdown-typography.test.js (the typo-*/escape-* cases), and
-// extended class by class by Tasks 5b-8 (K3/K4 typography+escaping done
-// in Task 5b; K6-K8 blocks, K9/K10 raw HTML still to come).
+// test/markdown-inline.test.js (the Ruby-generated inline-* cases),
+// test/markdown-typography.test.js (the typo-*/escape-* cases) and
+// test/markdown-blocks.test.js (the blocks-* cases), and extended class
+// by class by Tasks 7-8 (K9/K10 raw HTML still to come).
 //
 // The classes covered so far (Task 5a's option/renderer-level ones,
 // then Task 5b's):
@@ -22,11 +22,23 @@
 //       kramdown-parser-gfm's escaped-char set — no '%' (the escape
 //       inline rule override) so '\%22' stays literal
 //   K5  raw inline <br>/<img> tag forms -> the void " />" form
+//   K6  block layout (eleventy/kramdown-block-layout.js: the
+//       render-side takeover — "\n" per block plus one per blank-line
+//       run, 2-space nesting, the trailing blank run)
+//   K7  tables + the trailing inline attribute list
+//       (eleventy/kramdown-block-rules.js: the table.rb port replacing
+//       markdown-it's table rule, and the IAL rule; the indented
+//       <table>/<thead>/<tbody> form, alignment styles and the
+//       U+00A0 empty-cell fill render in kramdown-block-layout.js)
+//   K8  definition lists (eleventy/kramdown-block-rules.js: the
+//       project-owned deflist block rule)
 //   K13 markdown hard breaks -> "<br />\n"  (xhtmlOut)
 //   K14 markdown image syntax -> "<img src alt title />"  (xhtmlOut)
-// The <hr> raw-tag forms are DEFERRED to Tasks 6-8 (block-classified in
-// both parsers — not pinnable green under 5a's single-block rules), and
-// raw-tag attribute re-joining/normalization is K10 (Task 8).
+// The raw <hr> tag forms are STILL DEFERRED to Tasks 7-8: a raw <hr>
+// line is an html_block in both parsers, and its kramdown-vs-verbatim
+// serialization is K10's business (Task 6's K6 work covers only
+// markdown-it's own thematic-break token "---", which no corpus source
+// uses); raw-tag attribute re-joining/normalization is K10 (Task 8).
 //
 // The instance is shared with .eleventy.js's createCategories(...) (the
 // Jekyll excerpt rule re-renders the excerpt head through the same
@@ -38,6 +50,13 @@ const anchor = require("markdown-it-anchor");
 // K3 — the smart-quote/typographic-symbol port (see
 // eleventy/kramdown-typography.js).
 const { applyKramdownTypography } = require("./kramdown-typography");
+// K7/K8 — the project-owned block rules: the table.rb port, the
+// trailing inline attribute list and the definition list (see
+// eleventy/kramdown-block-rules.js).
+const { installKramdownBlockRules } = require("./kramdown-block-rules");
+// K6 — the kramdown block-layout renderer over markdown-it's own token
+// stream (see eleventy/kramdown-block-layout.js).
+const { renderKramdownDocument } = require("./kramdown-block-layout");
 
 // K2 — kramdown's header-id algorithm. The slug of record is
 // kramdown-parser-gfm 1.1.0's generate_gfm_header_id (parser/gfm.rb:108),
@@ -97,7 +116,9 @@ function kramdownHeaderRawText(children) {
 // runs, entity escaping in values, valueless attrs) is K10/Task 8 —
 // deliberately NOT done here; a multi-line <img> keeps its inner layout
 // and simply gains the void close. <hr> forms are block-classified in
-// both parsers and deferred to Tasks 6-8.
+// both parsers and still deferred to Tasks 7-8 (raw block HTML is
+// emitted verbatim until K9/K10 land; Task 6 K6 layout covers only
+// markdown-it's own thematic-break token).
 const VOID_INLINE_TAG_RE = /^<(br|img)(?=[\s/>])/i;
 const TAG_CLOSE_RE = /\s*\/?\s*>$/;
 
@@ -273,7 +294,8 @@ function createMarkdown() {
   // other effect is markdown-it's own thematic-break token ("---" ->
   // "<hr />" instead of "<hr>") — zero corpus sources use it, and
   // kramdown's own form for "---" is likewise "<hr />", so the direction
-  // is kramdown-correct regardless (K6 layout still red until Task 6).
+  // is kramdown-correct regardless (now rendered by the K6 layout
+  // renderer with kramdown exact form).
   const md = markdownIt({ html: true, xhtmlOut: true });
 
   // K2 — markdown-it-anchor 9.2.1 as the auto_ids analog, reconfigured:
@@ -317,14 +339,22 @@ function createMarkdown() {
   // K4 — text escaping: & < > only, never " (see renderText).
   md.renderer.rules.text = renderText;
 
-  // K1 — the blank-only override (see BLANK_SOURCE_RE). Bound before the
-  // override so it refers to markdown-it's own render.
-  const renderContent = md.render.bind(md);
+  // K6/K7/K8 — the project-owned block rules (see
+  // eleventy/kramdown-block-rules.js): the table.rb port replaces
+  // markdown-it's table rule, and the deflist/IAL rules are added
+  // before the paragraph rule in kramdown's own parser order.
+  installKramdownBlockRules(md);
+
+  // K1 + K6 — the render override. The blank-only check stays first
+  // (see BLANK_SOURCE_RE); everything else is serialized from
+  // markdown-it's own parse() token stream by the kramdown block-layout
+  // renderer (eleventy/kramdown-block-layout.js), which delegates
+  // inline content to this instance's renderer rules.
   md.render = function (src, env) {
     if (BLANK_SOURCE_RE.test(String(src))) {
       return "\n";
     }
-    return renderContent(src, env);
+    return renderKramdownDocument(md, String(src), env || {});
   };
 
   return md;
