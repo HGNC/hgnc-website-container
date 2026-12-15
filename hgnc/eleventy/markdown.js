@@ -6,9 +6,10 @@
 // reproduced by a markdown-it 14.3.3 + markdown-it-anchor 9.2.1 instance
 // (the F2a pins, R6 — no new dependencies, spec F2b D-A). Pinned by
 // test/markdown-inline.test.js (the Ruby-generated inline-* cases),
-// test/markdown-typography.test.js (the typo-*/escape-* cases) and
-// test/markdown-blocks.test.js (the blocks-* cases), and extended class
-// by class by Tasks 7-8 (K9/K10 raw HTML still to come).
+// test/markdown-typography.test.js (the typo-*/escape-* cases),
+// test/markdown-blocks.test.js (the blocks-* cases) and
+// test/markdown-rawhtml.test.js (the rawhtml-struct-* cases), and
+// extended class by class (K10 raw-HTML serialization is Task 8's).
 //
 // The classes covered so far (Task 5a's option/renderer-level ones,
 // then Task 5b's):
@@ -32,13 +33,17 @@
 //       U+00A0 empty-cell fill render in kramdown-block-layout.js)
 //   K8  definition lists (eleventy/kramdown-block-rules.js: the
 //       project-owned deflist block rule)
+//   K9  raw-HTML structure (eleventy/kramdown-rawhtml.js: kramdown's
+//       block/span element classification — the html_block rule
+//       replacement, the paragraph merge and the span-html escape pass)
 //   K13 markdown hard breaks -> "<br />\n"  (xhtmlOut)
 //   K14 markdown image syntax -> "<img src alt title />"  (xhtmlOut)
-// The raw <hr> tag forms are STILL DEFERRED to Tasks 7-8: a raw <hr>
-// line is an html_block in both parsers, and its kramdown-vs-verbatim
-// serialization is K10's business (Task 6's K6 work covers only
-// markdown-it's own thematic-break token "---", which no corpus source
-// uses); raw-tag attribute re-joining/normalization is K10 (Task 8).
+// The raw <hr> tag forms are STILL DEFERRED to Task 8: a raw <hr> line
+// is a K9 raw block now (handled by eleventy/kramdown-rawhtml.js with
+// the tag text passing through verbatim), but kramdown's " />" void
+// serialization of them is K10's business, as is raw-tag attribute
+// re-joining/normalization (Task 6's K6 work covers only markdown-it's
+// own thematic-break token "---", which no corpus source uses).
 //
 // The instance is shared with .eleventy.js's createCategories(...) (the
 // Jekyll excerpt rule re-renders the excerpt head through the same
@@ -57,6 +62,9 @@ const { installKramdownBlockRules } = require("./kramdown-block-rules");
 // K6 — the kramdown block-layout renderer over markdown-it's own token
 // stream (see eleventy/kramdown-block-layout.js).
 const { renderKramdownDocument } = require("./kramdown-block-layout");
+// K9 — kramdown's raw-HTML block/span classification (see
+// eleventy/kramdown-rawhtml.js).
+const { escapeKramdownText, installKramdownRawHtml } = require("./kramdown-rawhtml");
 
 // K2 — kramdown's header-id algorithm. The slug of record is
 // kramdown-parser-gfm 1.1.0's generate_gfm_header_id (parser/gfm.rb:108),
@@ -123,11 +131,21 @@ const VOID_INLINE_TAG_RE = /^<(br|img)(?=[\s/>])/i;
 const TAG_CLOSE_RE = /\s*\/?\s*>$/;
 
 function renderHtmlInline(tokens, idx) {
-  const content = tokens[idx].content;
-  if (VOID_INLINE_TAG_RE.test(content)) {
-    return content.replace(TAG_CLOSE_RE, " />");
+  const token = tokens[idx];
+  // K9 — kramdown's span context (parser/kramdown/html.rb
+  // parse_span_html): a block-element start tag or an unmatched close
+  // tag mid-paragraph is added as TEXT (escaped &<> only, the K4 set).
+  // The kramdown_span_html core rule in eleventy/kramdown-rawhtml.js
+  // pairs the paragraph's html_inline tokens and annotates the
+  // offenders; this renderer performs the escape. Pinned by
+  // rawhtml-struct-span-escape / rawhtml-struct-stray-close.
+  if (token.meta && token.meta.kramdownEscape) {
+    return escapeKramdownText(token.content);
   }
-  return content;
+  if (VOID_INLINE_TAG_RE.test(token.content)) {
+    return token.content.replace(TAG_CLOSE_RE, " />");
+  }
+  return token.content;
 }
 
 // K4 — kramdown's text escaping. kramdown 2.5.2's converter
@@ -344,6 +362,12 @@ function createMarkdown() {
   // markdown-it's table rule, and the deflist/IAL rules are added
   // before the paragraph rule in kramdown's own parser order.
   installKramdownBlockRules(md);
+
+  // K9 — the raw-HTML structure: kramdown's block/span classification
+  // replaces markdown-it's own html_block rule (with its terminator
+  // registrations kept), plus the paragraph-merge and span-html
+  // annotation core passes (see eleventy/kramdown-rawhtml.js).
+  installKramdownRawHtml(md);
 
   // K1 + K6 — the render override. The blank-only check stays first
   // (see BLANK_SOURCE_RE); everything else is serialized from

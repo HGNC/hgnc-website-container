@@ -55,13 +55,19 @@
 //     it_children.pop), so no gap is emitted between those children and
 //     none after an item's last block.
 //
-// Raw HTML blocks (html_block) are emitted verbatim (markdown-it's own
-// rule) — their kramdown re-serialization is K9/K10 (Tasks 7-8), and
-// keeping the 5b bytes is what keeps the already-green raw-HTML pages
-// green. Fenced code is out of scope (zero corpus sources) and keeps
-// markdown-it's own fence rule.
+// Raw HTML blocks (html_block) carry their kramdown serialization in
+// token.meta, produced by Task 7's K9 rule (eleventy/kramdown-rawhtml.js:
+// the html_block replacement) and rendered by its renderRawHtmlBlock —
+// kramdown's convert_html_element/convert_xml_comment layout with the
+// raw body text escaped &<> (script/style bodies verbatim) and the tag
+// text passing through verbatim; the attribute re-serialization is
+// K10/Task 8. Fenced code is out of scope (zero corpus sources) and
+// keeps markdown-it's own fence rule.
 
 const INDENT = 2;
+
+// K9 — the raw-HTML block serializer (see eleventy/kramdown-rawhtml.js).
+const { renderRawHtmlBlock } = require("./kramdown-rawhtml");
 
 // kramdown's html_attributes (utils/html.rb): ` name="value"` in
 // insertion order, values escaped with escape_html(:attribute) —
@@ -395,10 +401,12 @@ function renderNode(node, indent, ctx) {
     // Out of scope (zero corpus sources): keep markdown-it's own form.
     case "fence":
       return sp + ctx.md.renderer.rules.fence([token], 0, ctx.md.options, ctx.env, ctx.md.renderer);
-    // K9/K10 (Tasks 7-8): raw block HTML passes through verbatim, the
-    // Task-5b bytes.
+    // K9 (Task 7): raw block HTML — kramdown's raw-element serialization
+    // (convert_html_element / convert_xml_comment), built by the
+    // kramdown_rawhtml_block rule into token.meta (K10's attribute
+    // re-serialization stays deferred to Task 8).
     case "html_block":
-      return token.content;
+      return renderRawHtmlBlock(token, indent);
     default:
       // Unknown block-level tokens (future rules) fall back to
       // markdown-it's own token renderer so this layer never silently
