@@ -134,6 +134,24 @@ module.exports = function (eleventyConfig) {
   const markdown = createMarkdown();
   eleventyConfig.setLibrary("md", markdown);
 
+  // F2b Task 9 — the indented-code-block rule must survive Eleventy's
+  // setLibrary default. Eleventy 3.1.8's Engines/Markdown.js setLibrary()
+  // disables markdown-it's "code" block rule on ANY library passed through
+  // setLibrary("md", …) — "Disable indented code blocks by default (Issue
+  // #2438)" — which runs BEFORE TemplateEngine.setEngineLib applies
+  // config.libraryAmendments.md (the documented after-hook), so the
+  // amendment below re-enables it on the live instance. kramdown (Jekyll
+  // 4.4.1's converter) renders 4-space-indented lines as <pre><code>; with
+  // the rule disabled they degrade to paragraph text, and the corpus's one
+  // such line (the 2020-02-26 announcement post's URL template, whose
+  // <HGNC ID> placeholder must stay escaped inside the code block) broke
+  // both that page and the announcements listing that re-renders its
+  // post.content. createMarkdown() itself leaves the rule enabled — the
+  // unit tests pin that configuration; this amendment only aligns the
+  // build's instance with it (pinned by test/config-guards.test.js, the
+  // wiring describe's disable-then-amend replay).
+  eleventyConfig.amendLibrary("md", (md) => md.enable("code"));
+
   // F2b Task 4: the two Jekyll post collections. site.categories is
   // posts-only and path-shaped (site.rb post_attr_hash over posts.docs;
   // document.rb:426-446): announcements = app/news/announcements/_posts/*,

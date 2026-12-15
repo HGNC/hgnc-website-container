@@ -12,6 +12,10 @@
 
 const { test, describe, before } = require("node:test");
 const assert = require("node:assert/strict");
+// F2b Task 9: the md-wiring test below reads the real fixture pair (the
+// same test/fixtures/markdown/ tree test/markdown-parity.test.js pins).
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
 
 const {
   CANONICAL_BASE_ENV_VAR,
@@ -121,6 +125,11 @@ describe(".eleventy.js wiring", () => {
       collections: {},
       filters: {},
       libraries: {},
+      // F2b Task 9: Eleventy's amendLibrary hook — TemplateEngine
+      // .setEngineLib applies config.libraryAmendments.<name> AFTER the
+      // engine's own setLibrary handling, so the captured order replays
+      // what the live instance undergoes.
+      amendments: {},
       liquidOptions: null,
       ignores: [],
       passthroughs: [],
@@ -139,6 +148,9 @@ describe(".eleventy.js wiring", () => {
       },
       setLibrary: (name, lib) => {
         calls.libraries[name] = lib;
+      },
+      amendLibrary: (name, fn) => {
+        (calls.amendments[name] = calls.amendments[name] || []).push(fn);
       },
       setLiquidOptions: (opts) => {
         calls.liquidOptions = opts;
@@ -285,5 +297,66 @@ describe(".eleventy.js wiring", () => {
       newsletters[0].url,
       "/news/newsletters/2000/07/01/Nome-News-Issue-1/",
     );
+  });
+
+  // F2b Task 9 — the Eleventy setLibrary("md") indented-code disable and
+  // the amendLibrary re-enable of record. Eleventy 3.1.8's
+  // Engines/Markdown.js setLibrary() disables markdown-it's "code" block
+  // rule (indented code blocks) on ANY library passed through
+  // setLibrary("md", …) — "Disable indented code blocks by default (Issue
+  // #2438)" — BEFORE TemplateEngine.setEngineLib applies
+  // config.libraryAmendments.md (the documented after-hook). kramdown
+  // (Jekyll 4.4.1's converter) renders 4-space-indented lines as
+  // <pre><code>, so the wired instance must re-enable the rule. This test
+  // replays that exact ordering on a freshly-wired instance (a fresh
+  // loadEleventyConfig(), so the shared wiring's instance is not mutated):
+  // disable → apply the captured amendments → the real fixture pair must
+  // render byte-exact.
+  test("amendLibrary(md) re-enables indented code blocks after Eleventy's disable", () => {
+    const previous = process.env[ENV_VAR];
+    process.env[ENV_VAR] = "https://www.genenames.org";
+    let wiringRun;
+    try {
+      wiringRun = loadEleventyConfig();
+    } finally {
+      if (previous === undefined) {
+        delete process.env[ENV_VAR];
+      } else {
+        process.env[ENV_VAR] = previous;
+      }
+    }
+    const md = wiringRun.libraries.md;
+    assert.ok(md, 'wiring registers a "md" library');
+    // Eleventy's Engines/Markdown.js setLibrary() — the disable of record.
+    md.disable("code");
+    // TemplateEngine.setEngineLib then applies the captured amendments.
+    for (const amend of wiringRun.amendments.md || []) {
+      amend(md);
+    }
+    // The synthetic pin: an indented line is a code block, not a paragraph
+    // (kramdown's indented-code semantics).
+    assert.equal(
+      md.render("    code\n"),
+      "<pre><code>code\n</code></pre>\n",
+    );
+    // The real pair: the 2020-02-26 announcement post — the corpus's
+    // 4-space-indented URL-template line is the page-parity residual this
+    // wiring closes (its <HGNC ID> tag must stay escaped inside the code
+    // block, not become an html_inline).
+    const fixtureDir = path.join(
+      __dirname,
+      "fixtures",
+      "markdown",
+      "news",
+      "announcements",
+      "_posts",
+      "2020-02-26-Alliance-of-Genomic-Resources-cross-references-now-in-REST.md",
+    );
+    const source = readFileSync(path.join(fixtureDir, "source.md"), "utf8");
+    const expected = readFileSync(
+      path.join(fixtureDir, "expected.html"),
+      "utf8",
+    );
+    assert.equal(md.render(source), expected);
   });
 });
