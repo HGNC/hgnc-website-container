@@ -8,8 +8,9 @@
 // test/markdown-inline.test.js (the Ruby-generated inline-* cases),
 // test/markdown-typography.test.js (the typo-*/escape-* cases),
 // test/markdown-blocks.test.js (the blocks-* cases) and
-// test/markdown-rawhtml.test.js (the rawhtml-struct-* cases), and
-// extended class by class (K10 raw-HTML serialization is Task 8's).
+// test/markdown-rawhtml.test.js (the rawhtml-struct-* cases),
+// test/markdown-parity.test.js (the rawhtml-ser-* cases + the 181
+// real-pair parity), and extended class by class.
 //
 // The classes covered so far (Task 5a's option/renderer-level ones,
 // then Task 5b's):
@@ -36,19 +37,12 @@
 //   K9  raw-HTML structure (eleventy/kramdown-rawhtml.js: kramdown's
 //       block/span element classification — the html_block rule
 //       replacement, the paragraph merge and the span-html escape pass)
+//   K10 raw-HTML serialization (eleventy/kramdown-rawhtml.js's K10
+//       block: one-line tags with re-serialized attributes, known-name
+//       lowercasing, void/self-closed " />", the raw <hr> :blank — in
+//       the K9 raw-block paths and in span context here)
 //   K13 markdown hard breaks -> "<br />\n"  (xhtmlOut)
 //   K14 markdown image syntax -> "<img src alt title />"  (xhtmlOut)
-// The raw <hr> tag forms are STILL DEFERRED to Task 8: a raw <hr> line
-// is a K9 raw block now (handled by eleventy/kramdown-rawhtml.js with
-// the tag text passing through verbatim), but kramdown's " />" void
-// serialization of them is K10's business, as is raw-tag attribute
-// re-joining/normalization (Task 6's K6 work covers only markdown-it's
-// own thematic-break token "---", which no corpus source uses).
-//
-// The instance is shared with .eleventy.js's createCategories(...) (the
-// Jekyll excerpt rule re-renders the excerpt head through the same
-// pipeline — Jekyll's converter of record, eleventy/jekyll-data.js).
-
 const markdownIt = require("markdown-it");
 const anchor = require("markdown-it-anchor");
 
@@ -64,7 +58,15 @@ const { installKramdownBlockRules } = require("./kramdown-block-rules");
 const { renderKramdownDocument } = require("./kramdown-block-layout");
 // K9 — kramdown's raw-HTML block/span classification (see
 // eleventy/kramdown-rawhtml.js).
-const { escapeKramdownText, installKramdownRawHtml } = require("./kramdown-rawhtml");
+const {
+  escapeKramdownText,
+  installKramdownRawHtml,
+  serializeCloseTag,
+  serializeStartTag,
+} = require("./kramdown-rawhtml");
+// K10-adjacent — kramdown's ASCII-only \s emphasis flanking (the
+// U+00A0 correction of record; see eleventy/kramdown-emphasis.js).
+const { installKramdownEmphasis } = require("./kramdown-emphasis");
 
 // K2 — kramdown's header-id algorithm. The slug of record is
 // kramdown-parser-gfm 1.1.0's generate_gfm_header_id (parser/gfm.rb:108),
@@ -113,22 +115,22 @@ function kramdownHeaderRawText(children) {
     .join("");
 }
 
-// K5 — raw inline tag forms in paragraph context. kramdown re-serializes
-// parsed span HTML tags, emitting void (per HTML4: br, img, ...) elements
-// with " />" (kramdown 2.5.2 converter/html.rb convert_raw/ format_span —
-// goldens: "<br>"/"<br/>"/"<br />" all become "<br />", single-line
-// "<img ...>" gains " />"). markdown-it 14.3.3 passes html_inline token
-// content through verbatim (renderer.mjs default_rules.html_inline), so
-// the tag text is rewritten here: br/img opening tags get their close
-// normalized to " />". Attribute re-joining (multi-line tags, whitespace
-// runs, entity escaping in values, valueless attrs) is K10/Task 8 —
-// deliberately NOT done here; a multi-line <img> keeps its inner layout
-// and simply gains the void close. <hr> forms are block-classified in
-// both parsers and still deferred to Tasks 7-8 (raw block HTML is
-// emitted verbatim until K9/K10 land; Task 6 K6 layout covers only
-// markdown-it's own thematic-break token).
-const VOID_INLINE_TAG_RE = /^<(br|img)(?=[\s/>])/i;
-const TAG_CLOSE_RE = /\s*\/?\s*>$/;
+// K5 + K10 — raw inline tags in paragraph context. kramdown
+// re-serializes parsed span HTML tags (kramdown 2.5.2 converter/
+// html.rb:212 convert_html_element's span branch: void elements —
+// br, img, input, … — with " />", everything else as
+// <name attr="value" …> with the re-serialized attributes — see
+// eleventy/kramdown-rawhtml.js's K10 block for the attribute rules:
+// one line, whitespace collapsed, entity-aware value escaping,
+// valueless/unquoted/single-quoted/duplicate forms, known-name
+// lowercasing, unknown tags verbatim). markdown-it 14.3.3 passes
+// html_inline token content through verbatim (renderer.mjs
+// default_rules.html_inline), so the whole tag is re-serialized here
+// through serializeStartTag/serializeCloseTag — the Task-5a K5
+// br/img " />" forms are the void-element case of the same rule
+// (subsumed; the inline-* pins still cover them). A multi-line tag
+// cannot reach this path (markdown-it's html_inline tokenizer is
+// line-bound) — the raw-block nested path owns the multi-line join.
 
 function renderHtmlInline(tokens, idx) {
   const token = tokens[idx];
@@ -142,10 +144,21 @@ function renderHtmlInline(tokens, idx) {
   if (token.meta && token.meta.kramdownEscape) {
     return escapeKramdownText(token.content);
   }
-  if (VOID_INLINE_TAG_RE.test(token.content)) {
-    return token.content.replace(TAG_CLOSE_RE, " />");
+  // K10 — every other span-context tag is re-serialized (see the K5 +
+  // K10 comment above): an xml_comment stays verbatim (convert_
+  // xml_comment's non-block branch), a close tag re-emits </name>,
+  // a start tag gets the span branch's serialization (void " />",
+  // self-closed non-void <x></x>). The serialize* null fallback keeps
+  // the verbatim bytes for a token markdown-it accepted but the
+  // kramdown scanner rejects (none known on the corpus).
+  const content = token.content;
+  if (content.startsWith("<!--")) {
+    return content;
   }
-  return token.content;
+  if (content[1] === "/") {
+    return serializeCloseTag(content) || content;
+  }
+  return serializeStartTag(content, true) || content;
 }
 
 // K4 — kramdown's text escaping. kramdown 2.5.2's converter
@@ -369,6 +382,10 @@ function createMarkdown() {
   // annotation core passes (see eleventy/kramdown-rawhtml.js).
   installKramdownRawHtml(md);
 
+  // K10-adjacent — kramdown's ASCII-only \s emphasis flanking (the
+  // U+00A0 correction of record; see eleventy/kramdown-emphasis.js).
+  installKramdownEmphasis(md);
+
   // K1 + K6 — the render override. The blank-only check stays first
   // (see BLANK_SOURCE_RE); everything else is serialized from
   // markdown-it's own parse() token stream by the kramdown block-layout
@@ -378,7 +395,38 @@ function createMarkdown() {
     if (BLANK_SOURCE_RE.test(String(src))) {
       return "\n";
     }
-    return renderKramdownDocument(md, String(src), env || {});
+    // K10/D — Jekyll's front-matter reader strip, emulated on the
+    // template-engine path only. Jekyll 4.4.1's Document read consumes
+    // the whole leading whitespace run of a file body with the front
+    // matter (document.rb:13 YAML_FRONT_MATTER_REGEXP —
+    // `(---|\.\.\.)\s*$\n?` — the post_match starts at the first
+    // non-whitespace character; oracle-verified in-container), so its
+    // kramdown NEVER sees a file body's leading blank. Eleventy's
+    // gray-matter front-matter extraction keeps it, and Eleventy's
+    // markdown engine then calls mdlib.render(liquidOutput, data)
+    // (Engines/Markdown.js:80) — the data argument marks that
+    // template-engine call, so the reader's strip is emulated here
+    // (the K1 BLANK_SOURCE_RE precedent: reader effects live in this
+    // override). A BARE md.render(str) call — the parity test's
+    // converter contract, the excerpt re-render in
+    // eleventy/jekyll-data.js (which strips rawInput itself, the
+    // doc.content semantics) — takes the string verbatim: a leading
+    // blank there is real content (the news/announcements listing's
+    // Liquid-generated leading blank — kramdown's :blank, the D rule).
+    // Residual of record: for a Liquid-BEARING body the strip lands on
+    // the post-Liquid string, not Jekyll's pre-Liquid body, so such a
+    // page's converter input can still differ from Jekyll's post-Liquid
+    // string by the file body's own blank (the announcements listing —
+    // a Layer-J input-pipeline residual for Task 9, recorded in the
+    // task report).
+    let source = String(src);
+    if (env !== undefined && env !== null) {
+      source = source.replace(/^\s+/, "");
+      if (BLANK_SOURCE_RE.test(source)) {
+        return "\n";
+      }
+    }
+    return renderKramdownDocument(md, source, env || {});
   };
 
   return md;

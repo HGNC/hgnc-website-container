@@ -208,7 +208,17 @@ const EXCERPT_SEPARATOR = "\n\n";
 const MKDWN_LINK_REF_REGEX = /^ {0,3}(\[[^\]]+\])(:.+)$/gm;
 
 function extractExcerptSource(rawInput) {
-  const content = typeof rawInput === "string" ? rawInput : "";
+  let content = typeof rawInput === "string" ? rawInput : "";
+  // doc.content semantics: Jekyll's Document read strips the file
+  // body's whole leading whitespace run with the front matter
+  // (document.rb:13 YAML_FRONT_MATTER_REGEXP — the post_match starts
+  // at the first non-whitespace character; Eleventy's gray-matter
+  // keeps it, and the K6 leading-blank rule would otherwise surface
+  // it — F2b Task 8). The drop's doc.content IS that stripped string,
+  // so the excerpt partitions it — the strip is applied here, not at
+  // the markdown call, to keep the converter contract verbatim (the
+  // createMarkdown data-argument strip covers the page path only).
+  content = content.replace(/^\s+/, "");
   const idx = content.indexOf(EXCERPT_SEPARATOR);
   if (idx === -1) {
     return content; // tail empty → the whole content is the excerpt

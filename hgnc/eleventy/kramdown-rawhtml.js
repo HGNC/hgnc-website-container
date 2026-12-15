@@ -174,6 +174,200 @@ function escapeKramdownText(str) {
   });
 }
 
+// K10 — kramdown's raw-HTML tag re-serialization (Task 8). kramdown
+// re-serializes every tag it PARSES — a raw block's own open/close
+// tags, the nested tags inside a raw body (parser/html.rb:151
+// parse_raw_html → handle_html_start_tag → :115 parse_html_attributes)
+// and the span-context tags in paragraphs (parser/kramdown/html.rb:102
+// parse_span_html) — through converter/html.rb:212 convert_html_element
+// + utils/html.rb:47 html_attributes, so the tag text never reaches
+// the output verbatim. The rules of record (oracle-driven, pinned by
+// test/markdown-parity.test.js's rawhtml-ser-* cases):
+//   - attributes join onto one line: whitespace between attributes
+//     (spaces, tabs, newlines, blank runs — kramdown's regexes are /m)
+//     collapses to single spaces, none before ">"; a newline INSIDE a
+//     quoted value is kept;
+//   - values escape with escape_html(:attribute) (utils/html.rb:61
+//     ESCAPE_ATTRIBUTE_RE = REXML REFERENCE_RE ∪ /[<>&"]/): & < > "
+//     (never '), with an & that begins an entity reference passing
+//     through (entities are NOT decoded in values — unlike text);
+//   - valueless attributes → name="" (parse_html_attributes'
+//     `val || quoted_val || ""`), unquoted values → quoted, single
+//     quotes → double, duplicate attributes → last wins with the first
+//     occurrence's position (Ruby Hash assignment), a whitespace-only
+//     id dropped (html_attributes' `k == 'id' && v.strip.empty?`);
+//   - tag and attribute names lowercased for KNOWN elements
+//     (HTML_ELEMENT — handle_html_start_tag's `name.downcase! if
+//     HTML_ELEMENT[name.downcase]` + parse_html_attributes'
+//     in_html_tag), unknown tags keep their spelling entirely;
+//     attribute VALUES always keep their case;
+//   - void elements (HTML_ELEMENTS_WITHOUT_BODY) emit " />" in BOTH
+//     contexts; a self-closed NON-void tag emits " />" in a raw block
+//     (is_closed && content_model :raw) but <x></x> in span context
+//     (res.empty? && void — the span branch of convert_html_element);
+//   - close tags re-emit </name> with the normalized element name.
+// NOT ported (documented divergences, zero corpus usage — a future
+// content edit using them goes red in the Task-8 parity test): the
+// markdown="…" attribute is deleted by kramdown before output
+// (el.attr.delete('markdown'), handle_kramdown_html_tag + :122); the
+// parse_span_html newline-in-value gsub (attrs.each_value
+// {gsub!(/\n+/,' ')} — multi-line tags cannot reach markdown-it's
+// line-bound html_inline tokenizer anyway, so the raw-block keep-rule
+// is the only reachable half).
+
+// The :attribute escaper (utils/html.rb:53-62 + escape_html): the
+// entity-reference alternative of the union wins and passes through,
+// everything else in [<>&"] escapes (REXML REFERENCE_RE =
+// /&(?:([\w:][\-\w\.:]*);|#\d+;|#x[0-9a-fA-F]+;)/ — ASCII \w).
+const ATTR_VALUE_ESCAPE_RE =
+  /&(?:[\w:][\-\w\.:]*;|#\d+;|#x[0-9a-fA-F]+;)|[<>&"]/g;
+
+function escapeAttributeValue(str) {
+  if (!/[&<>"]/.test(str)) {
+    return str;
+  }
+  return str.replace(ATTR_VALUE_ESCAPE_RE, (m) => {
+    if (m === "<") {
+      return "&lt;";
+    }
+    if (m === ">") {
+      return "&gt;";
+    }
+    if (m === "&") {
+      return "&amp;";
+    }
+    if (m === '"') {
+      return "&quot;";
+    }
+    return m;
+  });
+}
+
+// kramdown's element-name normalization: known → lowercase (the
+// HTML_ELEMENT check), unknown → verbatim spelling.
+function normalizeElementName(name) {
+  const lower = name.toLowerCase();
+  return KNOWN_ELEMENTS.has(lower) ? lower : name;
+}
+
+// The unquoted-attribute-value class — kramdown's \p{Word}+ branch in
+// HTML_TAG_RE/HTML_ATTRIBUTE_RE (Ruby \p{Word} =
+// Letter|Mark|Number|Connector_Punctuation).
+const UNQUOTED_VALUE_RE = /^[\p{L}\p{M}\p{N}\p{Pc}]+/u;
+
+// serializeStartTag — re-serialize a start tag's source text (from "<"
+// to ">") the way kramdown emits it. spanContext picks
+// convert_html_element's branch: the span branch's " />" is void-only
+// (a self-closed non-void emits <x></x> — an empty :span element is
+// `>#{res}</#{el.value}>`), the raw-block branch's " />" fires for
+// is_closed (self-closed OR void — handle_html_start_tag closes void
+// elements). Returns null when the text does not re-parse as a tag
+// (the caller keeps its fallback — the scanner that admitted the tag
+// should never produce this).
+function serializeStartTag(tagText, spanContext) {
+  const nameMatch = TAG_NAME_RE.exec(tagText.slice(1, 82));
+  if (!nameMatch) {
+    return null;
+  }
+  const name = nameMatch[0];
+  const lower = name.toLowerCase();
+  const known = KNOWN_ELEMENTS.has(lower);
+  const outName = known ? lower : name;
+  const isVoid = WITHOUT_BODY.has(lower);
+  let i = 1 + name.length;
+  let selfClosed = false;
+  // Ruby Hash semantics: a duplicate re-assignment keeps the FIRST
+  // insertion position and the LAST value (Map#set matches both).
+  const attrs = new Map();
+  const setAttr = (attrName, value) => {
+    attrs.set(known ? attrName.toLowerCase() : attrName, value);
+  };
+  for (;;) {
+    while (i < tagText.length && isWhitespaceChar(tagText[i])) {
+      i += 1;
+    }
+    if (i >= tagText.length) {
+      return null;
+    }
+    const ch = tagText[i];
+    if (ch === ">") {
+      break;
+    }
+    if (ch === "/") {
+      if (selfClosed) {
+        return null;
+      }
+      selfClosed = true;
+      i += 1;
+      continue;
+    }
+    const attrName = TAG_NAME_RE.exec(tagText.slice(i, i + 64));
+    if (!attrName) {
+      return null;
+    }
+    i += attrName[0].length;
+    let j = i;
+    while (j < tagText.length && isWhitespaceChar(tagText[j])) {
+      j += 1;
+    }
+    if (tagText[j] !== "=") {
+      // Valueless attribute → name="" (parse_html_attributes'
+      // `val || quoted_val || ""`).
+      setAttr(attrName[0], "");
+      continue;
+    }
+    j += 1;
+    while (j < tagText.length && isWhitespaceChar(tagText[j])) {
+      j += 1;
+    }
+    const quote = tagText[j];
+    if (quote === '"' || quote === "'") {
+      const close = tagText.indexOf(quote, j + 1);
+      if (close === -1) {
+        return null;
+      }
+      setAttr(attrName[0], tagText.slice(j + 1, close));
+      i = close + 1;
+    } else {
+      const run = UNQUOTED_VALUE_RE.exec(tagText.slice(j));
+      if (!run) {
+        return null;
+      }
+      setAttr(attrName[0], run[0]);
+      i = j + run[0].length;
+    }
+  }
+  // html_attributes (converter/html.rb:47): ` name="value"` in
+  // insertion order, a whitespace-only id dropped entirely.
+  let out = "<" + outName;
+  for (const [attrName, value] of attrs) {
+    if (attrName === "id" && value.trim() === "") {
+      continue;
+    }
+    out += " " + attrName + '="' + escapeAttributeValue(value) + '"';
+  }
+  if (spanContext) {
+    return isVoid
+      ? out + " />"
+      : selfClosed
+        ? out + "></" + outName + ">"
+        : out + ">";
+  }
+  return selfClosed || isVoid ? out + " />" : out + ">";
+}
+
+// serializeCloseTag — a close tag re-emits as </name> with the
+// normalized element name (convert_html_element always closes with the
+// element's own value, never the close tag's raw text — whitespace
+// before ">" and casing vanish for known elements).
+function serializeCloseTag(tagText) {
+  const closeMatch = CLOSE_TAG_RE.exec(tagText);
+  if (!closeMatch) {
+    return null;
+  }
+  return "</" + normalizeElementName(closeMatch[1]) + ">";
+}
+
 function isWhitespaceChar(ch) {
   return (
     ch === " " ||
@@ -377,10 +571,16 @@ function parseRawElement(text, name, from) {
           i = lt + closeMatch[0].length;
           if (stack.length === 0) {
             // The target element's own close tag is returned separately
-            // (the layout serializer emits open + body + close).
-            return { body: out, close: closeMatch[0], end: i, found: true };
+            // (the layout serializer emits open + body + close) — K10:
+            // re-serialized as </name> (normalizeElementName).
+            return {
+              body: out,
+              close: serializeCloseTag(closeMatch[0]) || closeMatch[0],
+              end: i,
+              found: true,
+            };
           }
-          out += closeMatch[0];
+          out += serializeCloseTag(closeMatch[0]) || closeMatch[0];
           continue;
         }
         out += escapeKramdownText(closeMatch[0]);
@@ -393,13 +593,16 @@ function parseRawElement(text, name, from) {
     }
     const open = scanOpenTag(text, lt);
     if (open) {
-      out += text.slice(lt, open.end);
+      // K10 — the nested start tag is re-serialized (one line,
+      // normalized attributes, void/self-closed " />").
+      const rawTag = text.slice(lt, open.end);
+      out += serializeStartTag(rawTag, false) || rawTag;
       i = open.end;
       const openLower = open.name.toLowerCase();
       if (openLower === "script" || openLower === "style") {
         // handle_html_start_tag's script/style branch: the body is RAW
         // (not escaped) up to </name\s*> (case-insensitive), then the
-        // close tag.
+        // close tag — K10: the close re-emits as </name>.
         const closeRe = new RegExp(
           "<\\/" + openLower + "\\s*>",
           "i"
@@ -407,10 +610,13 @@ function parseRawElement(text, name, from) {
         const restText = text.slice(i);
         const m = closeRe.exec(restText);
         if (m) {
-          out += restText.slice(0, m.index) + m[0];
+          out +=
+            restText.slice(0, m.index) +
+            (serializeCloseTag(m[0]) || m[0]);
           i += m.index + m[0].length;
         } else {
-          out += restText + "</" + open.name + ">";
+          out +=
+            restText + "</" + normalizeElementName(open.name) + ">";
           i = text.length;
         }
         continue;
@@ -424,10 +630,11 @@ function parseRawElement(text, name, from) {
     i = lt + 1;
   }
   // EOF: auto-close every still-open element (innermost first) — the
-  // converter emits "</name>" for unclosed html elements.
+  // converter emits "</name>" for unclosed html elements (K10: with the
+  // normalized name).
   while (stack.length > 0) {
     const el = stack.pop();
-    out += "</" + el.name + ">";
+    out += "</" + normalizeElementName(el.name) + ">";
   }
   return { body: out, close: "", end: text.length, found: false };
 }
@@ -442,13 +649,13 @@ function parseScriptBody(text, open) {
   if (m) {
     return {
       body: text.slice(open.end, open.end + m.index),
-      close: m[0],
+      close: serializeCloseTag(m[0]) || m[0],
       end: open.end + m.index + m[0].length,
       found: true,
     };
   }
   return {
-    body: text.slice(open.end) + "</" + open.name + ">",
+    body: text.slice(open.end) + "</" + normalizeElementName(open.name) + ">",
     close: "",
     end: text.length,
     found: false,
@@ -461,8 +668,9 @@ function parseScriptBody(text, open) {
 // parent: indent + "<tag attrs>" + inner + "</tag>" + "\n" (raw content
 // model, non-empty inner: ">#{res}</#{el.value}>"); convert_xml_comment
 // (converter/html.rb:239): indent + el.value + "\n". blankAfter carries
-// kramdown's script/style :blank (one extra "\n") — the line terminator
-// after </script> that handle_body=false never scans away.
+// kramdown's script/style/void :blank (one extra "\n") — the line
+// terminator after the close tag that handle_body never scans away
+// (void: never scanned at all — the element is closed at the tag).
 function renderRawHtmlBlock(token, indent) {
   const meta = token.meta;
   if (!meta || !meta.kind) {
@@ -559,6 +767,21 @@ function kramdownRawHtmlBlock(state, startLine, endLine, silent) {
   // unaffected.
   if (endLine > startLine && lineHasTerminator(state, endLine - 1)) {
     scanText += "\n";
+  } else if (
+    endLine === state.lineMax &&
+    endLine > startLine &&
+    state.eMarks[endLine - 1] === state.src.length
+  ) {
+    // K10/EOF phantom terminator — kramdown's adapt_source (parser/
+    // base.rb:97-104) chomps the source and re-appends exactly one
+    // "\n", so its scanner ALWAYS has a terminator. markdown-it's line
+    // accounting has none after a terminator-less last line, so a raw
+    // element that runs to a terminator-less document end must still
+    // see one more "\n" of body text (the virtual-gene-nomenclature-
+    // workshop tail: "</table></div>" at EOF auto-closes a <p> whose
+    // body ends "\n" — "</div>\n</p>", not "</div></p>"). Scoped to
+    // the document end: a container's last line is not the source end.
+    scanText += "\n";
   }
 
   const lineOf = (pos) => {
@@ -614,11 +837,15 @@ function kramdownRawHtmlBlock(state, startLine, endLine, silent) {
   }
 
   const openText = scanText.slice(0, open.end);
+  // K10 — the block's own start tag is re-serialized (converter/
+  // html.rb:212: is_closed — self-closed OR void — with the raw
+  // content model emits " />"; a multi-line tag joins onto one line).
+  const serializedOpen = serializeStartTag(openText, false) || openText;
   if (openLower === "script" || openLower === "style") {
     const parsed = parseScriptBody(scanText, open);
     return emitBlock(state, startLine, endLine, scanText, offsets, slices, lineOf, {
       kind: "script",
-      open: openText,
+      open: serializedOpen,
       body: parsed.body,
       close: parsed.close,
       endPos: parsed.end,
@@ -627,22 +854,29 @@ function kramdownRawHtmlBlock(state, startLine, endLine, silent) {
     });
   }
   if (open.selfClosed || WITHOUT_BODY.has(openLower)) {
-    // is_closed at the tag itself: no body. kramdown re-serializes the
-    // void close as " />" (convert_html_element) — that is K10/Task 8;
-    // the tag text passes through verbatim here (the Task-5b bytes).
+    // is_closed at the tag itself: no body; kramdown re-serializes the
+    // close as " />" (convert_html_element's is_closed && :raw branch)
+    // and — same as script/style — never scans the line terminator
+    // away (handle_kramdown_html_tag runs its TRAILING_WHITESPACE scan
+    // only inside handle_body), so the terminator becomes a :blank
+    // that merges with any following blank run. kramdown's
+    // adapt_source (parser/base.rb:103) always ends the source with
+    // "\n", so the blank appears at EOF too — the rawhtml-ser-hr-block
+    // / -hr-block-eof / -void-block-meta pins.
     return emitBlock(state, startLine, endLine, scanText, offsets, slices, lineOf, {
       kind: "raw",
-      open: openText,
+      open: serializedOpen,
       body: "",
       close: "",
       endPos: open.end,
+      voidClose: true,
       rawSpan: openText,
     });
   }
   const parsed = parseRawElement(scanText, open.name, open.end);
   return emitBlock(state, startLine, endLine, scanText, offsets, slices, lineOf, {
     kind: "raw",
-    open: openText,
+    open: serializedOpen,
     body: parsed.body,
     close: parsed.close,
     endPos: parsed.end,
@@ -672,17 +906,19 @@ function emitBlock(state, startLine, endLine, scanText, offsets, slices, lineOf,
   const lineEnd = offsets[rel] + slices[rel].length;
   const tail = scanText.slice(Math.min(endPos, lineEnd), lineEnd);
 
-  // kramdown's script/style :blank (see the module header): the line
-  // terminator after the close tag is NOT scanned away, so it becomes a
-  // blank-line element — one extra "\n" — unless a real blank line
-  // follows (blank runs merge into one :blank, which the layout
-  // renderer's gap logic then emits).
+  // kramdown's script/style/void :blank (see the module header + the
+  // voidClose branch above): the line terminator after the close tag is
+  // NOT scanned away, so it becomes a blank-line element — one extra
+  // "\n" — unless a real blank line follows (blank runs merge into one
+  // :blank, which the layout renderer's gap logic then emits). The
+  // Task-7 hasTerminator gate is dropped: kramdown's adapt_source
+  // (parser/base.rb:97-104) chomps and re-appends "\n" so its scanner
+  // ALWAYS has a terminator — EOF is terminated too.
   let blankAfter = false;
-  if (spec.scriptClose && tail.trim() === "") {
-    const hasTerminator = lineHasTerminator(state, closeLine);
+  if ((spec.scriptClose || spec.voidClose) && tail.trim() === "") {
     const realBlankFollows =
       closeLine + 1 < state.lineMax && state.isEmpty(closeLine + 1);
-    blankAfter = hasTerminator && !realBlankFollows;
+    blankAfter = !realBlankFollows;
   }
 
   const nextLine = closeLine + 1;
@@ -810,6 +1046,9 @@ function installKramdownRawHtml(md) {
 
 module.exports = {
   escapeKramdownText,
+  escapeAttributeValue,
+  serializeCloseTag,
+  serializeStartTag,
   installKramdownRawHtml,
   renderRawHtmlBlock,
 };

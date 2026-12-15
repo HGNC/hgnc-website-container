@@ -45,10 +45,20 @@
 //     siblings get one "\n" per blank-line run, computed from the token
 //     maps (markdown-it records the source line span of every block
 //     token); the document's trailing blank run appends one "\n".
-//     Leading blank runs are unreachable — Jekyll's document reader
-//     strips leading blank lines (the Task 5a note) — so no leading rule
-//     is implemented at root (containers keep one: kramdown's quote
-//     content does start with a :blank for ">\n> a").
+//     Leading blank runs: correction of record (Task 8, pinned by the
+//     real-pair news/announcements/index.md — its post-Liquid source
+//     begins with a blank line, reached through the Liquid-rendered
+//     listing page) — kramdown's parse loop runs its :blank_line parser
+//     at the very start of the root too (parser/kramdown.rb:146 `until
+//     @src.eos?` with :blank_line first in @block_parsers, blank_line.
+//     rb's runs merging), so a leading blank-line run becomes one :blank
+//     = one "\n" (oracle: "\n\n<h2>T</h2>\n\ntext\n\n" →
+//     "\n<h2>T</h2>\n\n<p>text</p>\n\n"). The rule mirrors the
+//     trailing one: all source lines before the first block's map start
+//     must be blank (a consumed non-blank leading line — an IAL line —
+//     suppresses it, matching kramdown which only blanks blank lines).
+//     Jekyll's document reader still strips them for .md files — only
+//     the content-markdown path reaches this rule.
 //   - List items, dl terms/definitions and table parts swallow the
 //     blank lines around them (kramdown's list/dl/table parsers consume
 //     the blanks, popping the item-trailing ones — list.rb
@@ -433,16 +443,26 @@ function renderKramdownDocument(md, src, env) {
     lines.pop();
   }
 
-  // No leading check at root: real leading blank runs are unreachable
-  // (Jekyll's reader strips them, the Task 5a note) and a consumed
-  // leading IAL line would otherwise read as a phantom gap. The
-  // trailing run is a scan of the source lines after the last block's
-  // content end — one "\n" if any of them is blank: consumed-but-silent
-  // lines (a trailing IAL attached to the last block) are NOT blanks,
-  // and kramdown merges any run of real blanks into one :blank element
-  // (a final whitespace-only line without its newline is not a blank —
-  // BLANK_LINE needs the "\n").
+  // The leading blank run (the correction of record — see the module
+  // header): one "\n" when every source line before the first block's
+  // map start is blank (kramdown's :blank at the root start; a consumed
+  // non-blank leading line — an IAL line — suppresses it, mirroring
+  // kramdown). The trailing run is a scan of the source lines after the
+  // last block's content end — one "\n" if any of them is blank:
+  // consumed-but-silent lines (a trailing IAL attached to the last
+  // block) are NOT blanks, and kramdown merges any run of real blanks
+  // into one :blank element (a final whitespace-only line without its
+  // newline is not a blank — BLANK_LINE needs the "\n").
   let out = renderSiblings(root.children, 0, ctx, "blocks", null, null);
+  const firstNode = root.children[0];
+  if (
+    firstNode &&
+    nodeStart(firstNode) !== null &&
+    nodeStart(firstNode) > 0 &&
+    lines.slice(0, nodeStart(firstNode)).every((line) => /^\s*$/.test(line))
+  ) {
+    out = "\n" + out;
+  }
   const lastNode = root.children[root.children.length - 1];
   if (lastNode) {
     const end = effectiveEnd(lastNode);
