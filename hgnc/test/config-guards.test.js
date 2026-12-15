@@ -22,6 +22,10 @@ const {
   CANONICAL_BASE_PATTERN,
   canonicalBaseError,
 } = require("../eleventy/config-guards");
+// F2b Task 11: the render-arity pin below drives the markdown factory
+// directly (the reader strip lives in the factory's md.render override,
+// eleventy/markdown.js — no .eleventy.js wiring load needed).
+const { createMarkdown } = require("../eleventy/markdown");
 
 const ENV_VAR = "ELEVENTY_CANONICAL_BASE_URL";
 
@@ -358,5 +362,41 @@ describe(".eleventy.js wiring", () => {
       "utf8",
     );
     assert.equal(md.render(source), expected);
+  });
+});
+
+// F2b Task 11 — the render-arity reader-strip pin (gate r1's P2 of
+// record, CR + TE). Task 8 note (b): Jekyll 4.4.1's front-matter reader
+// (document.rb:13 YAML_FRONT_MATTER_REGEXP — the post_match starts at
+// the first non-whitespace character) consumes a file body's whole
+// leading whitespace run, so Jekyll's kramdown never sees it, while
+// Eleventy's gray-matter keeps it; Eleventy 3.1.8's markdown engine
+// then calls mdlib.render(liquidOutput, data) (Engines/Markdown.js:80),
+// and that second argument marks the template-engine path where the
+// factory's md.render override emulates the reader strip (Task 8's
+// 57-page heal of record). BARE md.render(str) calls — the parity
+// test's converter contract and the excerpt re-render in
+// eleventy/jekyll-data.js — take the string verbatim (the K6/D
+// leading-blank rule). The recorded fragility is exactly the coupling
+// to Eleventy's render arity, and gate r1 found the arity-gated branch
+// had ZERO unit coverage (every render() call in the F2b suite was
+// bare; only the frozen Perl page gate netted it) — the same
+// structural-blindness class Task 9 closed for disable("code") with
+// the amendLibrary replay above. Hence both arities pinned: bare vs {}
+// DIFFER on the leading blank. The behaviour pre-exists (Task 8), so
+// the RED of record is a MUTATION RED (the Task-6 addendum precedent):
+// with the env guard in eleventy/markdown.js temporarily removed, the
+// {} assertion below fails behaviorally.
+describe("md.render arity (the reader strip)", () => {
+  test("md.render strips the leading whitespace run only on Eleventy's render(str, data) path — both arities pinned", () => {
+    const md = createMarkdown(); // fresh instance; the strip lives in the factory's md.render override
+    assert.equal(
+      md.render("\n\nA para.\n\nB para.\n", {}),
+      "<p>A para.</p>\n\n<p>B para.</p>\n",
+    );
+    assert.equal(
+      md.render("\n\nA para.\n\nB para.\n"),
+      "\n<p>A para.</p>\n\n<p>B para.</p>\n",
+    );
   });
 });
