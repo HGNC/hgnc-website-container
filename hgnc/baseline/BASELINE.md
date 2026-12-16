@@ -190,4 +190,236 @@ A regeneration is its own single commit on the effort branch — `chore(baseline
 | R5c count of record — f6-path-urls | `node scripts/r5c/f6-path-urls.mjs` → `== F6 f6-path-urls: 16/16 cases passed ==` / `== F6 f6-path-urls: all cases green ==` |
 | R5c count of record — f11-genegroup-path-urls | `node scripts/r5c/f11-genegroup-path-urls.mjs` → `== F11 f11-genegroup-path-urls: 15/15 cases passed ==` / `== F11 f11-genegroup-path-urls: all cases green ==` |
 
-Dist-baseline note: `dist-pages.tsv` pins the REGENERATED dist output (the F1 spec decision "Dist baseline = regenerated, not the promoted tip"), so the promoted tip's cacheBust timestamps and its R14c-patched `robots.txt` www-line are deliberately absent from it. Unlike the dev baseline, the dist tree is nondeterministic BY MECHANISM (`cacheBust: type "timestamp"` rewrites every `dist/**/*.html` asset URL per build) — there is deliberately no dist double-build determinism check; the promoted-tip cross-check classes above are the provenance record. F3 commissions the dist assertion (same gate, second manifest) against this baseline of record; the divergence classes are recorded, never normalized.
+Dist-baseline note: `dist-pages.tsv` pins the REGENERATED dist output (the F1 spec decision "Dist baseline = regenerated, not the promoted tip"), so the promoted tip's cacheBust timestamps and its R14c-patched `robots.txt` www-line are deliberately absent from it. Unlike the dev baseline, the dist tree is nondeterministic BY MECHANISM (`cacheBust: type "timestamp"` rewrites every `dist/**/*.html` asset URL per build) — there is deliberately no dist double-build determinism check; the promoted-tip cross-check classes above are the provenance record. F3 commissions the dist assertion (same gate, second manifest) against this baseline of record; the divergence classes are recorded, never normalized. *(Appended 2026-12-16, F3 Task 2: the dist assertion of record is the NL-D1-masked env-switched invocation of this gate — STATIC_PAGE_PARITY_TREE=<NL-D1-masked scratch copy of dist/> STATIC_PAGE_PARITY_MANIFEST=../baseline/dist-pages.tsv, run from server/hgnc/app, → 8/8 — and dist-pages.tsv is now the NL-D1-masked Jekyll reference, re-pinned whole from the masked promoted tip 3eeeefbcd; see the "Dist drive — F3" section below.)*
+
+## Dist drive — F3 (2026-12-16, Task F3.2)
+
+| Row of record | Value (as-found) |
+| --- | --- |
+| Effort-tip SHA built from | `043ffbedc5d03f901c5b06e6849ab05cf350d4ab` — `git -C server rev-parse HEAD` at drive time (branch `task-F3.2`, off the post-Task-1 `eleventy-swap` tip); as-found at drive: the step-2 re-pin of `hgnc/baseline/dist-pages.tsv` was present as an uncommitted working-tree edit (the re-pin precedes the drive by design — the F3 Task-2 leg order); the worker reports without committing, the user commits from the pm's message file |
+| Build command of record | `docker exec hgnc-webserver-dev sh -c 'cd /var/www/hgnc && gulp build-dist'` — in-container only, NO env prefix (C-8); exit 0, `Finished 'build-dist' after 52 s`; the FIRST drive of the F2a-swapped Eleventy chain — zero `gulpfile.js`/`.eleventy.js` code needed (C-1 held: a drive failure would have been a STOP-and-report, never a patch); in-container log `/tmp/f3-t2-build-dist.log`, `tail -n 5` verbatim: `[16:25:10] Finished 'uglifyJS' after 30 s` / `[16:25:10] Finished 'cacheBust' after 30 s` / `[16:25:10] Starting 'apacheUp'...` / `[16:25:10] Finished 'apacheUp' after 85 ms` / `[16:25:10] Finished 'build-dist' after 52 s`; `grep -ci "^Jekyll:" /tmp/f3-t2-build-dist.log` → `0` — no Jekyll log lines, the swap is complete on the dist chain too |
+| Container env at drive | exactly one `CANONICAL_BASE_URL=http://localhost:8079` (env count → `1`), no `CANONICAL_BASE_URL_PROD` (env count → `0`) — the no-prefix drive is itself a negative-path exercise of the three-layer dist-inheritance firewall (C-8) |
+| Capture/scratch files (superproject `.tmp/`, gitignored, host-only; never inside `server/`) | `f3-dist-promoted.tsv` (raw promoted capture, BEFORE the build — tool summary: `wrote ../../.tmp/f3-dist-promoted.tsv: 193 pages (192 *.html, 1 robots.txt), 23839 bytes, captured from tree dist`), `f3-dist-promoted-masked/` (NL-D1-masked page-only copy of the promoted tip — the re-pin source tree), `f3-dist-pages-before.tsv` (pre-re-pin manifest copy), `f3-dist-fresh.tsv` (raw fresh capture, post-build — tool summary: `wrote ../../.tmp/f3-dist-fresh.tsv: 193 pages (192 *.html, 1 robots.txt), 23839 bytes, captured from tree dist`), `f3-dist-rawdiff.txt` (promoted-vs-fresh row diff), `f3-dist-masked/` (NL-D1-masked page-only copy of the F3 build — the dist-assertion tree), `f3-dist-footprint.txt` (dist porcelain, 206 lines) |
+| Raw cross-check (promoted tip `3eeeefbcd` vs the fresh F3 build) | path sets identical — 193/193 pages, `comm -3` of the sorted path columns → 0 members either way; exactly 192 differing row-pairs, every one `*.html` with path+size equal on both sides — class (i): 192 html size-equal/SHA-differ (the `cacheBust` mechanism; `diff` rc 1, 192 `^<` + 192 `^>` lines, the rawdiff's path+size sides sort-equal, 0 robots lines); class (ii) CLOSED — robots 53 = 53: both captures pin `robots.txt 53 738e05351c6153f5ddf91022d0211c87949a4de107890bc78624ce4d66ef856a`, `cmp dist/robots.txt app/robots.txt` silent; sample: `index.html` `?t=1796293908019` (promoted) vs `?t=1797438283839` (fresh F3 build) — both 13-digit; beyond the frozen classes: none (Verify 2.4 → `T2-RAW-PROFILE-OK`) |
+| Raw-form invocation profile (the RED of record — a recorded profile, NOT the parity gate; C-4) | from `server/hgnc/app`: `STATIC_PAGE_PARITY_TREE=../dist STATIC_PAGE_PARITY_MANIFEST=../baseline/dist-pages.tsv prove -lv t/static_page_parity.t` → exit 1; TAP tail verbatim: `t/static_page_parity.t (Wstat: 256 Tests: 8 Failed: 1)` / `  Failed test:  8` / `  Non-zero exit status: 1` / `Files=1, Tests=8,  0 wallclock secs ( 0.02 usr  0.01 sys + 0.05 cusr  0.02 csys = 0.10 CPU)` / `Result: FAIL`; shape: `ok 7 - page set: tree and manifest name the same pages`, `not ok 8 - page parity: byte size and sha256 match for every page`, 192 inner `not ok … page parity: <path>.html`, 0 inner `ok … *.html`, `    ok 181 - page parity: robots.txt` (the re-pinned robots row holds on the real build), 192 `$got->[1]` diag lines and 0 `$got->[0]` — the SHA index only, sizes equal (sample: `#          $got->[1] = '33b17806a0014bc9e07f90192024a67d401d467fc161edd1e02713b2db24d10a'`); TAP at host `/tmp/f3-t2-raw-gate.tap` |
+| NL-D1 — the normalization-list entry (PRD R5, declared in the F3 spec; user decision (A) 2026-12-16; C-5) | name NL-D1 (cacheBust timestamp mask); transform: in `dist/**/*.html` only, every match of `\?t=[0-9]{13}` → `?t=0000000000000` (13 zeros — size-neutral, so manifest sizes stay raw byte sizes; epoch-ms 0 can never be emitted by `new Date().getTime()`); scope: `?t=` tokens on `*.html` pages only (CDN/`//` URLs are never stamped — C-3); token form: exactly 13 digits (`\?t=[0-9]{13}`); applied host-side with `perl -pi -e 's/\?t=[0-9]{13}/?t=0000000000000/g'` to page-only scratch copies under the superproject `.tmp/` — never to the real `dist/` tree, never to a manifest by hand; survivor check of record (both masked trees): the `grep -rhoE '\?t=[0-9]{13}'` output filtered by `grep -vc '^?t=0000000000000$'` → 0 — 401/401 tokens masked, 0 non-masked survivors, 193/193 sizes unchanged |
+| The re-pin (R6 protocol; the unmodified writer's act — never a hand edit, never a splice) | command (from `server/hgnc`): `cp baseline/dist-pages.tsv ../../.tmp/f3-dist-pages-before.tsv && perl baseline/capture-manifest.pl --regen ../../.tmp/f3-dist-promoted-masked baseline/dist-pages.tsv` — the whole file written by the unmodified tool; tool summary verbatim: `wrote baseline/dist-pages.tsv: 193 pages (192 *.html, 1 robots.txt), 23839 bytes, captured from tree ../../.tmp/f3-dist-promoted-masked`; `dist-pages.tsv` sha256 before → after: `08c67d560d855a0f120e778f4b9717edead01a9289f4616648b4659016931377` → `06a57b893e13de8a10a56ff8d68e17990c7d6f00544ee41a33c85cfb1d14bb28` (23839 bytes before and after — size-neutral); path+size invariant: the 192 `*.html` rows' path+size columns equal the before-copy on every row — only the robots row's size changes (49 → 53, sha `9a850f26f27555d67b0fe7d49f0833d59bf4c65939379546745a280b4f307887` → `738e05351c6153f5ddf91022d0211c87949a4de107890bc78624ce4d66ef856a`); `git -C server diff --numstat -- hgnc/baseline/dist-pages.tsv` → `193\t193` (193 rows move: 192 masked SHAs + the robots row); Jekyll-derived: captured from the masked promoted tip `3eeeefbcd`, ≡ the F1 Jekyll build modulo `?t=` — F1 Task 3 class (i); the pin is Jekyll-derived regardless of what the drive shows (C-6) |
+| Verify 2.2 amendment of record | the spec's Verify 2.2 NL-D1 survivor check was amended 2026-12-16 (user-approved) BEFORE the re-pin ran — the original `wc -l` form counted the mask output itself (401 on the spec dry-run tree `.tmp/f3-spec-dryrun/promoted-masked`, never 0); the Verify-2.7 `grep -vc '^?t=0000000000000$'` form is of record (`.ai/specs/f3-dist-parity.md:198`, substitution `198c198`, line count 237 unchanged); Verify 2.2 as run → two `wrote … 193 pages` lines + `T2-REPIN-OK`; the only further as-run deviation (disclosed): the spec idiom's `rm -rf "$S"` scratch reset → `test ! -e "$S"` — this runtime blocks unconfirmed recursive deletes and the scratch was pre-verified absent, so the reset was a no-op (the same substitution in Verify 2.7) |
+| Dist assertion — GREEN (the parity proof; the F1.3 env-switch reuse formalized) | the NL-D1 idiom over the fresh F3 build (`S=../../.tmp/f3-dist-masked`: page-only copy of `dist/` + the mask; survivor check → 0), then from `server/hgnc/app`: `STATIC_PAGE_PARITY_TREE=../../../.tmp/f3-dist-masked STATIC_PAGE_PARITY_MANIFEST=../baseline/dist-pages.tsv prove -lv t/static_page_parity.t` → exit 0; TAP tail verbatim: `ok 8 - page parity: byte size and sha256 match for every page` / `1..8` / `ok` / `All tests successful.` / `Files=1, Tests=8,  0 wallclock secs ( 0.01 usr  0.01 sys + 0.04 cusr  0.02 csys = 0.08 CPU)` / `Result: PASS` — 8/8 top-level, 193/193 inner `ok` (192 `*.html` + `robots.txt`); the inner `    ok 181 - page parity: robots.txt` re-verifies the re-pinned robots row against the built output; TAP at host `/tmp/f3-t2-masked-gate.tap` |
+| cacheBust census on the fresh build | 401 `?t=` tokens across 192 `*.html` files (192/192 pages carry a 13-digit `?t=` — the E5 freshness mechanism is live on every page); 0 non-13-digit forms (the `\?t=[0-9]+` census minus the 13-digit form → 0); 122 distinct values — the values are the sanctioned nondeterminism (C-3) |
+| Firewall on the artifact | 0 files matching `localhost:8079` under `dist/**/*.html` (file count → 0); `dist/index.html` canonical verbatim: `<link rel="canonical" href="https://www.genenames.org/" />` (Verify 2.8 → `T2-CACHEBUST-LIVE-FIREWALL-HOLDS`) |
+| Dist footprint (deploy shape; non-page ` M` recorded, not gated) | `git -C dist status --porcelain > ../../.tmp/f3-dist-footprint.txt` → 206 lines: 0 ` D` (no tracked file dropped by the build); exactly 192 ` M *.html` (the page set); 13 non-page ` M` (minified js: `js/custom-downloads-bf.js`, `js/default-bf.js`, `js/download-files-bf.js`, `js/error-bf.js`, `js/feedback-bf.js`, `js/genegroup-bf.js`, `js/hcop-bf.js`, `js/home-bf.js`, `js/request-symbol-bf.js`, `js/search-bf.js`, `js/specialist-advisors-bf.js`, `js/symbol-checker-bf.js`, `js/symbol-report-bf.js`); `??` exactly `t/static_page_parity.t` (the known build transient — `.eleventy.js:72` passes `t/**` through; Task 3's `clean -fd` removes it); the full file verbatim below |
+| `:8080` smoke (before the restore; the F3 build served) | `200 http://localhost:8080/` + `200 http://localhost:8080/news/announcements/2017/09/27/genenames-is-now-https-compliant/`; home: `<title>Home | HUGO Gene Nomenclature Committee</title>` + `<link rel="canonical" href="https://www.genenames.org/" />`; dated page: `<title>genenames.org is now HTTPS compliant | HUGO Gene Nomenclature Committee</title>` + `<link rel="canonical" href="https://www.genenames.org/news/announcements/2017/09/27/genenames-is-now-https-compliant/" />`; `curl -fsS http://localhost:8080/robots.txt` byte-equal to `app/robots.txt` (`cmp -` silent) (Verify 2.9 → `T2-SMOKE-8080-OK`; smoke log host `/tmp/f3-t2-smoke.txt`) |
+| Firewall negative path (TE-P3-5 re-driven) | with the container env still carrying exactly `CANONICAL_BASE_URL=http://localhost:8079` (count 1) and no `CANONICAL_BASE_URL_PROD`: `docker exec hgnc-webserver-dev sh -c 'cd /var/www/hgnc && gulp eleventyDist'` → the `grep -m1 "rel=\"canonical\" href=\"https://www.genenames.org/\"" dev/index.html` check prints `<link rel="canonical" href="https://www.genenames.org/" />`; `localhost:8079` absent from `dev/index.html` and from every `server/hgnc/dev/**/*.html` (file count → 0) (Verify 2.10 → `T2-NEGATIVE-PATH-OK`; in-container log `/tmp/f3-t2-negpath.log`); `dev/` left prod-canonical — the R6W.4 intermediate is this task's stated end state; Task 3 owns the `build-dev` restore (no `build-dev`, no restore ran here) |
+| Frozen surfaces and golden disposition | gate file untouched — `app/t/static_page_parity.t` and `baseline/capture-manifest.pl` never edited (R4; the dist assertion adds an invocation and a regenerated manifest, not a gate edit); no `gulpfile.js`/`.eleventy.js`/`eleventy/**` change (C-1); golden re-capture not applicable (no dev-baseline change — spec C-15); `mysql` untouched; nothing pushed; no restore, no `build-dev` (Task 3's acts); the dist sub-repo's recorded pointer is untouched — only its working tree is the build |
+
+Dist footprint verbatim (`git -C dist status --porcelain`, 206 lines):
+
+```text
+ M about/confidentiality/index.html
+ M about/guidelines/index.html
+ M about/hgnc-collaborations/index.html
+ M about/index.html
+ M about/license/index.html
+ M about/meetings/index.html
+ M about/meetings/orthologous-transcriptome-meeting/index.html
+ M about/naming-flowcharts/index.html
+ M about/old-guidelines/index.html
+ M about/pjm/index.html
+ M about/privacy/index.html
+ M about/privacy/requests-feedback/index.html
+ M about/publications/index.html
+ M about/sab/iac/index.html
+ M about/sab/index.html
+ M about/specialist-advisors/index.html
+ M about/team/index.html
+ M about/workshops/GNAS2009/index.html
+ M about/workshops/INW/index.html
+ M about/workshops/INW2/index.html
+ M about/workshops/ashg-nw-gene-nomenclature-workshop/index.html
+ M about/workshops/ashg01-nw-gene-nomenclature-workshop/index.html
+ M about/workshops/cnv-gene-nomenclature-helsinki-workshop/index.html
+ M about/workshops/hgm01-nw-gene-nomenclature-workshop/index.html
+ M about/workshops/index.html
+ M about/workshops/virtual-gene-nomenclature-workshop/index.html
+ M contact/feedback/index.html
+ M contact/index.html
+ M contact/request/index.html
+ M data/gene-symbol-report/index.html
+ M data/genegroup/index.html
+ M download/archive/index.html
+ M download/archive/monthly/json/index.html
+ M download/archive/monthly/tsv/index.html
+ M download/archive/quarterly/json/index.html
+ M download/archive/quarterly/tsv/index.html
+ M download/custom/index.html
+ M download/gene-groups/index.html
+ M download/hcop/tsv/index.html
+ M download/index.html
+ M download/statistics-and-files/index.html
+ M errors/404/index.html
+ M errors/500/index.html
+ M fonts/ebi/EBI-Chemistry/index.html
+ M fonts/ebi/EBI-Conceptual/index.html
+ M fonts/ebi/EBI-FileFormats/index.html
+ M fonts/ebi/EBI-Functional/index.html
+ M fonts/ebi/EBI-Generic/index.html
+ M fonts/ebi/EBI-SocialMedia/index.html
+ M fonts/ebi/EBI-Species/index.html
+ M fonts/icons-available/index.html
+ M help/biomart/index.html
+ M help/browser/index.html
+ M help/custom-downloads/index.html
+ M help/faq/index.html
+ M help/genegroup/index.html
+ M help/hcop/index.html
+ M help/index.html
+ M help/multi-symbol-checker/index.html
+ M help/request-symbol/index.html
+ M help/rest/index.html
+ M help/search/index.html
+ M help/statistics-and-downloads/index.html
+ M help/symbol-report/index.html
+ M index.html
+ M js/custom-downloads-bf.js
+ M js/default-bf.js
+ M js/download-files-bf.js
+ M js/error-bf.js
+ M js/feedback-bf.js
+ M js/genegroup-bf.js
+ M js/hcop-bf.js
+ M js/home-bf.js
+ M js/request-symbol-bf.js
+ M js/search-bf.js
+ M js/specialist-advisors-bf.js
+ M js/symbol-checker-bf.js
+ M js/symbol-report-bf.js
+ M news/announcements/2011/12/09/A-variant-of-the-CYP27B1-gene-is-linked-to-multiple-sclerosis/index.html
+ M news/announcements/2012/02/09/Further-success-with-RPE65-gene-therapy/index.html
+ M news/announcements/2012/02/20/Circadian-control-of-TLR9-activity-affects-immune-response/index.html
+ M news/announcements/2012/02/28/Rare-disease-day/index.html
+ M news/announcements/2012/03/26/IFITM3-is-linked-to-influenza-virus-susceptibility/index.html
+ M news/announcements/2012/05/01/ATM-methylation-status-may-help-predict-breast-cancer-cases/index.html
+ M news/announcements/2012/05/09/SRGAP2-paralog-has-been-linked-to-human-brain-development/index.html
+ M news/announcements/2012/05/25/KATNAL1-has-a-role-in-spermiogenesis/index.html
+ M news/announcements/2012/07/06/GNL3-is-associated-with-osteoarthritis/index.html
+ M news/announcements/2012/07/09/TNFRSF1A-variant-explains-failed-multiple-sclerosis-drug/index.html
+ M news/announcements/2012/08/06/dcn-is-linked-to-prostate-cancer/index.html
+ M news/announcements/2012/09/14/genes-influence-face-shape/index.html
+ M news/announcements/2012/09/25/park2-associated-age-related-back-pain/index.html
+ M news/announcements/2012/11/27/syngap1-mutation-affects-brain-development/index.html
+ M news/announcements/2012/12/19/tbx18-gene-therapy-heart/index.html
+ M news/announcements/2013/03/27/snx27-protein-and-down-syndrome/index.html
+ M news/announcements/2013/05/22/new-slc-links/index.html
+ M news/announcements/2014/01/08/new-features/index.html
+ M news/announcements/2014/02/07/multiple-omim-ids/index.html
+ M news/announcements/2014/03/13/new-references-section/index.html
+ M news/announcements/2014/07/17/multi-homologs-per-species/index.html
+ M news/announcements/2014/07/21/HCOP-v2-released/index.html
+ M news/announcements/2015/01/28/new-gene-families/index.html
+ M news/announcements/2015/10/30/New-results-towards-gene-therapy-from-a-dog-model-of-Duchenne-muscular-dystrophy/index.html
+ M news/announcements/2016/10/12/announcing-the-Vertebrate-Gene-Nomenclature-Committee/index.html
+ M news/announcements/2017/01/11/HGNC-gene-names-are-now-in-RNAcentral/index.html
+ M news/announcements/2017/03/10/RNAcentral-IDs-are-now-in-genenames/index.html
+ M news/announcements/2017/08/21/new-species-data-in-VGNC/index.html
+ M news/announcements/2017/09/27/genenames-is-now-https-compliant/index.html
+ M news/announcements/2018/05/30/new-species-data-available-in-HCOP/index.html
+ M news/announcements/2018/05/30/new-website-to-be-released/index.html
+ M news/announcements/2020/02/26/Alliance-of-Genomic-Resources-cross-references-now-in-REST/index.html
+ M news/announcements/index.html
+ M news/index.html
+ M news/newsletters/2000/07/01/Nome-News-Issue-1/index.html
+ M news/newsletters/2000/09/01/Nome-News-Issue-2/index.html
+ M news/newsletters/2000/11/01/Nome-News-Issue-3/index.html
+ M news/newsletters/2001/01/05/Nome-News-Issue-4/index.html
+ M news/newsletters/2001/03/01/Nome-News-Issue-5/index.html
+ M news/newsletters/2001/05/01/Nome-News-Issue-6/index.html
+ M news/newsletters/2001/07/01/Nome-News-Issue-7/index.html
+ M news/newsletters/2001/09/01/Nome-News-Issue-8/index.html
+ M news/newsletters/2001/11/01/Nome-News-Issue-9/index.html
+ M news/newsletters/2002/01/05/Nome-News-Issue-10/index.html
+ M news/newsletters/2002/03/01/Nome-News-Issue-11/index.html
+ M news/newsletters/2002/05/01/Nome-News-Issue-12/index.html
+ M news/newsletters/2002/07/01/Nome-News-Issue-13/index.html
+ M news/newsletters/2002/09/01/Nome-News-Issue-14/index.html
+ M news/newsletters/2002/11/01/Nome-News-Issue-15/index.html
+ M news/newsletters/2003/01/05/Nome-News-Issue-16/index.html
+ M news/newsletters/2003/03/01/Nome-News-Issue-17/index.html
+ M news/newsletters/2003/05/01/Nome-News-Issue-18/index.html
+ M news/newsletters/2003/07/01/Nome-News-Issue-19/index.html
+ M news/newsletters/2003/09/01/Nome-News-Issue-20/index.html
+ M news/newsletters/2003/11/01/Nome-News-Issue-21/index.html
+ M news/newsletters/2004/01/05/Nome-News-Issue-22/index.html
+ M news/newsletters/2004/03/01/Nome-News-Issue-23/index.html
+ M news/newsletters/2004/05/01/Nome-News-Issue-24/index.html
+ M news/newsletters/2004/07/01/Nome-News-Issue-25/index.html
+ M news/newsletters/2004/09/01/Nome-News-Issue-26/index.html
+ M news/newsletters/2004/11/01/Nome-News-Issue-27/index.html
+ M news/newsletters/2005/01/05/Nome-News-Issue-28/index.html
+ M news/newsletters/2005/03/01/Nome-News-Issue-29/index.html
+ M news/newsletters/2005/05/01/Nome-News-Issue-30/index.html
+ M news/newsletters/2005/07/01/Nome-News-Issue-31/index.html
+ M news/newsletters/2005/09/01/Nome-News-Issue-32/index.html
+ M news/newsletters/2005/11/01/Nome-News-Issue-33/index.html
+ M news/newsletters/2006/01/05/Nome-News-Issue-34/index.html
+ M news/newsletters/2006/04/01/Nome-News-Issue-35/index.html
+ M news/newsletters/2006/06/01/Nome-News-Issue-36/index.html
+ M news/newsletters/2006/08/01/Nome-News-Issue-37/index.html
+ M news/newsletters/2006/10/01/Nome-News-Issue-38/index.html
+ M news/newsletters/2006/12/01/Nome-News-Issue-39/index.html
+ M news/newsletters/2007/02/01/Nome-News-Issue-40/index.html
+ M news/newsletters/2007/04/01/Nome-News-Issue-41/index.html
+ M news/newsletters/2007/06/01/Nome-News-Issue-42/index.html
+ M news/newsletters/2007/08/01/Nome-News-Issue-43/index.html
+ M news/newsletters/2007/12/01/Nome-News-Issue-44/index.html
+ M news/newsletters/2008/09/01/HGNC-Newsletter-Autumn-2008/index.html
+ M news/newsletters/2008/12/01/HGNC-Newsletter-Winter-2008/index.html
+ M news/newsletters/2009/04/01/HGNC-Newsletter-Spring-2009/index.html
+ M news/newsletters/2009/07/01/HGNC-Newsletter-Summer-2009/index.html
+ M news/newsletters/2009/10/01/HGNC-Newsletter-Autumn-2009/index.html
+ M news/newsletters/2010/02/01/HGNC-Newsletter-Winter-2009-2010/index.html
+ M news/newsletters/2010/04/01/HGNC-Newsletter-Spring-2010/index.html
+ M news/newsletters/2010/08/01/HGNC-Newsletter-Summer-2010/index.html
+ M news/newsletters/2010/11/01/HGNC-Newsletter-Autumn-2010/index.html
+ M news/newsletters/2011/01/05/HGNC-Newsletter-Winter-2010-2011/index.html
+ M news/newsletters/2011/05/01/HGNC-Newsletter-Spring-2011/index.html
+ M news/newsletters/2011/07/01/HGNC-Newsletter-Summer-2011/index.html
+ M news/newsletters/2011/11/01/HGNC-Newsletter-Autumn-2011/index.html
+ M news/newsletters/2012/01/05/HGNC-Newsletter-Winter-2011-2012/index.html
+ M news/newsletters/2012/04/01/HGNC-Newsletter-Spring-2012/index.html
+ M news/newsletters/2012/08/01/HGNC-Newsletter-Summer-2012/index.html
+ M news/newsletters/2012/10/01/HGNC-Newsletter-Autumn-2012/index.html
+ M news/newsletters/2013/01/05/HGNC-Newsletter-Winter-2012-2013/index.html
+ M news/newsletters/2013/05/01/HGNC-Newsletter-Spring-2013/index.html
+ M news/newsletters/2013/08/01/HGNC-Newsletter-Summer-2013/index.html
+ M news/newsletters/2014/02/06/HGNC-Newsletter-Winter-2013-2014/index.html
+ M news/newsletters/2014/05/28/HGNC-Newsletter-Spring-2014/index.html
+ M news/newsletters/2014/09/05/HGNC-Newsletter-Summer-2014/index.html
+ M news/newsletters/2015/01/28/HGNC-Newsletter-Winter-2014-2015/index.html
+ M news/newsletters/2015/04/24/HGNC-Newsletter-Spring-2015/index.html
+ M news/newsletters/2015/07/08/HGNC-Newsletter-Summer-2015/index.html
+ M news/newsletters/2015/11/27/HGNC-Newsletter-Autumn-Winter-2015/index.html
+ M news/newsletters/2016/06/13/HGNC-Newsletter-Spring-Summer-2016/index.html
+ M news/newsletters/2016/12/16/HGNC-Newsletter-Winter-2016/index.html
+ M news/newsletters/2017/05/10/HGNC-Newsletter-Spring-2017/index.html
+ M news/newsletters/2017/08/28/HGNC-Newsletter-Summer-2017/index.html
+ M news/newsletters/2017/12/06/HGNC-Newsletter-Autumn-Winter-2017/index.html
+ M news/newsletters/2018/05/11/HGNC-Newsletter-Spring-2018/index.html
+ M news/newsletters/2018/07/13/HGNC-Newsletter-Summer-2018/index.html
+ M news/newsletters/2018/11/07/HGNC-Newsletter-Autumn-Winter-2018/index.html
+ M news/newsletters/current/index.html
+ M news/newsletters/index.html
+ M tools/hcop/index.html
+ M tools/multi-symbol-checker/index.html
+ M tools/search/index.html
+ M useful/instructions-to-authors/index.html
+ M useful/links/education/ask-a-question/index.html
+ M useful/links/education/exhibitions/index.html
+ M useful/links/education/genetic-disorders/index.html
+ M useful/links/education/genetics-for-beginners/index.html
+ M useful/links/education/index.html
+ M useful/links/education/science-in-the-news/index.html
+ M useful/links/index.html
+ M useful/links/journals/index.html
+?? t/static_page_parity.t
+```
