@@ -1,1 +1,1 @@
-Sitemap: https://genenames.org/sitemap-index.xml
+Sitemap: https://www.genenames.org/sitemap-index.xml
